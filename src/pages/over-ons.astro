@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import overOnsWerkplek from '../assets/photos/over-ons-werkplek.jpg';
@@ -44,7 +45,7 @@ import overOnsWerkplek from '../assets/photos/over-ons-werkplek.jpg';
               <div
                 class="w-12 h-12 bg-primary text-white rounded-xl flex items-center justify-center mb-4"
               >
-                <span class="material-symbols-outlined" aria-hidden="true">target</span>
+                <Icon name="target" />
               </div>
               <h2 class="font-headline-md text-2xl text-primary mb-3 font-bold">Missie</h2>
               <p class="font-body text-base text-on-surface-variant">
@@ -56,7 +57,7 @@ import overOnsWerkplek from '../assets/photos/over-ons-werkplek.jpg';
               <div
                 class="w-12 h-12 bg-secondary text-white rounded-xl flex items-center justify-center mb-4"
               >
-                <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+                <Icon name="visibility" />
               </div>
               <h2 class="font-headline-md text-2xl text-secondary mb-3 font-bold">Visie</h2>
               <p class="font-body text-base text-on-surface-variant">
@@ -83,27 +84,21 @@ import overOnsWerkplek from '../assets/photos/over-ons-werkplek.jpg';
       <h2 class="font-headline-md text-4xl md:text-5xl mb-16 font-bold">Onze Kernwaarden</h2>
       <div class="grid md:grid-cols-3 gap-12">
         <div class="space-y-4">
-          <span class="material-symbols-outlined text-primary-fixed text-5xl" aria-hidden="true"
-            >psychology</span
-          >
+          <Icon name="psychology" class="text-primary-fixed text-5xl" />
           <h3 class="font-headline-md text-2xl font-bold">Expertise</h3>
           <p class="text-surface-variant">
             Gefundeerd op wetenschappelijk onderzoek en jarenlange praktijkervaring.
           </p>
         </div>
         <div class="space-y-4">
-          <span class="material-symbols-outlined text-primary-fixed text-5xl" aria-hidden="true"
-            >handshake</span
-          >
+          <Icon name="handshake" class="text-primary-fixed text-5xl" />
           <h3 class="font-headline-md text-2xl font-bold">Integriteit</h3>
           <p class="text-surface-variant">
             Een veilige haven voor kinderen, ouders en professionals.
           </p>
         </div>
         <div class="space-y-4">
-          <span class="material-symbols-outlined text-primary-fixed text-5xl" aria-hidden="true"
-            >trending_up</span
-          >
+          <Icon name="trending_up" class="text-primary-fixed text-5xl" />
           <h3 class="font-headline-md text-2xl font-bold">Impact</h3>
           <p class="text-surface-variant">
             Wij streven naar concrete, meetbare resultaten in elke situatie.

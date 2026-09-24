@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 
 const navItems = [
@@ -62,12 +63,8 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
         aria-expanded="false"
         aria-controls="nav-menu"
       >
-        <span class="material-symbols-outlined text-[28px] menu-icon-open" aria-hidden="true"
-          >menu</span
-        >
-        <span class="material-symbols-outlined text-[28px] menu-icon-close" aria-hidden="true"
-          >close</span
-        >
+        <span class="menu-icon-open"><Icon name="menu" class="text-[28px]" /></span>
+        <span class="menu-icon-close"><Icon name="close" class="text-[28px]" /></span>
       </button>
     </div>
   </div>

@@ -234,7 +234,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   `prefers-reduced-motion: reduce` rule stops transitions and animations.*
 
 ### F-03 Fonts and icons self-hosted
-- [ ] Effort: M · Files: `global.css:10`, `BaseLayout.astro:25`, `package.json`
+- [x] Effort: M · Files: `global.css:10`, `BaseLayout.astro:25`, `package.json`
 - Replace the Google Fonts `@import` and `<link>` with Fontsource packages
   (`@fontsource-variable/plus-jakarta-sans`, `@fontsource/epilogue` 600/700/800 + italic
   where used); drop JetBrains Mono (D-03 removes the mono labels). Preload the two main
@@ -244,6 +244,11 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   fixes the icon size override (`global.css:34`, Google's CSS forces 24px).
 - Done when: no request to `fonts.googleapis.com`/`fonts.gstatic.com`; icons render at the sizes
   the classes ask for.
+- *Done 2026-09-24: `@fontsource-variable/epilogue` and `@fontsource-variable/plus-jakarta-sans`
+  (upright + italic, all weights; the latin files are preloaded), JetBrains Mono dropped (label
+  tokens now use Plus Jakarta Sans). Icons are inline SVG from `@iconify-json/material-symbols`
+  (dev dependency, build time only) through `src/components/Icon.astro`, `aria-hidden` by
+  default, sized by the text-* class (default 24px). The build makes 0 requests to Google.*
 
 ### F-04 Repo hygiene and dependencies
 - [x] Effort: M · Files: repo root

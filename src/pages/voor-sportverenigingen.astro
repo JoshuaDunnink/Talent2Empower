@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import sportSporthal from '../assets/photos/sport-sporthal.jpg';
@@ -67,9 +68,7 @@ import sportHal from '../assets/photos/sport-hal-verlichting.jpg';
         class="md:col-span-8 bg-surface-container-lowest p-10 rounded-xl border border-outline-variant ambient-shadow flex flex-col justify-between"
       >
         <div>
-          <span class="material-symbols-outlined text-primary text-4xl mb-6" aria-hidden="true"
-            >workspace_premium</span
-          >
+          <Icon name="workspace_premium" class="text-primary text-4xl mb-6" />
           <h2 class="font-headline-md text-headline-md mb-4">Focus op Kwaliteit &amp; Groei</h2>
           <p class="text-on-surface-variant text-body-lg mb-8">
             Een vereniging groeit wanneer de kwaliteit van het aanbod stijgt. Wij bieden een
@@ -83,7 +82,7 @@ import sportHal from '../assets/photos/sport-hal-verlichting.jpg';
         class="md:col-span-4 bg-primary text-on-primary p-10 rounded-xl flex flex-col justify-center items-center text-center overflow-hidden relative"
       >
         <div class="absolute top-0 right-0 p-4 opacity-10">
-          <span class="material-symbols-outlined text-[120px]" aria-hidden="true">trending_up</span>
+          <Icon name="trending_up" class="text-[120px]" />
         </div>
         <h3 class="font-headline-md text-headline-md mb-4 relative z-10">
           Klaar voor de volgende stap?
@@ -105,9 +104,7 @@ import sportHal from '../assets/photos/sport-hal-verlichting.jpg';
         <div
           class="w-12 h-12 bg-primary-container rounded-lg flex items-center justify-center mb-6"
         >
-          <span class="material-symbols-outlined text-on-primary-container" aria-hidden="true"
-            >sports_score</span
-          >
+          <Icon name="sports_score" class="text-on-primary-container" />
         </div>
         <h3 class="font-headline-md text-headline-md text-[20px] mb-3">
           Gestructureerde Programma's
@@ -122,9 +119,7 @@ import sportHal from '../assets/photos/sport-hal-verlichting.jpg';
         <div
           class="w-12 h-12 bg-tertiary-container rounded-lg flex items-center justify-center mb-6"
         >
-          <span class="material-symbols-outlined text-on-tertiary-container" aria-hidden="true"
-            >model_training</span
-          >
+          <Icon name="model_training" class="text-on-tertiary-container" />
         </div>
         <h3 class="font-headline-md text-headline-md text-[20px] mb-3">Coach-de-Coach</h3>
         <p class="text-on-surface-variant">
@@ -138,7 +133,7 @@ import sportHal from '../assets/photos/sport-hal-verlichting.jpg';
         <div
           class="w-12 h-12 bg-secondary-container text-white rounded-lg flex items-center justify-center mb-6"
         >
-          <span class="material-symbols-outlined" aria-hidden="true">group_add</span>
+          <Icon name="group_add" />
         </div>
         <h3 class="font-headline-md text-headline-md text-[20px] mb-3">Exclusieve Groei</h3>
         <p class="text-on-surface-variant">
@@ -174,9 +169,7 @@ import sportHal from '../assets/photos/sport-hal-verlichting.jpg';
         </h2>
         <ul class="space-y-6">
           <li class="flex gap-4">
-            <span class="material-symbols-outlined text-primary-fixed" aria-hidden="true"
-              >check_circle</span
-            >
+            <Icon name="check_circle" class="text-primary-fixed" />
             <div>
               <p class="font-bold text-lg">Individuele Leerlijnen</p>
               <p class="text-surface-variant opacity-80">

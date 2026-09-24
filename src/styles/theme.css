@@ -64,17 +64,17 @@
   --spacing-stack-lg: 48px;
   --spacing-stack-md: 24px;
 
-  --font-label-md: 'JetBrains Mono', monospace;
-  --font-headline-md: 'Epilogue', sans-serif;
-  --font-body-lg: 'Plus Jakarta Sans', sans-serif;
-  --font-headline-lg-mobile: 'Epilogue', sans-serif;
-  --font-display-lg: 'Epilogue', sans-serif;
-  --font-body-md: 'Plus Jakarta Sans', sans-serif;
-  --font-label-sm: 'JetBrains Mono', monospace;
-  --font-headline-lg: 'Epilogue', sans-serif;
-  --font-headline-sm: 'Epilogue', sans-serif;
-  --font-display-lg-mobile: 'Epilogue', sans-serif;
-  --font-caption: 'Plus Jakarta Sans', sans-serif;
+  --font-label-md: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-headline-md: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
+  --font-body-lg: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-headline-lg-mobile: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
+  --font-display-lg: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
+  --font-body-md: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-label-sm: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-headline-lg: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
+  --font-headline-sm: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
+  --font-display-lg-mobile: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
+  --font-caption: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
 
   --text-label-md: 14px;
   --text-label-md--line-height: 20px;

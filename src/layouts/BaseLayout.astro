@@ -1,6 +1,13 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+// Self-hosted variable fonts (no requests to Google): upright and italic, all weights.
+import '@fontsource-variable/epilogue/wght.css';
+import '@fontsource-variable/epilogue/wght-italic.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
+import epilogueLatin from '@fontsource-variable/epilogue/files/epilogue-latin-wght-normal.woff2?url';
+import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -54,6 +61,8 @@ const structuredData = JSON.stringify([organization, ...jsonLd]).replace(/</g, '
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={epilogueLatin} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />
@@ -69,11 +78,6 @@ const structuredData = JSON.stringify([organization, ...jsonLd]).replace(/</g, '
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
-
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
     <script type="application/ld+json" set:html={structuredData} />
   </head>
   <body class="bg-surface text-on-surface font-body-md overflow-x-hidden">

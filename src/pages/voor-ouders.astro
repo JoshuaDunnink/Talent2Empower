@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import oudersThee from '../assets/photos/ouders-thee.jpg';
@@ -95,7 +96,7 @@ import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
             <div
               class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8"
             >
-              <span class="material-symbols-outlined text-4xl" aria-hidden="true">groups</span>
+              <Icon name="groups" class="text-4xl" />
             </div>
             <h3 class="font-headline-md text-headline-md text-primary mb-4">
               Peergroepen: Herkenning &amp; Groei
@@ -107,15 +108,11 @@ import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
             </p>
             <ul class="space-y-4 mb-8">
               <li class="flex items-center gap-3 text-on-surface-variant">
-                <span class="material-symbols-outlined text-primary" aria-hidden="true"
-                  >check_circle</span
-                >
+                <Icon name="check_circle" class="text-primary" />
                 Sociale vaardigheden oefenen in een veilige omgeving
               </li>
               <li class="flex items-center gap-3 text-on-surface-variant">
-                <span class="material-symbols-outlined text-primary" aria-hidden="true"
-                  >check_circle</span
-                >
+                <Icon name="check_circle" class="text-primary" />
                 Versterken van de eigen identiteit
               </li>
             </ul>
@@ -133,7 +130,7 @@ import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
           <div
             class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center text-on-primary-container mb-8"
           >
-            <span class="material-symbols-outlined text-4xl" aria-hidden="true">person_search</span>
+            <Icon name="person_search" class="text-4xl" />
           </div>
           <h3 class="font-headline-md text-headline-md mb-4">Individuele Coaching</h3>
           <p class="font-body-md text-body-md text-surface-variant mb-auto">

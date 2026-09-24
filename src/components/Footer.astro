@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 const currentYear = new Date().getFullYear();
 ---
 
@@ -49,14 +50,13 @@ const currentYear = new Date().getFullYear();
         <p class="font-label-md text-label-md font-bold uppercase mb-6 text-on-surface">Contact</p>
         <ul class="space-y-4">
           <li class="flex items-center gap-3 font-body-md text-body-md text-on-surface-variant">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+            <Icon name="mail" class="text-[20px]" />
             <a class="break-all hover:text-primary underline" href="mailto:info@talent2empower.nl"
               >info@talent2empower.nl</a
             >
           </li>
           <li class="flex items-center gap-3 font-body-md text-body-md text-on-surface-variant">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span
-            >
+            <Icon name="location_on" class="text-[20px]" />
             Nederland, Diverse locaties
           </li>
         </ul>

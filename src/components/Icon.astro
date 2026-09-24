@@ -1,0 +1,58 @@
+---
+// Inline SVG icon from Material Symbols (outlined style), resolved at build time so pages ship
+// no icon font. Icons are decorative (aria-hidden); give the surrounding link or button the
+// accessible name. Size follows the font size: pass a text-* size class, default 24px.
+import { icons as materialSymbols } from '@iconify-json/material-symbols';
+
+interface Props {
+  /** Material Symbols name, e.g. "arrow_forward" or "arrow-forward". */
+  name: string;
+  /** Use the filled variant instead of the outlined one. */
+  filled?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const { name, filled = false, class: className = '', style } = Astro.props;
+
+type IconSet = typeof materialSymbols;
+const resolve = (
+  set: IconSet,
+  key: string
+): { body: string; width?: number; height?: number } | undefined => {
+  if (set.icons[key]) return set.icons[key];
+  const alias = set.aliases?.[key];
+  return alias ? resolve(set, alias.parent) : undefined;
+};
+
+const base = name.replace(/_/g, '-');
+const icon =
+  (!filled && resolve(materialSymbols, `${base}-outline`)) || resolve(materialSymbols, base);
+if (!icon) throw new Error(`Icon "${name}" not found in @iconify-json/material-symbols`);
+
+const width = icon.width ?? materialSymbols.width ?? 24;
+const height = icon.height ?? materialSymbols.height ?? 24;
+const hasSize =
+  /\btext-(\[|xs\b|sm\b|base\b|lg\b|\d?xl\b|headline|body|label|display|caption)/.test(className);
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${width} ${height}`}
+  width="1em"
+  height="1em"
+  fill="currentColor"
+  aria-hidden="true"
+  focusable="false"
+  class:list={['icon', !hasSize && 'text-[24px]', className]}
+  style={style}
+  set:html={icon.body}
+/>
+
+<style>
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+</style>
