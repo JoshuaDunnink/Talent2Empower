@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ArticleList from '../../../components/ArticleList.astro';
+import Section from '../../../components/Section.astro';
+import { audiences, getArticles, type Audience } from '../../../lib/articles';
+
+export function getStaticPaths() {
+  return audiences.map((audience) => ({ params: { audience: audience.id }, props: { audience } }));
+}
+
+const { audience } = Astro.props as { audience: (typeof audiences)[number] };
+const articles = (await getArticles()).filter(
+  (article) => article.data.audience === (audience.id as Audience)
+);
+---
+
+<BaseLayout
+  title={`Kennisbank ${audience.label.toLowerCase()}`}
+  description={`Artikelen ${audience.label.toLowerCase()} over hoogbegaafde en sensitieve kinderen: kosten, aanpak en wat u zelf kunt doen.`}
+>
+  <Section tone="tint" compact>
+    <nav aria-label="Kruimelpad" class="text-small mb-3">
+      <a class="inline-block py-2.5 text-primary underline" href="/kennisbank/">Kennisbank</a>
+    </nav>
+    <h1 class="text-display font-display text-ink">{audience.label}</h1>
+  </Section>
+  <Section tone="white">
+    <ArticleList articles={articles} current={audience.id} />
+  </Section>
+</BaseLayout>

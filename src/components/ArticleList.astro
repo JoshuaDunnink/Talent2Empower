@@ -1,0 +1,88 @@
+---
+// Knowledge-base overview: audience filter (plain links, works without JavaScript) and the
+// article list. Used by /kennisbank/ and /kennisbank/doelgroep/<audience>/.
+import Button from './Button.astro';
+import { audienceById, audiences, formatDate, type Article, type Audience } from '../lib/articles';
+
+interface Props {
+  articles: Article[];
+  current?: Audience;
+}
+
+const { articles, current } = Astro.props;
+const filters = [{ href: '/kennisbank/', label: 'Alle artikelen', id: undefined }].concat(
+  audiences.map((a) => ({ href: `/kennisbank/doelgroep/${a.id}/`, label: a.label, id: a.id }))
+);
+---
+
+<nav aria-label="Filter op doelgroep" class="mb-10">
+  <ul class="flex flex-wrap gap-3">
+    {
+      filters.map((filter) => {
+        const active = filter.id === current;
+        return (
+          <li>
+            <a
+              href={filter.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-11 items-center rounded-lg border px-4 font-semibold transition-colors duration-150',
+                active
+                  ? 'border-primary bg-primary text-white'
+                  : 'border-line bg-surface text-primary hover:border-primary',
+              ]}
+            >
+              {filter.label}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+{
+  articles.length === 0 ? (
+    <div class="rounded-2xl bg-surface-tint p-8">
+      <p class="text-h3 font-display text-ink mb-2">Hier komen binnenkort artikelen</p>
+      <p class="text-body text-ink-soft max-w-[55ch]">
+        We schrijven antwoorden op de vragen die ouders, scholen en sportverenigingen ons stellen.
+        Hebt u nu al een vraag? Stel hem ons, dan helpen we u verder.
+      </p>
+      <div class="mt-4">
+        <Button href="/contact/" variant="link">
+          Stel uw vraag
+        </Button>
+      </div>
+    </div>
+  ) : (
+    <ul class="grid gap-6 md:grid-cols-2">
+      {articles.map((article) => (
+        <li>
+          <a
+            href={`/kennisbank/${article.id}/`}
+            class="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-6 transition-[border-color,box-shadow] duration-150 hover:border-primary hover:shadow-soft md:p-8"
+          >
+            <p class="text-label text-primary">
+              {audienceById(article.data.audience).label}
+              {article.data.draft && (
+                <span class="ml-2 rounded bg-note px-2 py-0.5 text-on-note">Concept</span>
+              )}
+            </p>
+            <h2 class="text-h3 font-display text-ink group-hover:text-primary">
+              {article.data.title}
+            </h2>
+            <p class="text-body text-ink-soft">{article.data.description}</p>
+            {article.data.date && (
+              <p class="mt-auto text-small text-ink-muted">
+                <time datetime={article.data.date.toISOString()}>
+                  {formatDate(article.data.date)}
+                </time>
+              </p>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

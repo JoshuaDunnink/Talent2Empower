@@ -1,0 +1,141 @@
+---
+// Knowledge-base article (ticket G-01): title, meta, body, author box, audience CTA, related
+// articles and BlogPosting structured data. Drafts get a "Concept" note and noindex.
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaPanel from '../../components/CtaPanel.astro';
+import Icon from '../../components/Icon.astro';
+import { audienceById, formatDate, getArticles, type Article } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await getArticles();
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article, articles },
+  }));
+}
+
+const { article, articles } = Astro.props as { article: Article; articles: Article[] };
+const { Content } = await render(article);
+const { title, description, author, date, updated, draft } = article.data;
+const audience = audienceById(article.data.audience);
+const related = articles
+  .filter((other) => other.id !== article.id && other.data.audience === article.data.audience)
+  .slice(0, 3);
+
+const url = new URL(`/kennisbank/${article.id}/`, Astro.site).href;
+const blogPosting =
+  !draft && date
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          headline: title,
+          description,
+          datePublished: date.toISOString(),
+          ...(updated && { dateModified: updated.toISOString() }),
+          author: { '@type': 'Person', name: author },
+          publisher: { '@type': 'Organization', name: 'Talent2Empower' },
+          mainEntityOfPage: url,
+          inLanguage: 'nl-NL',
+        },
+      ]
+    : [];
+---
+
+<BaseLayout title={title} description={description} noindex={draft} jsonLd={blogPosting}>
+  <article>
+    <header class="bg-surface-tint py-12 md:py-16">
+      <div class="mx-auto max-w-reading px-margin-mobile md:px-margin-desktop">
+        <nav aria-label="Kruimelpad" class="text-small text-ink-muted mb-6">
+          <a class="inline-block py-2.5 text-primary underline" href="/kennisbank/">Kennisbank</a>
+          <span aria-hidden="true"> / </span>
+          <a
+            class="inline-block py-2.5 text-primary underline"
+            href={`/kennisbank/doelgroep/${audience.id}/`}>{audience.label}</a
+          >
+        </nav>
+        {
+          draft && (
+            <p class="legal-draft" role="note">
+              Concept: dit artikel is nog niet gepubliceerd en wordt door Talent2Empower
+              gecontroleerd.
+            </p>
+          )
+        }
+        <h1 class="text-display font-display text-ink mb-5">{title}</h1>
+        <p class="text-body-lg text-ink-soft mb-6">{description}</p>
+        <p class="text-small text-ink-muted">
+          {author}
+          {
+            date && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <time datetime={date.toISOString()}>{formatDate(date)}</time>
+              </>
+            )
+          }
+        </p>
+      </div>
+    </header>
+
+    <div
+      class="prose-article mx-auto max-w-reading px-margin-mobile py-12 md:px-margin-desktop md:py-16"
+    >
+      <Content />
+    </div>
+
+    <aside
+      aria-label="Over de auteur"
+      class="mx-auto mb-4 max-w-reading px-margin-mobile md:px-margin-desktop"
+    >
+      <div class="flex gap-5 rounded-2xl border border-line bg-surface p-6">
+        <div
+          class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary-wash text-primary"
+        >
+          <Icon name="person" class="text-[32px]" />
+        </div>
+        <div>
+          <p class="text-h4 font-display text-ink">{author}</p>
+          <p class="text-body text-ink-soft">
+            [AANVULLEN: korte achtergrond van de auteur: rol, opleiding en ervaring]
+          </p>
+        </div>
+      </div>
+    </aside>
+  </article>
+
+  <CtaPanel
+    title="Wilt u bespreken wat u ziet?"
+    text="Vertel ons wat er speelt. Samen kijken we wat er nodig is."
+    primary={audience.cta}
+    secondary={audience.id === 'ouders'
+      ? { href: '/checklist-ouders/', label: 'Download de checklist' }
+      : undefined}
+  />
+
+  {
+    related.length > 0 && (
+      <section aria-labelledby="gerelateerd-titel" class="bg-canvas pb-16 md:pb-24">
+        <div class="mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
+          <h2 id="gerelateerd-titel" class="text-h2 font-display text-ink mb-8">
+            Lees ook
+          </h2>
+          <ul class="grid gap-6 md:grid-cols-3">
+            {related.map((other) => (
+              <li>
+                <a
+                  href={`/kennisbank/${other.id}/`}
+                  class="flex h-full flex-col gap-2 rounded-2xl border border-line bg-surface p-6 transition-[border-color,box-shadow] duration-150 hover:border-primary hover:shadow-soft"
+                >
+                  <span class="text-h4 font-display text-ink">{other.data.title}</span>
+                  <span class="text-small text-ink-soft">{other.data.description}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

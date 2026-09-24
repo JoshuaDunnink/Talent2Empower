@@ -123,6 +123,22 @@ nieuwe leadmagneet krijgt een regel in `DOWNLOADS` in `public/contact.php`.
 
 ---
 
+## Kennisbank
+
+Artikelen staan als Markdown in `src/content/artikelen/` (frontmatter: `title`, `description`,
+`audience`, `author`, `date`, `draft`). Een artikel met `draft: true` verschijnt alleen in
+`npm run dev` en in een reviewbuild:
+
+```bash
+PUBLIC_SHOW_DRAFTS=true npm run build
+```
+
+Deploy nooit een reviewbuild. Publiceren: zet `draft: false` en vul `date` in met de echte
+publicatiedatum. Pas dan komt het artikel in de sitemap, de RSS-feed
+(`/kennisbank/rss.xml`) en de gestructureerde data.
+
+---
+
 ## Omgevingsvariabelen
 
 Kopieer `.env.example` naar `.env` en vul uw gegevens in.

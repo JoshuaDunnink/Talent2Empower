@@ -476,10 +476,17 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
 ## Sprint 5: growth
 
 ### G-01 Knowledge base (blog)
-- [ ] Effort: L · Depends on: F-01, D-02 · Files: `src/content/`, `src/pages/kennisbank/`
+- [x] Effort: L · Depends on: F-01, D-02 · Files: `src/content/`, `src/pages/kennisbank/`
 - Astro content collection `artikelen` with frontmatter (title, description, date, audience,
   author), an index page with audience filters, an article layout with author box, related
   articles and the audience CTA, RSS, and `BlogPosting` JSON-LD.
+- *Done 2026-09-24: collection `artikelen` (`src/content.config.ts`; `date` stays empty until
+  publication), `/kennisbank/`, filters as static pages `/kennisbank/doelgroep/<audience>/`,
+  article layout with breadcrumb, author box, audience CTA, related articles and `BlogPosting`
+  JSON-LD, RSS at `/kennisbank/rss.xml` (published only). Drafts show in `npm run dev` and in
+  review builds (`PUBLIC_SHOW_DRAFTS=true npm run build`, never deploy one), with a "Concept"
+  note and noindex. Footer links to the kennisbank; it shows an honest empty state until the
+  first article is published.*
 
 ### G-02 First three articles
 - [ ] Effort: L · Depends on: G-01, O-05 · Skill: `content-compass-artikelschrijver`, then

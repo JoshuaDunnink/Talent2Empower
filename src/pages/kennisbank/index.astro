@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import Section from '../../components/Section.astro';
+import { getArticles } from '../../lib/articles';
+
+const articles = await getArticles();
+---
+
+<BaseLayout
+  title="Kennisbank"
+  description="Antwoorden op de vragen van ouders, scholen en sportverenigingen over hoogbegaafde en sensitieve kinderen: kosten, aanpak en wat u zelf kunt doen."
+>
+  <Section tone="tint" compact>
+    <h1 class="text-display font-display text-ink mb-4">Kennisbank</h1>
+    <p class="text-body-lg text-ink-soft max-w-[55ch]">
+      Eerlijke antwoorden op de vragen die ouders, scholen en sportverenigingen ons stellen: over
+      kosten, over de aanpak, en over wat u zelf al kunt doen.
+    </p>
+  </Section>
+  <Section tone="white">
+    <ArticleList articles={articles} />
+  </Section>
+</BaseLayout>
