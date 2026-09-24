@@ -6,11 +6,14 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** Keep this page out of search results (e.g. thank-you pages). */
+  noindex?: boolean;
 }
 
 const {
   title,
   description = 'Talent2Empower - Ondersteuning voor ouders, scholen en sportverenigingen.',
+  noindex = false,
 } = Astro.props;
 ---
 
@@ -21,6 +24,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"

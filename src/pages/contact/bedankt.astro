@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Bedankt voor uw bericht"
+  description="Uw bericht aan Talent2Empower is verstuurd."
+  noindex
+>
+  <section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-bright">
+    <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-outline-variant p-8 md:p-12">
+      <h1 class="font-headline-md text-3xl md:text-4xl font-bold text-on-background mb-6">
+        Bedankt voor uw bericht
+      </h1>
+      <p class="text-body-lg text-on-surface-variant mb-6">
+        Uw bericht is bij ons binnen. We lezen het zorgvuldig en nemen [AANVULLEN: reactietermijn]
+        contact met u op via het e-mailadres dat u heeft ingevuld.
+      </p>
+      <h2 class="font-headline-md text-xl font-bold text-primary mb-3">Wat gebeurt er nu?</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-body-md text-on-surface mb-8">
+        <li>We lezen uw bericht en bekijken wat er bij uw kind, uw klas of uw club speelt.</li>
+        <li>We nemen contact met u op om een kennismakingsgesprek te plannen.</li>
+        <li>
+          In dat gesprek ontdekken we samen wat nodig is. [AANVULLEN: duur, kosten en vorm van het
+          kennismakingsgesprek]
+        </li>
+      </ol>
+      <p class="text-body-md text-on-surface-variant mb-8">
+        Geen e-mail van ons ontvangen? Kijk dan ook in uw map met ongewenste e-mail, of mail ons
+        direct via
+        <a class="text-primary underline break-all" href="mailto:info@talent2empower.nl"
+          >info@talent2empower.nl</a
+        >.
+      </p>
+      <a
+        class="inline-flex items-center justify-center px-8 py-4 rounded-lg border-2 border-primary text-primary font-bold hover:bg-primary/5 transition-colors"
+        href="/">Terug naar de homepage</a
+      >
+    </div>
+  </section>
+</BaseLayout>

@@ -63,7 +63,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
 ## Sprint 1: make it work and honest (blocking)
 
 ### R-01 Contact form that sends
-- [ ] Priority: highest · Effort: M · Needs owner: O-04 (default: PHP) · Files:
+- [x] Priority: highest · Effort: M · Needs owner: O-04 (default: PHP) · Files:
   `src/pages/contact.astro`, `public/contact.php` (new) or a service endpoint
 - Add `method="post"`, `action`, `name` and `id` on every field, `for` on every `<label>`,
   `autocomplete` (name, email), a required consent checkbox linking to `/privacy`, a honeypot
@@ -78,6 +78,10 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
 - Done when: a submission arrives in the inbox on a Strato test, the form works with keyboard
   only, axe shows no `select-name`/label violations, and `/contact?voor=scholen` preselects
   "School".
+- *Done 2026-09-24 (code): form posts to `public/contact.php`, preselect, inline errors,
+  consent, honeypot + timing, `/contact/bedankt`. Tested locally with a stub endpoint and
+  keyboard only; axe shows no label/select violations. **Still to do by the owner:** a real
+  submission on Strato to confirm delivery (see README, "Contactformulier").*
 
 ### R-02 Buttons that go somewhere
 - [ ] Priority: highest · Effort: S · Files: `src/pages/voor-ouders.astro:25`,

@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Contact - Talent2Empower"
+  title="Contact"
   description="Neem contact op met Talent2Empower. Wij helpen je graag verder met vragen over ouders, scholen of sportverenigingen."
 >
   <section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-bright">
@@ -70,74 +70,119 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <!-- Contact Form -->
         <div class="p-12 bg-white">
-          <form class="space-y-8">
+          <form
+            id="formulier"
+            class="space-y-8"
+            method="post"
+            action="/contact.php"
+            data-contact-form
+          >
+            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+
             <div class="grid sm:grid-cols-2 gap-8">
-              <div class="space-y-3">
-                <label
-                  class="font-label-sm text-xs font-bold uppercase tracking-wider text-on-surface-variant"
-                  >Volledige Naam</label
-                >
+              <div class="space-y-2 min-w-0">
+                <label class="form-label" for="naam">Naam</label>
                 <input
-                  class="w-full px-5 py-4 rounded-xl border-2 border-surface-container-high focus:outline-none focus:border-primary bg-surface/50 font-body transition-colors"
-                  placeholder="Uw naam"
-                  required
+                  class="form-field"
+                  id="naam"
+                  name="naam"
                   type="text"
-                />
-              </div>
-              <div class="space-y-3">
-                <label
-                  class="font-label-sm text-xs font-bold uppercase tracking-wider text-on-surface-variant"
-                  >E-mailadres</label
-                >
-                <input
-                  class="w-full px-5 py-4 rounded-xl border-2 border-surface-container-high focus:outline-none focus:border-primary bg-surface/50 font-body transition-colors"
-                  placeholder="naam@voorbeeld.nl"
+                  autocomplete="name"
+                  maxlength="100"
                   required
-                  type="email"
+                  aria-describedby="naam-fout"
                 />
+                <p class="form-error" id="naam-fout"></p>
+              </div>
+              <div class="space-y-2 min-w-0">
+                <label class="form-label" for="email">E-mailadres</label>
+                <input
+                  class="form-field"
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  spellcheck="false"
+                  placeholder="naam@voorbeeld.nl"
+                  maxlength="200"
+                  required
+                  aria-describedby="email-fout"
+                />
+                <p class="form-error" id="email-fout"></p>
               </div>
             </div>
 
-            <div class="space-y-3">
-              <label
-                class="font-label-sm text-xs font-bold uppercase tracking-wider text-on-surface-variant"
-                >Ik ben geïnteresseerd voor:</label
-              >
+            <div class="space-y-2">
+              <label class="form-label" for="voor">Ik ben geïnteresseerd voor:</label>
               <div class="relative">
                 <select
-                  class="w-full px-5 py-4 rounded-xl border-2 border-surface-container-high focus:outline-none focus:border-primary bg-surface/50 font-body appearance-none transition-colors"
+                  class="form-field appearance-none pr-12"
+                  id="voor"
+                  name="voor"
+                  required
+                  aria-describedby="voor-fout"
                 >
-                  <option>Kies een optie</option>
-                  <option>Ouder - Rust voor mijn gezin</option>
-                  <option>School - Controle & CoFun</option>
-                  <option>Sport - Professionalisering</option>
-                  <option>Anders</option>
+                  <option value="">Kies een optie</option>
+                  <option value="ouders">Ouder</option>
+                  <option value="scholen">School</option>
+                  <option value="sport">Sportvereniging</option>
+                  <option value="anders">Anders</option>
                 </select>
                 <div
                   class="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-primary"
                 >
-                  <span class="material-symbols-outlined">expand_more</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
                 </div>
               </div>
+              <p class="form-error" id="voor-fout"></p>
             </div>
 
-            <div class="space-y-3">
-              <label
-                class="font-label-sm text-xs font-bold uppercase tracking-wider text-on-surface-variant"
-                >Uw Bericht</label
-              >
+            <div class="space-y-2">
+              <label class="form-label" for="bericht">Uw bericht</label>
               <textarea
-                class="w-full px-5 py-4 rounded-xl border-2 border-surface-container-high focus:outline-none focus:border-primary bg-surface/50 font-body transition-colors"
+                class="form-field"
+                id="bericht"
+                name="bericht"
                 placeholder="Hoe kunnen we uw situatie verbeteren?"
                 rows="5"
-                required></textarea>
+                maxlength="5000"
+                required
+                aria-describedby="bericht-fout"></textarea>
+              <p class="form-error" id="bericht-fout"></p>
             </div>
 
+            <div class="space-y-2">
+              <div class="flex items-start gap-3">
+                <input
+                  class="form-check"
+                  id="toestemming"
+                  name="toestemming"
+                  type="checkbox"
+                  value="ja"
+                  required
+                  aria-describedby="toestemming-fout"
+                />
+                <label class="text-body-md text-on-surface" for="toestemming">
+                  Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in de
+                  <a class="text-primary underline" href="/privacy">privacyverklaring</a>.
+                </label>
+              </div>
+              <p class="form-error" id="toestemming-fout"></p>
+            </div>
+
+            <!-- Spam traps: a field people never see, and the time the form was opened. -->
+            <div class="form-trap" aria-hidden="true">
+              <label for="website">Laat dit veld leeg</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <input type="hidden" name="t" value="" data-started />
+
             <button
-              class="w-full py-5 bg-secondary text-on-secondary rounded-xl font-body font-bold text-lg hover:bg-secondary-container transition-all shadow-xl shadow-secondary/20 active:scale-[0.98]"
+              class="w-full py-5 bg-secondary text-on-secondary rounded-xl font-body font-bold text-lg hover:bg-secondary-container transition-colors shadow-xl shadow-secondary/20 active:scale-[0.98]"
               type="submit"
             >
-              Bericht Verzenden
+              Bericht versturen
             </button>
           </form>
 
@@ -162,3 +207,74 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('#form-status')!;
+    const params = new URLSearchParams(window.location.search);
+
+    // Preselect the audience from ?voor=ouders|scholen|sport|anders
+    const audience = form.querySelector<HTMLSelectElement>('#voor')!;
+    const voor = params.get('voor');
+    if (voor && [...audience.options].some((option) => option.value === voor)) {
+      audience.value = voor;
+    }
+
+    // Record when the form was opened; contact.php rejects posts sent within seconds.
+    const started = form.querySelector<HTMLInputElement>('[data-started]');
+    if (started) started.value = String(Math.floor(Date.now() / 1000));
+
+    // Messages after a server-side rejection (contact.php redirects back with ?fout=)
+    const serverErrors: Record<string, string> = {
+      velden: 'Niet alle velden waren goed ingevuld. Controleer uw gegevens en verstuur opnieuw.',
+      toestemming:
+        'Geef toestemming voor de verwerking van uw gegevens om het bericht te versturen.',
+      verzenden:
+        'Uw bericht kon niet worden verstuurd. Probeer het later opnieuw of mail naar info@talent2empower.nl.',
+    };
+    const fout = params.get('fout');
+    if (fout && serverErrors[fout]) {
+      status.textContent = serverErrors[fout];
+      status.classList.add('is-error');
+    }
+
+    // Inline validation with Dutch messages. Without JavaScript the browser validates natively.
+    const messages: Record<string, string> = {
+      naam: 'Vul uw naam in.',
+      email: 'Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.',
+      voor: 'Kies waar uw vraag over gaat.',
+      bericht: 'Schrijf kort wat er speelt.',
+      toestemming: 'Geef toestemming om uw bericht te kunnen versturen.',
+    };
+    const fields = Object.keys(messages).map(
+      (id) => form.querySelector<HTMLInputElement>(`#${id}`)!
+    );
+    const validate = (field: HTMLInputElement) => {
+      const valid = field.checkValidity();
+      field.setAttribute('aria-invalid', String(!valid));
+      form.querySelector<HTMLElement>(`#${field.id}-fout`)!.textContent = valid
+        ? ''
+        : messages[field.id];
+      return valid;
+    };
+
+    form.noValidate = true;
+    form.addEventListener('submit', (event) => {
+      const invalid = fields.filter((field) => !validate(field));
+      if (invalid.length === 0) return;
+      event.preventDefault();
+      status.textContent =
+        invalid.length === 1
+          ? 'Eén veld is nog niet goed ingevuld.'
+          : `${invalid.length} velden zijn nog niet goed ingevuld.`;
+      status.classList.add('is-error');
+      invalid[0].focus();
+    });
+    for (const field of fields) {
+      const revalidate = () => field.hasAttribute('aria-invalid') && validate(field);
+      field.addEventListener('input', revalidate);
+      field.addEventListener('change', revalidate);
+    }
+  }
+</script>

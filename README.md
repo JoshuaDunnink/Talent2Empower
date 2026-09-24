@@ -92,6 +92,24 @@ vingerafdruk controleert en toevoegt.
 
 ---
 
+## Contactformulier
+
+Het formulier op `/contact` post naar `public/contact.php` (komt mee in `dist/`). Het script
+controleert de velden, weert spam met een verborgen veld en een minimale invultijd, verstuurt
+het bericht met PHP `mail()` naar `info@talent2empower.nl` en stuurt de bezoeker door naar
+`/contact/bedankt/`. Er wordt niets op de server opgeslagen.
+
+Na elke deploy met een formulierwijziging:
+
+1. Verstuur een testbericht via de live site en controleer dat het in de inbox aankomt (ook
+   de map ongewenste e-mail).
+2. Komt er niets aan, controleer dan in het Strato-klantenpaneel of PHP-mail aan staat. Is
+   `mail()` uitgeschakeld, vervang dan de `mail()`-aanroep door verzending via de SMTP-server
+   van Strato (bijvoorbeeld met PHPMailer), met de inloggegevens buiten de webroot en nooit
+   in git.
+
+---
+
 ## Omgevingsvariabelen
 
 Kopieer `.env.example` naar `.env` en vul uw gegevens in.
