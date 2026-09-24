@@ -40,13 +40,12 @@ const successes = [
 
 const faq = [
   {
-    question: 'Wat kost begeleiding voor mijn kind?',
-    answer:
-      'De prijs hangt af van [AANVULLEN: prijsfactoren]. Individuele coaching kost [AANVULLEN: tarief]; een peergroep kost [AANVULLEN: tarief].',
-  },
-  {
     question: 'Wordt begeleiding vergoed?',
     answer: '[AANVULLEN: welke vergoeding mogelijk is, en via wie]',
+  },
+  {
+    question: 'Hoe snel kan mijn kind starten?',
+    answer: '[AANVULLEN: wachttijd en startmoment]',
   },
   {
     question: 'Hoe lang duurt een traject?',
@@ -190,7 +189,7 @@ const faq = [
 
   <!-- The plan -->
   <Section tone="white" labelledby="plan-titel">
-    <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo gaat het in drie stappen</h2>
+    <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
     <div class="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
       <Button href={directCta.href}>{directCta.label}</Button>
@@ -218,7 +217,7 @@ const faq = [
       </div>
       <div class="lg:col-span-5 lg:self-end">
         <p class="text-body-lg text-on-dark-soft border-l-2 border-primary-on-dark pl-6">
-          Hoe langer een kind zich niet begrepen voelt, hoe verder het zich terugtrekt, thuis en op
+          Hoe langer uw kind zich niet begrepen voelt, hoe verder het zich terugtrekt, thuis en op
           school. Intussen blijft de spanning in huis. [AANVULLEN: laten toetsen door de
           begeleiders]
         </p>
@@ -265,7 +264,7 @@ const faq = [
       </li>
       <li class="flex gap-3">
         <Icon name="check_circle" class="mt-0.5 text-[20px] text-primary" />
-        Duur en aantal sessies: [AANVULLEN]
+        Duur en aantal sessies: [AANVULLEN: gebruikelijke duur en aantal sessies]
       </li>
       <li class="flex gap-3">
         <Icon name="check_circle" class="mt-0.5 text-[20px] text-primary" />
@@ -281,7 +280,7 @@ const faq = [
 
   <CtaPanel
     title="Rust begint met een gesprek"
-    text="Heeft u het gevoel dat uw kind meer in zijn mars heeft, maar weet u niet hoe u dat naar boven haalt? Plan een vrijblijvend kennismakingsgesprek."
+    text="Ziet u dat uw kind meer in zijn mars heeft, maar weet u niet hoe u dat naar boven haalt? Plan een vrijblijvend kennismakingsgesprek. Of zet eerst zelf op een rij wat u ziet, met de checklist voor ouders."
     primary={directCta}
     secondary={checklistCta}
   />

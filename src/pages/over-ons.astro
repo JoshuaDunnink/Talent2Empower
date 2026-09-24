@@ -19,7 +19,7 @@ const promises = [
   {
     icon: 'handshake',
     title: 'Wat u vertelt, blijft bij ons',
-    text: 'Wat u ons over uw kind, uw leerlingen of uw leden vertelt, behandelen we vertrouwelijk. We delen het alleen met anderen als u daar vooraf toestemming voor geeft.',
+    text: 'Wat u ons over uw kind, uw leerlingen of uw leden vertelt, behandelen we vertrouwelijk. We delen het alleen met anderen als u daar vooraf toestemming voor geeft. [AANVULLEN: laten toetsen door de eigenaar]',
   },
   {
     icon: 'trending_up',
@@ -39,7 +39,7 @@ const steps = [
   },
   {
     title: 'Begeleiding',
-    text: 'Het kind, uw team of uw trainers gaan aan de slag, met ons ernaast.',
+    text: 'Uw kind, uw team of uw trainers gaan aan de slag, met ons ernaast.',
   },
 ];
 ---
@@ -54,7 +54,7 @@ const steps = [
     lead="Daarom helpen wij ouders, scholen en sportverenigingen zien wat een hoogbegaafd of sensitief kind nodig heeft."
     image={overOnsWerkplek}
     imageAlt="Bureau en stoel bij een raam, met een lamp en een plant"
-    primary={{ href: '/contact/', label: 'Plan een kennismakingsgesprek' }}
+    primary={{ href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' }}
   />
 
   <!-- Empathy and why we exist -->
@@ -62,13 +62,13 @@ const steps = [
     <h2 id="waarom-titel" class="text-h2 font-display text-ink mb-6">Waarom we dit werk doen</h2>
     <div class="space-y-5 text-body-lg text-ink-soft">
       <p>
-        We weten hoe het voelt om te zien dat een kind meer in zich heeft, en niet te weten hoe u
-        dat naar boven haalt. Het kind presteert onder zijn kunnen, trekt zich terug of haakt af.
-        Thuis, in de klas en op de club zoekt u naar wat helpt.
+        U ziet dat een kind meer in zich heeft, maar niet hoe u dat naar boven haalt. Het presteert
+        onder zijn kunnen, trekt zich terug of haakt af. Thuis, in de klas en op de club zoekt u
+        naar wat helpt. Daarin bent u niet de enige.
       </p>
       <p>
-        Het is niet goed dat een kind dat anders denkt of voelt, vastloopt omdat niemand ziet wat
-        het nodig heeft. Talent2Empower is ontstaan uit de overtuiging dat talent altijd gezien moet
+        Een kind dat anders denkt of voelt, hoort niet vast te lopen omdat niemand ziet wat het
+        nodig heeft. Talent2Empower is ontstaan uit de overtuiging dat talent altijd gezien moet
         worden.
       </p>
       <p>[AANVULLEN: wie begon Talent2Empower, wanneer en waarom?]</p>
@@ -110,13 +110,14 @@ const steps = [
 
   <!-- The process -->
   <Section tone="white" labelledby="proces-titel">
-    <h2 id="proces-titel" class="text-h2 font-display text-ink mb-12">Het proces is eenvoudig</h2>
+    <h2 id="proces-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
   </Section>
 
   <CtaPanel
     title="Zet de eerste stap"
-    text="Plan een kennismakingsgesprek, zodat u weet wat uw kind, uw klas of uw club nodig heeft. U hoort binnen [AANVULLEN: reactietermijn] van ons."
-    primary={{ href: '/contact/', label: 'Plan een kennismakingsgesprek' }}
+    text="Vertel ons wat er speelt bij uw kind, uw klas of uw club. U hoort binnen [AANVULLEN: reactietermijn] van ons."
+    primary={{ href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' }}
+    otherAudiences
   />
 </BaseLayout>

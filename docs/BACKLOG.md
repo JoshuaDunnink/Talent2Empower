@@ -379,10 +379,18 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
   of the kennismaking stay `[AANVULLEN]` (O-02).*
 
 ### M-09 Consistency pass
-- [ ] Effort: S · Depends on: M-02..M-08
+- [x] Effort: S · Depends on: M-02..M-08
 - Run `zwakke-taal-coach` and `copy-coach-assistent` over the rendered text of all pages
   (`dist/`), fix u/je slips, Title Case, English words, hollow phrases; verify one CTA label per
   audience site-wide.
+- *Done 2026-09-24: `zwakke-taal-coach` + tone of voice, and `copy-coach-assistent` +
+  `cialdini-sales-coach` + `question-first-coach` run over the rendered text of all pages (two
+  review agents); fixes applied: jargon explained on first use, passive "beziggehouden" gone,
+  over-ons reader-first, unconfirmed "diverse locaties" / "We weten hoe het voelt" /
+  certification / "Ja" removed, one heading for the plan ("Zo werkt het"), hebt/homepagina
+  consistent, fixed CTA labels everywhere, schools and clubs get their own CTA on mixed pages,
+  extra buyer questions as `[AANVULLEN]`, no automatic hyphenation in headings. Still open:
+  photos with people (D-05, owner) and the schools/sports lead magnets (M-06).*
 
 ---
 

@@ -28,8 +28,8 @@ const steps = [
     text: 'We kijken samen naar wat er al staat en waar leerlingen nog buiten beeld blijven. U krijgt een plan dat bij uw school past.',
   },
   {
-    title: 'Invoeren en borgen',
-    text: 'Uw team werkt met CoFun en krijgt training. In vaste intervisiemomenten bespreekt het team situaties uit de eigen klas, zodat de aanpak blijft staan.',
+    title: 'Invoeren en vasthouden',
+    text: 'Uw team werkt met CoFun en krijgt training. In intervisie – vaste momenten waarop collega’s situaties uit hun eigen klas bespreken – blijft de aanpak staan, ook als de begeleiding stopt.',
   },
 ];
 
@@ -49,7 +49,7 @@ const skills = [
 ];
 
 const successes = [
-  'Hoogbegaafde leerlingen groeien, in plaats van dat ze beziggehouden worden.',
+  'Hoogbegaafde leerlingen groeien, in plaats van dat ze alleen extra werk krijgen.',
   'Uw team herkent eerder welke leerling vastloopt.',
   'Leerkrachten weten wat werkt in hun eigen klas, ook als die vol is.',
   'U werkt met materialen die u morgen in de klas gebruikt.',
@@ -59,7 +59,7 @@ const faq = [
   {
     question: 'Wat is CoFun precies?',
     answer:
-      'CoFun is ons programma voor scholen, gericht op de executieve en cognitieve functies die bij snelle denkers vaak achterblijven. Wij begeleiden uw team bij het inpassen in het dagelijkse rooster. [AANVULLEN: wat leerlingen concreet doen, hoe vaak en hoe lang]',
+      'CoFun is ons programma voor scholen, gericht op de executieve en cognitieve functies die bij snelle denkers vaak achterblijven. Wij helpen uw team om CoFun in het dagelijkse rooster in te passen. [AANVULLEN: wat leerlingen concreet doen, hoe vaak en hoe lang]',
   },
   {
     question: 'Is het voor het primair onderwijs, het voortgezet onderwijs of beide?',
@@ -105,6 +105,10 @@ const faq = [
     answer: '[AANVULLEN: op school, online of beide]',
   },
   {
+    question: 'Hoe ziet u of het werkt?',
+    answer: '[AANVULLEN: hoe school en team de groei van leerlingen volgen]',
+  },
+  {
     question: 'Hoe verloopt het adviesgesprek?',
     answer:
       'Het gesprek is vrijblijvend. We bespreken welke leerlingen u ziet en wat u al doet. [AANVULLEN: kosten, duur en vorm: op school of online]',
@@ -114,7 +118,7 @@ const faq = [
 
 <BaseLayout
   title="Hoogbegaafde leerlingen laten groeien"
-  description="Voor scholen die hoogbegaafde leerlingen echt willen laten groeien, ook in een drukke klas: het programma CoFun en training voor uw team."
+  description="Met CoFun, ons programma voor scholen, en training voor uw team groeien hoogbegaafde leerlingen, ook in een drukke klas."
 >
   <PageHero
     title="Hoogbegaafde leerlingen echt laten groeien – ook in een drukke klas"
@@ -168,7 +172,7 @@ const faq = [
           geheugen en redeneren.
         </p>
         <p class="text-body-lg text-ink-soft">
-          Wij begeleiden uw team bij het inpassen in het dagelijkse rooster. [AANVULLEN: wat
+          Wij helpen uw team om CoFun in het dagelijkse rooster in te passen. [AANVULLEN: wat
           leerlingen concreet doen, hoe vaak en hoe lang]
         </p>
       </div>
@@ -184,10 +188,12 @@ const faq = [
     </div>
 
     <div class="mt-16">
-      <h3 class="text-h3 font-display text-ink mb-2">Professionalisering van leerkrachten</h3>
+      <h3 class="text-h3 font-display text-ink mb-2">
+        Professionalisering: uw team leert wat werkt in de klas
+      </h3>
       <p class="text-body text-ink-soft mb-8 max-w-[65ch]">
-        Trainingen en workshops die direct toepasbaar zijn in de drukke dagelijkse praktijk. Geen
-        rapport voor in de la, maar materialen die u morgen in de klas gebruikt.
+        Uw team volgt trainingen en workshops, en past het geleerde direct toe in de drukke klas.
+        Geen rapport voor in de la, maar materialen die u morgen in de klas gebruikt.
       </p>
       <ul class="grid gap-6 md:grid-cols-3">
         {
@@ -204,7 +210,7 @@ const faq = [
 
   <!-- The plan (one plan instead of two) -->
   <Section tone="white" labelledby="plan-titel">
-    <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo gaat het in drie stappen</h2>
+    <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
     <p class="text-small text-ink-muted mt-8">
       [AANVULLEN: klopt dit verloop, en hoe lang duurt elke stap?]
@@ -235,8 +241,8 @@ const faq = [
       </div>
       <div class="lg:col-span-5 lg:self-end">
         <p class="text-body-lg text-on-dark-soft border-l-2 border-primary-on-dark pl-6">
-          Een leerling die alleen beziggehouden wordt, raakt uitgekeken. Onderpresteren wordt dan
-          een patroon, en uw team blijft zoeken naar wat werkt. [AANVULLEN: laten toetsen door de
+          Een leerling die alleen extra werk krijgt, raakt uitgekeken. Onderpresteren wordt dan een
+          patroon, en uw team blijft zoeken naar wat werkt. [AANVULLEN: laten toetsen door de
           begeleiders]
         </p>
       </div>

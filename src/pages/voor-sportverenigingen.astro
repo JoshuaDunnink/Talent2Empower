@@ -59,7 +59,7 @@ const faq = [
   {
     question: 'Komt Talent2Empower naar onze club?',
     answer:
-      'Ja, de training van uw trainers vindt op locatie plaats. [AANVULLEN: bevestigen, en in welke regio]',
+      'De training van uw trainers vindt op locatie plaats. [AANVULLEN: bevestigen, en in welke regio]',
   },
   {
     question: 'Wat is een gestructureerd programma?',
@@ -67,8 +67,12 @@ const faq = [
       'Een leerlijn die stap voor stap opbouwt, met gerichte feedback per kind in plaats van één algemene training. [AANVULLEN: voorbeeld uit de praktijk]',
   },
   {
-    question: 'Wie zijn de coaches, en wie certificeert?',
+    question: 'Wie zijn de coaches, en zijn ze gecertificeerd?',
     answer: '[AANVULLEN: achtergrond van de coaches en wie de certificering erkent]',
+  },
+  {
+    question: 'Hoeveel trainers en teams kunnen meedoen?',
+    answer: '[AANVULLEN: aantal trainers en teams per traject]',
   },
   {
     question: 'Wat gebeurt er als de begeleiding stopt?',
@@ -84,16 +88,16 @@ const faq = [
 
 <BaseLayout
   title="Talentbegeleiding voor sportverenigingen"
-  description="Gestructureerde programma's en coach-de-coach voor sportverenigingen die talentvolle en sensitieve kinderen willen behouden en laten groeien."
+  description="Houd talentvolle en sensitieve kinderen bij uw club. Wij begeleiden uw trainers, zodat deze kinderen blijven en groeien."
 >
   <PageHero
     title="Houd talentvolle en sensitieve kinderen bij uw club"
-    lead="Met coach-de-coach leren uw trainers deze kinderen begrijpen en begeleiden, zodat ze blijven en groeien. [AANVULLEN: sport(en) en leeftijden]"
+    lead="Met coach-de-coach begeleiden wij uw trainers, zodat zij deze kinderen begrijpen en ze bij uw club blijven. [AANVULLEN: sport(en) en leeftijden]"
     image={sportSporthal}
     imageAlt="Lege sporthal met blauwe matten en tribunes"
     imageShape="landscape"
     primary={directCta}
-    secondary={{ href: '#aanpak', label: 'Bekijk de aanpak' }}
+    secondary={{ href: '#aanpak', label: 'Naar de aanpak' }}
   />
 
   <!-- Problem + insight -->
@@ -121,8 +125,8 @@ const faq = [
         </h3>
         <p class="text-body text-ink-soft">
           Een hoogbegaafd of sensitief kind neemt zijn manier van denken en voelen mee naar de
-          training. Een algemene training gaat daaraan voorbij; gerichte feedback van een trainer
-          die het kind ziet, niet.
+          training. Een algemene training gaat daaraan voorbij. Een trainer die het kind ziet, geeft
+          gerichte feedback.
         </p>
         <p class="text-small text-ink-muted mt-4">
           [AANVULLEN: laten toetsen door de eigenaar: waarom haken deze kinderen af in de sport?]
@@ -173,7 +177,7 @@ const faq = [
 
   <!-- The plan -->
   <Section tone="white" labelledby="plan-titel">
-    <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo gaat het in drie fases</h2>
+    <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
     <p class="text-small text-ink-muted mt-8">
       [AANVULLEN: klopt dit verloop, en hoe lang duurt elke fase?]

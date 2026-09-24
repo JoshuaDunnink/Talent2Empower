@@ -6,7 +6,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Contact"
-  description="Neem contact op met Talent2Empower. We helpen u graag verder met vragen over uw kind, uw school of uw sportvereniging."
+  description="Vertel ons wat er speelt bij uw kind, uw school of uw sportvereniging. Wij nemen contact met u op voor een eerste gesprek."
 >
   <section class="bg-surface-tint py-12 md:py-20">
     <div class="mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
@@ -36,8 +36,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li class="flex items-start gap-4">
               <Icon name="location_on" class="mt-1 text-[24px] text-primary-on-dark" />
               <div class="min-w-0">
-                <p class="text-label text-primary-on-dark">Locatie</p>
-                <p class="text-body-lg font-semibold break-words">Nederland, diverse locaties</p>
+                <p class="text-label text-primary-on-dark">Werkgebied</p>
+                <p class="text-body-lg font-semibold break-words">
+                  [AANVULLEN: werkgebied en locaties]
+                </p>
               </div>
             </li>
           </ul>
@@ -50,8 +52,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </li>
             <li class="flex gap-3">
               <span class="font-display font-bold text-primary-on-dark" aria-hidden="true">2</span>
-              We nemen contact met u op en plannen een kennismakingsgesprek. [AANVULLEN: kosten, duur
-              en vorm: telefonisch, online of op locatie]
+              We nemen contact met u op en plannen een vrijblijvend eerste gesprek. [AANVULLEN: kosten,
+              duur en vorm: telefonisch, online of op locatie]
             </li>
             <li class="flex gap-3">
               <span class="font-display font-bold text-primary-on-dark" aria-hidden="true">3</span>
@@ -143,8 +145,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 aria-describedby="bericht-hint bericht-fout"
                 data-message="Schrijf kort wat er speelt."></textarea>
               <p class="text-small text-ink-muted" id="bericht-hint">
-                Deel alleen wat nodig is om uw vraag te begrijpen. Medische gegevens en
-                testrapporten bespreken we liever in een gesprek.
+                Deel alleen wat wij nodig hebben om uw vraag te begrijpen. Medische gegevens en
+                testrapporten bespreken we in een gesprek, niet via dit formulier.
               </p>
               <p class="form-error" id="bericht-fout"></p>
             </div>

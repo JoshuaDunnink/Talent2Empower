@@ -17,14 +17,14 @@ const audiences = [
   {
     href: '/voor-scholen/',
     title: 'Voor scholen',
-    problem: 'Hoogbegaafde leerlingen worden beziggehouden, maar ze groeien niet.',
-    help: 'Met CoFun en training leert uw team wat werkt, ook in een volle klas.',
+    problem: 'Hoogbegaafde leerlingen krijgen extra werk, maar ze groeien niet.',
+    help: 'Met ons schoolprogramma CoFun en training leert uw team wat werkt, ook in een volle klas.',
   },
   {
     href: '/voor-sportverenigingen/',
     title: 'Voor sportverenigingen',
     problem: 'Talentvolle en sensitieve kinderen haken af, en u weet niet waarom.',
-    help: 'Met coach-de-coach leren uw trainers deze kinderen begrijpen en begeleiden.',
+    help: 'Met coach-de-coach begeleiden wij uw eigen trainers, zodat zij deze kinderen begrijpen en begeleiden.',
   },
 ];
 
@@ -43,7 +43,7 @@ const services = [
   },
   {
     title: 'CoFun voor scholen',
-    text: 'Een programma voor de executieve en cognitieve functies van snelle denkers, met training en begeleiding van het team.',
+    text: 'Een programma voor de executieve en cognitieve functies (zoals aandacht, geheugen en redeneren) van snelle denkers. Uw team krijgt training en begeleiding.',
     href: '/voor-scholen/',
     link: 'Voor scholen',
   },
@@ -58,7 +58,7 @@ const services = [
 const steps = [
   {
     title: 'Kennismaken',
-    text: 'U plant een kennismakingsgesprek en vertelt wat er speelt. Wij luisteren en stellen vragen.',
+    text: 'U plant een eerste gesprek en vertelt wat er speelt. Wij luisteren en stellen vragen.',
   },
   {
     title: 'Plan op maat',
@@ -94,14 +94,14 @@ const faq = [
 
 <BaseLayout
   title="Begeleiding hoogbegaafde kinderen"
-  description="Begeleiding voor hoogbegaafde en sensitieve kinderen, en programma's voor hun ouders, scholen en sportverenigingen."
+  description="Begeleiding voor hoogbegaafde en sensitieve kinderen – thuis, in de klas en op de club. Voor ouders, scholen en sportverenigingen."
 >
   <PageHero
     title="Begeleiding voor hoogbegaafde en sensitieve kinderen"
-    lead="Thuis, in de klas en op de club. Wij helpen ouders, scholen en sportverenigingen zien wat een kind nodig heeft."
+    lead="Wij helpen ouders, scholen en sportverenigingen zien wat een kind nodig heeft, zodat het weer met plezier leert en speelt."
     image={homeGesprek}
     imageShape="landscape"
-    primary={{ href: '/contact/', label: 'Plan een kennismakingsgesprek' }}
+    primary={{ href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' }}
     secondary={{ href: '#doelgroepen', label: 'Kies uw situatie' }}
   />
 
@@ -131,7 +131,8 @@ const faq = [
             Uw kind presteert onder zijn kunnen of trekt zich terug, en u weet niet hoe u het helpt.
           </p>
           <p class="text-body text-ink-soft">
-            Met individuele coaching en peergroepen komt er weer rust in huis.
+            Met individuele coaching of een peergroep – een groep kinderen die net zo denken en
+            voelen – komt er weer rust in huis.
           </p>
           <div class="mt-auto pt-2">
             <Button href="/voor-ouders/" variant="link">Voor ouders</Button>
@@ -236,7 +237,7 @@ const faq = [
     <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
     <div class="mt-12">
-      <Button href="/contact/">Plan een kennismakingsgesprek</Button>
+      <Button href="/contact/?voor=ouders">Plan een kennismakingsgesprek</Button>
     </div>
   </Section>
 
@@ -248,7 +249,8 @@ const faq = [
   <CtaPanel
     title="Begin met een gesprek"
     text="Vertel ons wat er speelt bij uw kind, uw klas of uw club. U hoort binnen [AANVULLEN: reactietermijn] van ons."
-    primary={{ href: '/contact/', label: 'Plan een kennismakingsgesprek' }}
-    secondary={{ href: '/checklist-ouders/', label: 'Checklist voor ouders' }}
+    primary={{ href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' }}
+    secondary={{ href: '/checklist-ouders/', label: 'Download de checklist' }}
+    otherAudiences
   />
 </BaseLayout>

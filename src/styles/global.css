@@ -31,9 +31,10 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    /* Long Dutch compounds ("talentontwikkeling") must never run off a phone screen */
+    /* Long Dutch compounds ("talentontwikkeling") must never run off a phone screen. No
+       automatic hyphenation: it split short words ("leerlin-gen") where a line break was fine. */
     overflow-wrap: break-word;
-    hyphens: auto;
+    hyphens: manual;
     text-wrap: balance;
   }
 }
