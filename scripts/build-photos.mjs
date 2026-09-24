@@ -1,10 +1,14 @@
 // Fotografie pipeline: reads source photos (synced from Google Drive via
-// `npm run photos:fetch`, or any folder via PHOTOS_SRC), resizes them,
-// stamps a watermark, and emits webp + manifest for /turn-fotografie.
+// `npm run photos:fetch`, or any folder via PHOTOS_SRC), resizes them to several widths,
+// stamps a watermark, and emits AVIF + WebP plus a manifest for /turn-fotografie.
 // Full originals never leave the source folder — the site only ships
 // downsized, watermarked derivatives ("volledige foto's op aanvraag").
+//
+// Alt text: add a line per photo to src/data/fotografie-alt.json ("file-slug": "alt text").
+// Photos without one get a generic alt and a warning. Photos of minors need written consent
+// from a parent before they are published (see docs/OWNER-INPUT.md).
 import sharp from 'sharp';
-import { readdir, rm, mkdir, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rm, mkdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
@@ -13,12 +17,12 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SRC = process.env.PHOTOS_SRC ?? join(ROOT, '.photos-src');
 const OUT = join(ROOT, 'public', 'fotografie');
-const THUMBS = join(OUT, 'thumbs');
 const MANIFEST = join(ROOT, 'src', 'data', 'fotografie-manifest.json');
+const ALT_FILE = join(ROOT, 'src', 'data', 'fotografie-alt.json');
 
-const MAX_WIDTH = 1600;
-const THUMB_WIDTH = 400;
-const QUALITY = 78;
+// Every photo ships in these widths (never upscaled); the browser picks one via srcset.
+const WIDTHS = [640, 1024, 1600, 2400];
+const QUALITY = { webp: 82, avif: 60 };
 
 // RAW extensions sharp/libvips cannot decode — we pull the embedded full-size
 // JPEG preview out with exiftool instead (no demosaic, no quality loss for web).
@@ -96,39 +100,49 @@ if (files.length === 0) {
   process.exit(1);
 }
 
+const alts = existsSync(ALT_FILE) ? JSON.parse(await readFile(ALT_FILE, 'utf8')) : {};
+
 await rm(OUT, { recursive: true, force: true });
-await mkdir(THUMBS, { recursive: true });
+await mkdir(OUT, { recursive: true });
 
 const manifest = [];
 for (const file of files) {
   const base = slugify(file.replace(/\.\w+$/, ''));
-  const input = toImageBuffer(join(SRC, file));
-
-  const resized = await sharp(input)
+  const input = await sharp(toImageBuffer(join(SRC, file)))
     .rotate()
-    .resize({ width: MAX_WIDTH, withoutEnlargement: true })
     .toBuffer();
-  const { width, height } = await sharp(resized).metadata();
+  const { width: sourceWidth } = await sharp(input).metadata();
+  const widths = WIDTHS.filter((w) => w < sourceWidth);
+  if (widths.length === 0 || widths.at(-1) < Math.min(sourceWidth, WIDTHS.at(-1))) {
+    widths.push(Math.min(sourceWidth, WIDTHS.at(-1)));
+  }
 
-  await sharp(resized)
-    .composite([{ input: await sharp(watermarkSvg(width)).png().toBuffer(), gravity: 'southeast' }])
-    .webp({ quality: QUALITY })
-    .toFile(join(OUT, `${base}.webp`));
+  const variants = { webp: [], avif: [] };
+  let largest;
+  for (const w of widths) {
+    const resized = await sharp(input).resize({ width: w }).toBuffer();
+    const { width, height } = await sharp(resized).metadata();
+    const stamped = sharp(resized).composite([
+      { input: await sharp(watermarkSvg(width)).png().toBuffer(), gravity: 'southeast' },
+    ]);
+    for (const format of ['webp', 'avif']) {
+      const name = `${base}-${width}.${format}`;
+      await stamped.clone()[format]({ quality: QUALITY[format] }).toFile(join(OUT, name));
+      variants[format].push(`/fotografie/${name} ${width}w`);
+    }
+    largest = { width, height, src: `/fotografie/${base}-${width}.webp` };
+  }
 
-  await sharp(input)
-    .rotate()
-    .resize({ width: THUMB_WIDTH, withoutEnlargement: true })
-    .webp({ quality: 60 })
-    .toFile(join(THUMBS, `${base}.webp`));
-
+  if (!alts[base]) console.warn(`! ${file}: no alt text in src/data/fotografie-alt.json`);
   manifest.push({
-    src: `/fotografie/${base}.webp`,
-    thumb: `/fotografie/thumbs/${base}.webp`,
-    width,
-    height,
-    alt: altFromFilename(file),
+    src: largest.src,
+    width: largest.width,
+    height: largest.height,
+    srcset: variants.webp.join(', '),
+    avifSrcset: variants.avif.join(', '),
+    alt: alts[base] ?? altFromFilename(file),
   });
-  console.log(`✓ ${file} -> ${base}.webp (${width}x${height})`);
+  console.log(`✓ ${file} -> ${base} (${widths.join(', ')}px)`);
 }
 
 await mkdir(join(ROOT, 'src', 'data'), { recursive: true });

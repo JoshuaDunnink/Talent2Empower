@@ -1,0 +1,136 @@
+---
+// Portfolio grid with a lightbox. Each photo is a link to the full image, so it works without
+// JavaScript; with JavaScript the link opens a native <dialog> with previous/next (buttons and
+// arrow keys) and closes with Escape, the close button or a click beside the photo. Photos come
+// from the photo pipeline (src/data/fotografie-manifest.json). Replaces the autoplay carousel.
+import Icon from './Icon.astro';
+import Img from './Img.astro';
+
+interface Photo {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  srcset?: string;
+  avifSrcset?: string;
+}
+interface Props {
+  photos: Photo[];
+  /** Accessible name of the lightbox. */
+  label?: string;
+}
+
+const { photos, label = 'Foto vergroot' } = Astro.props;
+const iconButton =
+  'inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+---
+
+<div data-photo-grid>
+  <ul role="list" class="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
+    {
+      photos.map((photo, index) => (
+        <li>
+          <a
+            href={photo.src}
+            data-index={index}
+            data-src={photo.src}
+            data-srcset={photo.srcset}
+            data-avif={photo.avifSrcset}
+            data-alt={photo.alt}
+            data-width={photo.width}
+            data-height={photo.height}
+            class="group block overflow-hidden rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <span class="sr-only">Vergroot foto: </span>
+            <Img
+              {...photo}
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              class="aspect-[3/2]"
+              imgClass="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+            />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <dialog
+    aria-label={label}
+    class="m-0 h-dvh max-h-none w-screen max-w-none bg-[#111315] p-0 text-white backdrop:bg-black/90"
+  >
+    <div class="flex h-full flex-col" data-lightbox-frame>
+      <div class="flex items-center justify-between gap-4 p-4">
+        <p class="text-small text-white/80" aria-live="polite" data-counter></p>
+        <button type="button" class={iconButton} data-close aria-label="Sluiten">
+          <Icon name="close" />
+        </button>
+      </div>
+      <figure class="flex min-h-0 flex-1 items-center justify-center px-4">
+        <picture class="contents">
+          <source type="image/avif" data-avif-source />
+          <img alt="" class="max-h-full max-w-full rounded-lg object-contain" data-image />
+        </picture>
+      </figure>
+      <div class="flex items-center justify-center gap-4 p-4">
+        <button type="button" class={iconButton} data-prev aria-label="Vorige foto">
+          <Icon name="arrow_back" />
+        </button>
+        <button type="button" class={iconButton} data-next aria-label="Volgende foto">
+          <Icon name="arrow_forward" />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  for (const grid of document.querySelectorAll<HTMLElement>('[data-photo-grid]')) {
+    const links = [...grid.querySelectorAll<HTMLAnchorElement>('a[data-index]')];
+    const dialog = grid.querySelector('dialog')!;
+    const image = dialog.querySelector<HTMLImageElement>('[data-image]')!;
+    const avif = dialog.querySelector<HTMLSourceElement>('[data-avif-source]')!;
+    const counter = dialog.querySelector<HTMLElement>('[data-counter]')!;
+    const prev = dialog.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = dialog.querySelector<HTMLButtonElement>('[data-next]')!;
+    let current = 0;
+
+    prev.hidden = next.hidden = links.length < 2;
+
+    const show = (index: number) => {
+      current = (index + links.length) % links.length;
+      const data = links[current].dataset;
+      avif.srcset = data.avif ?? '';
+      image.srcset = data.srcset ?? '';
+      image.sizes = '100vw';
+      image.src = data.src!;
+      image.alt = data.alt ?? '';
+      image.width = Number(data.width);
+      image.height = Number(data.height);
+      counter.textContent = `Foto ${current + 1} van ${links.length}`;
+    };
+
+    links.forEach((link, index) =>
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        show(index);
+        dialog.showModal();
+      })
+    );
+
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') show(current - 1);
+      if (event.key === 'ArrowRight') show(current + 1);
+    });
+    // A click on the dark area around the photo closes the lightbox.
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target === dialog || target.matches('[data-lightbox-frame], figure')) dialog.close();
+    });
+    // Focus returns to the photo that was shown last, so keyboard users keep their place.
+    dialog.addEventListener('close', () => links[current].focus());
+  }
+</script>

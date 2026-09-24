@@ -12,9 +12,11 @@ export interface OfferingImage {
   alt: string;
   width?: number;
   height?: number;
+  srcset?: string;
+  avifSrcset?: string;
 }
 
-const portfolioCover = fotografie[0];
+const portfolioCover: OfferingImage = fotografie[0];
 
 // Interim: low-resolution images from the live site; replace with real lesson photos.
 export const watersportImages = {
@@ -28,10 +30,7 @@ export const offeringImages: Record<ThemeId, OfferingImage> = {
     alt: 'Twee volwassenen in gesprek aan een tafel',
   },
   watersport: watersportImages.hero,
-  fotografie: {
-    src: portfolioCover.src,
-    width: portfolioCover.width,
-    height: portfolioCover.height,
-    alt: 'Turnsters en hun trainster in de sporthal, van achteren gezien',
-  },
+  // The first portfolio photo (alt text from src/data/fotografie-alt.json). Keep a photo
+  // without recognisable children first: it also appears on the home page.
+  fotografie: portfolioCover,
 };

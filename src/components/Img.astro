@@ -1,8 +1,9 @@
 ---
 // One image tag for both kinds of source: an imported image becomes an optimised <picture>
 // (AVIF + WebP, srcset); a public path (the photo pipeline's /fotografie/…webp, already
-// resized) becomes a plain <img> inside a <picture>. `class` styles the <picture> (it is the
-// element that sits in a grid or flex layout); `imgClass` styles the <img> inside it.
+// resized, with the pipeline's AVIF and WebP srcsets when present) becomes an <img> inside a
+// <picture>. `class` styles the <picture> (it is the element that sits in a grid or flex
+// layout); `imgClass` styles the <img> inside it.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -11,6 +12,9 @@ interface Props {
   alt: string;
   width?: number;
   height?: number;
+  /** Public images only: ready-made srcsets from the photo pipeline. */
+  srcset?: string;
+  avifSrcset?: string;
   widths?: number[];
   sizes?: string;
   loading?: 'eager' | 'lazy';
@@ -24,6 +28,8 @@ const {
   alt,
   width,
   height,
+  srcset,
+  avifSrcset,
   widths = [480, 800, 1200],
   sizes = '100vw',
   loading = 'lazy',
@@ -37,8 +43,11 @@ const pictureClass = ['block', className].filter(Boolean).join(' ');
 {
   typeof src === 'string' ? (
     <picture class={pictureClass}>
+      {avifSrcset && <source type="image/avif" srcset={avifSrcset} sizes={sizes} />}
       <img
         src={src}
+        srcset={srcset}
+        sizes={srcset ? sizes : undefined}
         alt={alt}
         width={width}
         height={height}
