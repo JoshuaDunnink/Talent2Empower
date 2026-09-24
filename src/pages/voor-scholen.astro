@@ -19,14 +19,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       >
       </div>
     </div>
-    <div class="relative z-10 w-full px-margin-desktop max-w-container-max mx-auto">
+    <div
+      class="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
+    >
       <div class="max-w-2xl">
         <span
           class="inline-block font-label-sm text-label-sm bg-primary-container text-on-primary-container px-3 py-1 rounded mb-6"
           >VOOR ONDERWIJSPROFESSIONALS</span
         >
         <h1
-          class="font-headline-lg text-headline-lg md:text-display-lg md:leading-[1.1] text-on-background mb-6"
+          class="font-headline-lg text-headline-lg-mobile md:text-display-lg md:leading-[1.1] text-on-background mb-6"
         >
           Krijg de regie terug over de groei van <span class="text-primary italic"
             >hoogbegaafde</span
@@ -54,8 +56,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
   <!-- Value Proposition / Bento Grid -->
-  <section id="cofun" class="py-24 bg-surface px-margin-desktop">
-    <div class="max-w-container-max mx-auto">
+  <section id="cofun" class="py-24 bg-surface">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
       <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
         <div class="max-w-xl">
           <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">
@@ -184,7 +186,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     >
     </div>
     <div
-      class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-20 items-center"
+      class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center"
     >
       <div class="relative">
         <img

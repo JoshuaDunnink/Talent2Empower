@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="Professionaliseer uw aanbod met gestructureerde lesprogramma's en expert coaching. Help uw leden excelleren en transformeer uw club tot een regionaal centrum van topkwaliteit."
 >
   <!-- Hero Section -->
-  <section class="relative h-[85vh] min-h-[600px] flex items-center overflow-hidden py-16">
+  <section class="relative min-h-[85svh] flex items-center overflow-hidden py-16">
     <div class="absolute inset-0 z-0">
       <img
         alt="Gymnast performing on beam"
@@ -16,14 +16,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       />
       <div class="absolute inset-0 hero-gradient-sports"></div>
     </div>
-    <div class="relative z-10 w-full px-margin-desktop max-w-container-max mx-auto">
+    <div
+      class="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
+    >
       <div class="max-w-3xl">
         <span
           class="inline-block px-4 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm mb-6 uppercase tracking-wider"
         >
           Sportverenigingen
         </span>
-        <h1 class="font-headline-lg text-headline-lg text-on-primary mb-6 leading-tight">
+        <h1
+          class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-primary mb-6 leading-tight"
+        >
           Verhoog het <span class="text-primary-fixed">aanzien</span> van uw vereniging door specialistische
           talentontwikkeling.
         </h1>
@@ -49,7 +53,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
   <!-- Dynamic Value Props (Bento Grid Style) -->
-  <section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+  <section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
       <!-- Lead Card -->
       <div
@@ -135,7 +139,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Asymmetric Performance Section -->
   <section class="bg-on-background py-24 overflow-hidden">
     <div
-      class="px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-16"
+      class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row items-center gap-16"
     >
       <div class="w-full md:w-1/2 relative">
         <div class="relative z-10 aspect-[4/5] rounded-xl overflow-hidden border-4 border-primary">
@@ -175,7 +179,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </div>
   </section>
   <!-- Membership Growth Grid -->
-  <section id="stappen" class="py-24 px-margin-desktop max-w-container-max mx-auto text-center">
+  <section
+    id="stappen"
+    class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center"
+  >
     <h2 class="font-headline-lg text-headline-lg mb-16">Een Visie voor Elke Vereniging</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
       <div

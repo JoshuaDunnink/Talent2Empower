@@ -12,7 +12,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         class="bg-white rounded-[2rem] shadow-2xl overflow-hidden grid md:grid-cols-2 border border-outline-variant/30"
       >
         <!-- Contact Information -->
-        <div class="p-12 bg-primary text-on-primary space-y-12">
+        <div class="min-w-0 p-6 sm:p-10 md:p-12 bg-primary text-on-primary space-y-12">
           <div>
             <h1 class="font-headline-md text-4xl md:text-5xl font-bold mb-6">Zet de eerste stap</h1>
             <p class="font-body text-xl opacity-90">
@@ -50,7 +50,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <p class="font-label-sm text-xs uppercase tracking-widest opacity-70 mb-1">
                   Locatie
                 </p>
-                <p class="font-body text-lg font-bold">Nederland - Werkzaam op locatie</p>
+                <p class="font-body text-lg font-bold break-words">
+                  Nederland - Werkzaam op locatie
+                </p>
               </div>
             </div>
           </div>
@@ -69,7 +71,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <!-- Contact Form -->
-        <div class="p-12 bg-white">
+        <div class="min-w-0 p-6 sm:p-10 md:p-12 bg-white">
           <form
             id="formulier"
             class="space-y-8"

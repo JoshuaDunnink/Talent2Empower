@@ -169,7 +169,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   preloaded.
 
 ### R-07 Mobile layout defects
-- [ ] Priority: high · Effort: S · Files: `voor-sportverenigingen.astro:8,18`,
+- [x] Priority: high · Effort: S · Files: `voor-sportverenigingen.astro:8,18`,
   `voor-scholen.astro:34`, `contact.astro:26`
 - `h-[85vh]` → `min-h-[85svh]` (no clipped buttons); H1 `hyphens-auto` and a mobile size that
   fits ("talentontwikkeling." currently clips); scholen/sport get `px-margin-mobile
@@ -177,6 +177,9 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   `min-w-0` and the address `break-words`.
 - Done when: 360px and 390px screenshots show no clipped text or buttons and consistent side
   margins.
+- *Done 2026-09-24: checked with Playwright at 360 and 390px on all six pages: no text,
+  field or button outside the viewport, section headings start at 16px everywhere. Headings
+  get `hyphens: auto`, `overflow-wrap: break-word` and `text-wrap: balance` globally.*
 
 ---
 
