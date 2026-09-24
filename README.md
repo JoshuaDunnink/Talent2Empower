@@ -71,7 +71,18 @@ De output staat in `dist/` (niet in git). Die map gaat naar de webroot op Strato
 
 Alleen de eigenaar deployt, en alleen na akkoord op de release.
 
-### Met deploy.sh
+### Met npm run deploy (Windows)
+
+```bash
+cp .env.example .env   # vul de SFTP-gegevens en FTP_HOSTKEY in; .env staat nooit in git
+npm run release        # build + deploy (of: npm run deploy voor een bestaande build)
+```
+
+`scripts/deploy.mjs` synchroniseert `dist/` met WinSCP (`winget install WinSCP.WinSCP`). Het
+script weigert te draaien zonder vastgepinde hostsleutel (`FTP_HOSTKEY`); de foutmelding legt uit
+hoe u de vingerafdruk ophaalt en controleert.
+
+### Met deploy.sh (Linux, macOS, WSL)
 
 ```bash
 cp .env.example .env   # vul de SFTP-gegevens in; .env staat nooit in git
@@ -140,17 +151,32 @@ concept geeft op de live site een 404. Pas dan komt het artikel in de sitemap, d
 
 ---
 
+## Fotografie
+
+De foto's op `/turn-fotografie/` komen uit Google Drive:
+
+```bash
+npm run photos   # rclone sync van gdrive-t2e naar .photos-src/, daarna build-photos.mjs
+```
+
+`scripts/build-photos.mjs` maakt verkleinde WebP-versies met watermerk in `public/fotografie/`
+en schrijft `src/data/fotografie-manifest.json`. De originelen blijven in `.photos-src/` (niet
+in git). Zonder rclone kan het ook: `PHOTOS_SRC=pad/naar/map npm run photos:build`.
+
+---
+
 ## Omgevingsvariabelen
 
 Kopieer `.env.example` naar `.env` en vul uw gegevens in.
 
-| Variabele        | Beschrijving                      |
-| ---------------- | --------------------------------- |
-| `FTP_HOST`       | 5019631714.ssh.w2.strato.hosting  |
-| `FTP_USER`       | SFTP-gebruikersnaam               |
-| `FTP_PASS`       | SFTP-wachtwoord                   |
-| `FTP_REMOTE_DIR` | Webroot (standaard: `/httpdocs/`) |
-| `SITE_URL`       | Publieke URL van de site          |
+| Variabele        | Beschrijving                                   |
+| ---------------- | ---------------------------------------------- |
+| `FTP_HOST`       | 5019631714.ssh.w2.strato.hosting               |
+| `FTP_USER`       | SFTP-gebruikersnaam                            |
+| `FTP_PASS`       | SFTP-wachtwoord                                |
+| `FTP_REMOTE_DIR` | Webroot (standaard: `/httpdocs/`)              |
+| `SITE_URL`       | Publieke URL van de site                       |
+| `FTP_HOSTKEY`    | Vingerafdruk van de SSH-hostsleutel van Strato |
 
 ---
 

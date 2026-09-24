@@ -7,6 +7,9 @@ dist/
 # dependencies
 node_modules/
 
+# fotografie pipeline: raw Drive originals (never commit full-res photos)
+.photos-src/
+
 # logs
 npm-debug.log*
 yarn-debug.log*

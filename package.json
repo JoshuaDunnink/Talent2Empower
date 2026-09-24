@@ -2,14 +2,19 @@
   "name": "talent2empower-website",
   "type": "module",
   "version": "1.0.0",
-  "description": "Talent2Empower - Website voor ouders, scholen en sportverenigingen.",
+  "description": "Talent2Empower: begeleiding, watersport en turnfotografie.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "photos:fetch": "rclone sync gdrive-t2e: .photos-src --include \"*.{jpg,jpeg,png,JPG,JPEG,heic,HEIC,nef,NEF,cr2,CR2,arw,ARW,dng,DNG}\" -P",
+    "photos:build": "node scripts/build-photos.mjs",
+    "photos": "npm run photos:fetch && npm run photos:build",
+    "deploy": "node scripts/deploy.mjs",
+    "release": "npm run build && npm run deploy"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -23,7 +28,8 @@
   "devDependencies": {
     "@iconify-json/material-symbols": "^1.2.93",
     "prettier": "^3.5.0",
-    "prettier-plugin-astro": "^0.14.0"
+    "prettier-plugin-astro": "^0.14.0",
+    "sharp": "^0.35.4"
   },
   "engines": {
     "node": ">=22.12.0"
