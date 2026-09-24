@@ -16,13 +16,22 @@ ticket is small enough for one branch and one pull request.
 
 Status: `[ ]` open, `[x]` done, `[-]` dropped (say why in the ticket).
 
+**Execution order used (24 september 2026).** Branches are stacked: each ticket branch starts
+from the previous one, so PRs merge in this order. Two deviations from sprint order, both to
+avoid doing work twice: F-04 goes first (every PR needs a green `npm run lint`), and D-01/D-02
+(tokens and shared components) go before the Sprint 3 rewrites so the new copy lands in the
+new components once.
+
+O-00 → F-04 → R-01…R-07 → F-01 → F-02 → F-03 → F-05 → D-01 → D-02 → M-01…M-09 → D-03 → D-04 →
+D-05 → D-06 → G-01…G-05.
+
 ---
 
 ## Sprint 0: input from the owner
 
 Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can quote them.
 
-- [ ] **O-01 Claims.** For each of these, either a source (what was measured, when, by whom) or
+- [x] **O-01 Claims.** (Answered 2026-09-24: remove all; see `OWNER-INPUT.md`.) For each of these, either a source (what was measured, when, by whom) or
   "remove": "15+ jaar ervaring", "500+ gezinnen begeleid", "40+ partnerscholen", "100% maatwerk",
   "94% van de ouders" (voor-ouders), "94% effectiviteit score" (voor-scholen), "90+ (per jaar)",
   "+25% ledenbehoud", badges "Bewezen impact", "Expert status", "Certificering & Status", and
@@ -32,7 +41,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   response time promise, KvK number, social profiles that exist.
 - [ ] **O-03 Legal.** Privacy statement and terms text (or the go-ahead to draft them for
   review); how form data is stored and for how long.
-- [ ] **O-04 Form handling.** Choice: (a) PHP mailer on Strato hosting, (b) a form service
+- [x] **O-04 Form handling.** (Answered: (a) PHP.) Choice: (a) PHP mailer on Strato hosting, (b) a form service
   with EU storage (e.g. Formspark, Web3Forms, Netlify-style endpoints), or (c) mailto only.
   Default if no answer: (a).
 - [ ] **O-05 Offer facts.** Per audience: what exactly is offered (coaching, peergroepen,
@@ -42,11 +51,11 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   begeleiders; the founding story.
 - [ ] **O-07 Sports.** Which sports and age groups the club programme covers; the link to
   gifted/sensitive children; who certifies trainers.
-- [ ] **O-08 Photography.** Real photos of begeleiders and situations, or approval to use
+- [x] **O-08 Photography.** (Answered: neutral stock without children, logos or text.) Real photos of begeleiders and situations, or approval to use
   neutral licensed stock without children, logos or text until real photos exist.
 - [ ] **O-09 BrandScript.** Confirm or correct the draft in `PLAN.md`, especially the plan
   steps and the stakes.
-- [ ] **O-10 Analytics.** Whether to add privacy-friendly analytics (Plausible, Simple
+- [x] **O-10 Analytics.** (Answered: none.) Whether to add privacy-friendly analytics (Plausible, Simple
   Analytics) or none.
 
 ---
