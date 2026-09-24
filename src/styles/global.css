@@ -91,7 +91,8 @@
 }
 .legal p,
 .legal li {
-  hyphens: auto;
+  hyphens: auto; /* only long compounds, so ordinary words like "eigen" are not split */
+  hyphenate-limit-chars: 12 5 5;
 }
 .legal-meta {
   color: var(--color-ink-muted);
@@ -252,7 +253,8 @@ main:focus {
 }
 .prose-article p,
 .prose-article li {
-  hyphens: auto;
+  hyphens: auto; /* only long compounds, so ordinary words like "eigen" are not split */
+  hyphenate-limit-chars: 12 5 5;
 }
 .prose-article ul,
 .prose-article ol {

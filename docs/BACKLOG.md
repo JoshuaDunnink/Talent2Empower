@@ -489,11 +489,18 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
   first article is published.*
 
 ### G-02 First three articles
-- [ ] Effort: L · Depends on: G-01, O-05 · Skill: `content-compass-artikelschrijver`, then
+- [x] Effort: L · Depends on: G-01, O-05 · Skill: `content-compass-artikelschrijver`, then
   `review-je-artikelen`
 - The three topics from `PLAN.md`, 1500+ words each, PEP intro and 4R conclusion, written from
   Talent2Empower's perspective with a Content Compass per article in `docs/content-compass/`.
   Price facts only from O-05.
+- *Done 2026-09-24 as drafts (`draft: true`): "Wat kost coaching voor een hoogbegaafd kind?",
+  "Coaching of peergroep: wat past bij mijn hoogbegaafde kind?" and "Onderpresteren bij
+  hoogbegaafde kinderen: hoe komt dat?" (title shortened to fit 60 characters), 1,850–2,100
+  words each, written with `content-compass-artikelschrijver` and checked with
+  `review-je-artikelen` (`docs/content-compass/`, including `REVIEW-G-02.md` with every
+  `[AANVULLEN]`). No prices, statistics or sources invented. To publish: the begeleiders check
+  the content, the owner fills the placeholders, then `draft: false` and a real `date`.*
 
 ### G-03 Video scripts
 - [ ] Effort: M · Depends on: M-01 · Skill: `selling-7-script-ondersteuner`
