@@ -213,7 +213,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   not redirect every click. No `LocalBusiness`: there is no confirmed address (O-02).*
 
 ### F-02 Accessibility fixes
-- [ ] Effort: M · Files: all pages, `Footer.astro`, `global.css`
+- [x] Effort: M · Files: all pages, `Footer.astro`, `global.css`
 - Contrast: footer copyright (`opacity-60` → solid colour ≥ 4.5:1), step numbers on
   voor-scholen (`#006b5b` on `#131b2e`, 2.65:1), contact labels with `opacity-70`, input borders
   (`#e2e7ff` on white 1.2:1 → ≥ 3:1).
@@ -228,6 +228,10 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   `animate-bounce` and `scroll-behavior: smooth` behind `motion-safe:`.
 - Done when: axe (WCAG 2.1 AA + best-practice) reports 0 violations on all pages, desktop and
   mobile, with fonts loaded.
+- *Done 2026-09-24: axe-core (WCAG 2.1 A/AA + best-practice) reports 0 violations on all nine
+  pages at 390 and 1440px. The four scroll-reveal scripts and the bouncing scroll cue are
+  removed (not gated), smooth scrolling only under `no-preference`, and a global
+  `prefers-reduced-motion: reduce` rule stops transitions and animations.*
 
 ### F-03 Fonts and icons self-hosted
 - [ ] Effort: M · Files: `global.css:10`, `BaseLayout.astro:25`, `package.json`

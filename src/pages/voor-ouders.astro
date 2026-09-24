@@ -95,7 +95,7 @@ import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
             <div
               class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center text-primary mb-8"
             >
-              <span class="material-symbols-outlined text-4xl">groups</span>
+              <span class="material-symbols-outlined text-4xl" aria-hidden="true">groups</span>
             </div>
             <h3 class="font-headline-md text-headline-md text-primary mb-4">
               Peergroepen: Herkenning &amp; Groei
@@ -107,11 +107,15 @@ import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
             </p>
             <ul class="space-y-4 mb-8">
               <li class="flex items-center gap-3 text-on-surface-variant">
-                <span class="material-symbols-outlined text-primary">check_circle</span>
+                <span class="material-symbols-outlined text-primary" aria-hidden="true"
+                  >check_circle</span
+                >
                 Sociale vaardigheden oefenen in een veilige omgeving
               </li>
               <li class="flex items-center gap-3 text-on-surface-variant">
-                <span class="material-symbols-outlined text-primary">check_circle</span>
+                <span class="material-symbols-outlined text-primary" aria-hidden="true"
+                  >check_circle</span
+                >
                 Versterken van de eigen identiteit
               </li>
             </ul>
@@ -129,7 +133,7 @@ import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
           <div
             class="w-16 h-16 bg-primary-container rounded-2xl flex items-center justify-center text-on-primary-container mb-8"
           >
-            <span class="material-symbols-outlined text-4xl">person_search</span>
+            <span class="material-symbols-outlined text-4xl" aria-hidden="true">person_search</span>
           </div>
           <h3 class="font-headline-md text-headline-md mb-4">Individuele Coaching</h3>
           <p class="font-body-md text-body-md text-surface-variant mb-auto">
@@ -145,7 +149,7 @@ import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
             class="font-label-sm text-label-sm text-secondary uppercase tracking-widest block mb-4"
             >FOCUSPUNT</span
           >
-          <h4 class="font-headline-md text-headline-md text-on-background mb-4">Onderpresteren</h4>
+          <h3 class="font-headline-md text-headline-md text-on-background mb-4">Onderpresteren</h3>
           <p class="font-body-md text-body-md text-on-surface-variant">
             Is het luiheid of onvermogen? Vaak schuilt er een gebrek aan uitdaging of angst om te
             falen achter de daling in prestaties.
@@ -157,7 +161,7 @@ import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
             class="font-label-sm text-label-sm text-primary-container uppercase tracking-widest block mb-4"
             >FOCUSPUNT</span
           >
-          <h4 class="font-headline-md text-headline-md mb-4">Terugtrekking</h4>
+          <h3 class="font-headline-md text-headline-md mb-4">Terugtrekking</h3>
           <p class="font-body-md text-body-md text-surface-bright/80">
             Wanneer de buitenwereld te luid wordt, trekt een sensitief kind zich terug. Wij bouwen
             een brug terug naar de verbinding.
@@ -197,23 +201,4 @@ import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
       </div>
     </div>
   </section>
-
-  <script>
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('opacity-100', 'translate-y-0');
-            entry.target.classList.remove('opacity-0', 'translate-y-8');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    document.querySelectorAll('.bento-card').forEach((card) => {
-      card.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
-      observer.observe(card);
-    });
-  </script>
 </BaseLayout>
