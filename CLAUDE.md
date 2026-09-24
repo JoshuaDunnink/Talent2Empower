@@ -10,6 +10,9 @@ by SFTP to Strato (`make deploy`, owner only).
 - `docs/PLAN.md`: the strategy behind it (BrandScript, tone of voice, page plan, design
   direction).
 - `docs/audit-2026-09-24.md`: the assessment every ticket refers to.
+- `docs/BRANDSCRIPT.md` and `docs/TONE-OF-VOICE.md`: the message and the voice every page
+  follows (M-01; draft until the owner confirms).
+- `DESIGN.md` (root): colours, type, spacing, components.
 - `docs/OWNER-INPUT.md`: facts supplied by the owner. If it doesn't exist yet, nothing in it
   has been confirmed.
 

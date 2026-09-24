@@ -291,6 +291,11 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
 - Turn the draft in `PLAN.md` into the final BrandScript per audience and a one-page
   tone-of-voice guide (u-form, sentence case, banned words, jargon list with explanations).
 - Done when: the owner has confirmed the BrandScript (note the date in the file).
+- *Drafted 2026-09-24 (`docs/BRANDSCRIPT.md`, `docs/TONE-OF-VOICE.md`) with the
+  `storybrand-adviseur` and `tone-of-voice-ontwikkelaar` skills: SB7 per audience, H1/subhead,
+  a Teach insight, FAQ questions with draft answers, CTA labels, banned words, jargon with
+  explanations. Stays open until the owner confirms it (O-09); the rewrites M-02..M-08 already
+  use it.*
 
 ### M-02 Home page rewrite
 - [ ] Effort: L · Depends on: M-01 · Files: `src/pages/index.astro`
