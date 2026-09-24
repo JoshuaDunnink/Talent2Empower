@@ -271,7 +271,9 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   clean after a build.
 
 ### F-05 Analytics (optional)
-- [ ] Effort: S · Needs owner: O-10
+- [-] Effort: S · Needs owner: O-10
+- *Dropped 2026-09-24: the owner chose no analytics (O-10). The privacy statement says the
+  site uses no tracking; reopen this ticket and update `/privacy` if that changes.*
 - Add the chosen privacy-friendly analytics snippet in `BaseLayout.astro`, or close this ticket
   as dropped.
 
