@@ -1,0 +1,71 @@
+# Talent2Empower website
+
+Dutch marketing site for Talent2Empower (begeleiding voor hoogbegaafde en sensitieve kinderen;
+programma's voor scholen en sportverenigingen). Astro 5 + Tailwind 4, static output, deployed
+by SFTP to Strato (`make deploy`, owner only).
+
+## Where to start
+
+- `docs/BACKLOG.md`: the work, in sprint order, one ticket per branch and PR.
+- `docs/PLAN.md`: the strategy behind it (BrandScript, tone of voice, page plan, design
+  direction).
+- `docs/audit-2026-09-24.md`: the assessment every ticket refers to.
+- `docs/OWNER-INPUT.md`: facts supplied by the owner. If it doesn't exist yet, nothing in it
+  has been confirmed.
+
+## Commands
+
+```bash
+npm ci            # install (Node 22)
+npm run dev       # http://localhost:4321
+npm run build     # production build into dist/
+npm run preview   # serve dist/
+npm run lint      # prettier --check
+npm run format    # prettier --write
+```
+
+Never run `make deploy`, `./deploy.sh` or anything that uploads to Strato. Never commit `.env`.
+
+## Rules for every change
+
+1. **Invent nothing.** No testimonials, names, figures, prices, badges, logos, credentials or
+   dates that aren't in `docs/OWNER-INPUT.md` or already verified. Use `[AANVULLEN: what is
+   needed]` in the copy and list it in the PR description.
+2. **Copy is Dutch,** formal "u/uw", sentence case in headings and buttons, Dutch spelling and
+   punctuation, no English marketing words. See `docs/PLAN.md` → Tone of voice.
+3. **StoryBrand stays.** Each audience page keeps: hero with problem, guide, plan, one direct
+   CTA, one transitional CTA, success, stakes, FAQ. Design serves the message.
+4. **Keep the stack.** Astro + Tailwind, no React or other frameworks, no dark mode, no new
+   dependencies without a reason in the PR.
+5. **Accessibility is a gate.** No new axe violations; every image has a truthful Dutch `alt`;
+   every icon is `aria-hidden` unless it carries meaning; motion respects
+   `prefers-reduced-motion`; focus is visible.
+6. **Images are self-hosted** via `astro:assets`, never hotlinked; licence noted in
+   `src/assets/LICENSES.md`.
+7. **Small PRs.** One ticket per branch (`feat/<ticket-id>-<slug>`), tick the box in
+   `docs/BACKLOG.md` in the same PR, explain what needs the owner.
+
+## Before opening a PR
+
+- `npm run build` and `npm run lint` pass.
+- Screenshots at 390px and 1440px for pages you touched (use `playwright-cli` if installed:
+  `playwright-cli open http://localhost:4321/ && playwright-cli screenshot`).
+- For copy changes: run the `zwakke-taal-coach` and `copy-coach-assistent` skills over the
+  rendered text and fix what they flag; for UI changes: run `web-design-guidelines` over the
+  changed files.
+- No `href="#"`, no `<button>` used as a link, no `lh3.googleusercontent.com`, no
+  `tel:+31000000000`, none of the unverified claims listed in ticket R-05.
+
+## Layout
+
+```
+src/pages/        one .astro per page (index, over-ons, voor-ouders, voor-scholen,
+                  voor-sportverenigingen, contact)
+src/components/   Header, Footer (Hero, FeatureCard, TestimonialCard are unused; see F-04)
+src/layouts/      BaseLayout (head, header, main, footer)
+src/styles/       global.css (imports theme.css), theme.css (Tailwind @theme tokens)
+public/           favicon; later robots.txt, .htaccess, contact.php
+docs/             plan, backlog, audit, owner input
+stitch_talent2empower_website_redesign/   Google Stitch prototypes the site was exported
+                  from; reference only, see ticket F-04
+```

@@ -1,0 +1,411 @@
+# Backlog: talent2empower.nl
+
+Work items from [`audit-2026-09-24.md`](audit-2026-09-24.md), ordered by the plan in
+[`PLAN.md`](PLAN.md). Written for a Claude Code session working locally in this repo; each
+ticket is small enough for one branch and one pull request.
+
+## How to work this backlog
+
+- Pick tickets in sprint order; inside a sprint, in ticket order. Respect "Depends on".
+- One branch per ticket (`feat/<id>-<slug>`), one PR, with `npm run build` and `npm run lint`
+  passing and the checks from `CLAUDE.md` done. Tick the box here in the same PR.
+- **Needs owner** means the ticket needs a fact or decision from Talent2Empower (see Sprint 0).
+  Do what can be done without it and leave `[AANVULLEN: ...]` for the rest; never invent it.
+- Effort: S (under an hour), M (a few hours), L (a day or more).
+- Copy is Dutch, formal "u", sentence case. Code comments and commits are English.
+
+Status: `[ ]` open, `[x]` done, `[-]` dropped (say why in the ticket).
+
+---
+
+## Sprint 0: input from the owner
+
+Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can quote them.
+
+- [ ] **O-01 Claims.** For each of these, either a source (what was measured, when, by whom) or
+  "remove": "15+ jaar ervaring", "500+ gezinnen begeleid", "40+ partnerscholen", "100% maatwerk",
+  "94% van de ouders" (voor-ouders), "94% effectiviteit score" (voor-scholen), "90+ (per jaar)",
+  "+25% ledenbehoud", badges "Bewezen impact", "Expert status", "Certificering & Status", and
+  the guarantee "de kwaliteit en de grip te garanderen". The testimonial by "Marije de V. /
+  Moeder van Jasper (11)": real and with written consent, or remove.
+- [ ] **O-02 Contact details.** Real phone number (or none), e-mail, working area / locations,
+  response time promise, KvK number, social profiles that exist.
+- [ ] **O-03 Legal.** Privacy statement and terms text (or the go-ahead to draft them for
+  review); how form data is stored and for how long.
+- [ ] **O-04 Form handling.** Choice: (a) PHP mailer on Strato hosting, (b) a form service
+  with EU storage (e.g. Formspark, Web3Forms, Netlify-style endpoints), or (c) mailto only.
+  Default if no answer: (a).
+- [ ] **O-05 Offer facts.** Per audience: what exactly is offered (coaching, peergroepen,
+  CoFun, coach-de-coach), for which ages and school types, where (locatie/online), duration,
+  price or price factors, vergoedingsmogelijkheden, whether an IQ test is required.
+- [ ] **O-06 People.** Names, roles, training/credentials, photos (with consent) of the
+  begeleiders; the founding story.
+- [ ] **O-07 Sports.** Which sports and age groups the club programme covers; the link to
+  gifted/sensitive children; who certifies trainers.
+- [ ] **O-08 Photography.** Real photos of begeleiders and situations, or approval to use
+  neutral licensed stock without children, logos or text until real photos exist.
+- [ ] **O-09 BrandScript.** Confirm or correct the draft in `PLAN.md`, especially the plan
+  steps and the stakes.
+- [ ] **O-10 Analytics.** Whether to add privacy-friendly analytics (Plausible, Simple
+  Analytics) or none.
+
+---
+
+## Sprint 1: make it work and honest (blocking)
+
+### R-01 Contact form that sends
+- [ ] Priority: highest · Effort: M · Needs owner: O-04 (default: PHP) · Files:
+  `src/pages/contact.astro`, `public/contact.php` (new) or a service endpoint
+- Add `method="post"`, `action`, `name` and `id` on every field, `for` on every `<label>`,
+  `autocomplete` (name, email), a required consent checkbox linking to `/privacy`, a honeypot
+  field, and `value` attributes on the `<select>` options (`ouders`, `scholen`, `sport`, `anders`).
+- Preselect the audience from `?voor=` (small inline script, no framework).
+- Success state: redirect to `/contact/bedankt` (new page) that repeats the response promise.
+  Error state: inline messages with `aria-live="polite"`; never `focus:outline-none` without a
+  visible replacement.
+- PHP option: `contact.php` validates server-side, sends to `info@talent2empower.nl` via
+  `mail()` (or Strato SMTP if `mail()` is disabled; document in README), rate-limits by honeypot
+  and timestamp, returns to the thank-you page. No credentials in git.
+- Done when: a submission arrives in the inbox on a Strato test, the form works with keyboard
+  only, axe shows no `select-name`/label violations, and `/contact?voor=scholen` preselects
+  "School".
+
+### R-02 Buttons that go somewhere
+- [ ] Priority: highest · Effort: S · Files: `src/pages/voor-ouders.astro:25`,
+  `voor-scholen.astro:23,26`, `voor-sportverenigingen.astro:25,28,69,133`, `index.astro`
+  ("Bekijk Diensten" → `/over-ons`), `voor-ouders.astro:100` (`href="#"`),
+  `voor-ouders.astro:162` ("Download Brochure" → `/contact`)
+- Replace every `<button>` used as navigation with `<a href>`. Until Sprint 3 rewrites the
+  copy, point primary CTAs to `/contact?voor=<audience>` and secondary ones to the relevant
+  section (`#aanpak`, `#stappen`). Remove "Download Brochure" and "Vraag Brochure Aan" (there is
+  no brochure) or point them to the transitional CTA once it exists (M-06).
+- Done when: no `<button>` outside the form and the menu; every link resolves (check with a
+  link crawl of `dist/`).
+
+### R-03 Mobile navigation and header
+- [ ] Priority: highest · Effort: M · Files: `src/components/Header.astro`,
+  `src/styles/global.css`
+- Implement the menu: `<button id="menu-toggle" aria-label="Menu" aria-expanded="false"
+  aria-controls="nav-menu">`, a `<nav id="nav-menu">` that is visible below `md`, closes on
+  Escape and on link click, traps nothing. Remove the dead `.nav-menu` CSS and the script that
+  targets non-existent ids (`Header.astro:54-83`).
+- Fixed header height as a token (e.g. `--header-h: 72px`), remove the scroll listener that
+  changes padding (`Header.astro:43-51`), add `scroll-padding-top: var(--header-h)` and give
+  `<main>` matching top padding so no hero sits under the header.
+- Fix the logo/Contact collision at 360–390px: smaller wordmark under `sm`, or hide the Contact
+  button on the smallest widths (it's also in the menu).
+- Add `aria-current="page"` on the active item and a skip link ("Naar de inhoud") in
+  `BaseLayout.astro`.
+- Done when: on a 360px viewport all pages are reachable through the menu; header height is
+  constant while scrolling; axe reports no header issues.
+
+### R-04 Real contact details, legal pages, footer
+- [ ] Priority: highest · Effort: M · Needs owner: O-02, O-03 · Files:
+  `src/components/Footer.astro`, `src/pages/index.astro:189`,
+  `src/pages/voor-sportverenigingen.astro:185`, new `src/pages/privacy.astro`,
+  `src/pages/voorwaarden.astro`
+- Replace `tel:+31000000000` with the real number or remove the call CTA. Remove the two
+  `href="#"` social icons or link real profiles. Create `/privacy` and `/voorwaarden` from
+  owner text; until then, create the pages with the structure and `[AANVULLEN]` blocks and keep
+  the footer links pointing at them. Make the e-mail address a `mailto:` link that wraps
+  (`break-all`).
+- Done when: no `href="#"` in the build; privacy page exists and is linked from the form.
+
+### R-05 Remove unverified claims and testimonial
+- [ ] Priority: highest · Effort: S · Needs owner: O-01 · Files: `index.astro:102-125`,
+  `voor-ouders.astro:47,124,131-150`, `voor-scholen.astro:115-125`,
+  `voor-sportverenigingen.astro:49-57`, `contact.astro:91`
+- Anything from O-01 without a confirmed source is removed, not rephrased. The stats band on
+  home becomes a "what we do" band or disappears. The testimonial block is removed until a real,
+  consented quote exists (then re-add with real name/initials and a real photo or none).
+  Remove the "Bewezen impact" badge and the pseudo-stats ("Expert STATUS", "100% FOCUS").
+- Done when: `grep -rn -E '15\+|500\+|40\+|94%|90\+|\+25%|Bewezen|Marije' src/` returns only
+  confirmed items with a comment pointing at `docs/OWNER-INPUT.md`.
+
+### R-06 Self-hosted, honest images
+- [ ] Priority: high · Effort: M · Needs owner: O-08 · Files: all `src/pages/*.astro`,
+  `src/assets/` (new)
+- Stop hotlinking `lh3.googleusercontent.com`. Move images to `src/assets/` and render them
+  with `<Image>` from `astro:assets` (width/height, `loading="lazy"` except the hero which gets
+  `fetchpriority="high"`, modern formats). Replace, at minimum: the home hero (English text baked
+  in), the sports hero (Nike / US Gymnastics / Spieth logos), the parents' toddler photo, the
+  generated testimonial portrait, and the "Team of Talent2Empower" illustration. Until real photos
+  arrive, use neutral licensed images without children, logos or text, and record the licence in
+  `src/assets/LICENSES.md`.
+- Every `alt` in Dutch and truthful; decorative images `alt=""`. Fix
+  `voor-sportverenigingen.astro:102` (no alt) and remove `data-alt` prompt leftovers.
+- Done when: no external image hosts in `dist/`; axe `image-alt` clean; hero LCP image
+  preloaded.
+
+### R-07 Mobile layout defects
+- [ ] Priority: high · Effort: S · Files: `voor-sportverenigingen.astro:8,18`,
+  `voor-scholen.astro:34`, `contact.astro:26`
+- `h-[85vh]` → `min-h-[85svh]` (no clipped buttons); H1 `hyphens-auto` and a mobile size that
+  fits ("talentontwikkeling." currently clips); scholen/sport get `px-margin-mobile
+  md:px-margin-desktop` like the other pages (40px → 16px margins); contact grid columns get
+  `min-w-0` and the address `break-words`.
+- Done when: 360px and 390px screenshots show no clipped text or buttons and consistent side
+  margins.
+
+---
+
+## Sprint 2: technical foundation
+
+### F-01 SEO basics
+- [ ] Effort: M · Files: `astro.config.mjs`, `src/layouts/BaseLayout.astro`, `public/robots.txt`,
+  all pages
+- Add `@astrojs/sitemap`; `robots.txt` pointing at the sitemap; `<link rel="canonical">`;
+  Open Graph and Twitter tags with a default share image (`public/og-default.png`, 1200×630);
+  JSON-LD `Organization` (+ `LocalBusiness` if there is a location) in the layout and
+  `FAQPage` on pages with a FAQ (Sprint 3).
+- Fix titles: layout appends "| Talent2Empower" once (pages stop repeating it); home title names
+  the service ("Begeleiding hoogbegaafde kinderen | Talent2Empower"); keep titles ≤ 60 chars and
+  descriptions ≤ 155 (voor-ouders 195, voor-sportverenigingen 175 today); fix "te verloren" →
+  "te verliezen" in voor-scholen's description.
+- Add a `404.astro` in the house style.
+- Done when: `dist/sitemap-index.xml` exists, every page has canonical + OG, a social share
+  preview shows title and image.
+
+### F-02 Accessibility fixes
+- [ ] Effort: M · Files: all pages, `Footer.astro`, `global.css`
+- Contrast: footer copyright (`opacity-60` → solid colour ≥ 4.5:1), step numbers on
+  voor-scholen (`#006b5b` on `#131b2e`, 2.65:1), contact labels with `opacity-70`, input borders
+  (`#e2e7ff` on white 1.2:1 → ≥ 3:1).
+- Heading order: h4/h5 used as styling → real levels (h2 → h3), footer headings become `<p>` or
+  h2.
+- All decorative Material icons get `aria-hidden="true"` (53 today), icon-only controls get
+  `aria-label`.
+- `:focus-visible` styles for links, buttons and fields (2px ring in orange or teal).
+- Motion: scroll-reveal scripts (4 pages) only under `prefers-reduced-motion:
+  no-preference` and only on content blocks (never on decorative layers: the home lightning
+  currently ends up 100% white behind the stats) or remove them entirely (preferred, see D-04);
+  `animate-bounce` and `scroll-behavior: smooth` behind `motion-safe:`.
+- Done when: axe (WCAG 2.1 AA + best-practice) reports 0 violations on all pages, desktop and
+  mobile, with fonts loaded.
+
+### F-03 Fonts and icons self-hosted
+- [ ] Effort: M · Files: `global.css:10`, `BaseLayout.astro:25`, `package.json`
+- Replace the Google Fonts `@import` and `<link>` with Fontsource packages
+  (`@fontsource-variable/plus-jakarta-sans`, `@fontsource/epilogue` 600/700/800 + italic
+  where used); drop JetBrains Mono (D-03 removes the mono labels). Preload the two main
+  woff2 files.
+- Replace the 1 MB Material Symbols font with inline SVG icons (`astro-icon` +
+  `@iconify-json/material-symbols`, or copied SVGs in `src/icons/`) sized via a token; this also
+  fixes the icon size override (`global.css:34`, Google's CSS forces 24px).
+- Done when: no request to `fonts.googleapis.com`/`fonts.gstatic.com`; icons render at the sizes
+  the classes ask for.
+
+### F-04 Repo hygiene and dependencies
+- [ ] Effort: M · Files: repo root
+- `npm audit`: update Astro to latest 5.x (critical advisory in 5.18.2) and rerun the build.
+- Remove from git and ignore: `dist/`, `.astro/`; replace the Next.js `.gitignore` with an
+  Astro one.
+- Delete dead code: `src/components/Hero.astro`, `FeatureCard.astro`,
+  `TestimonialCard.astro`, `src/styles/variables.css` (all unused), `compile_theme.js`
+  (UTF-16, cannot run), `update_pages.js` (syntax error, CommonJS in an ESM project). Move
+  `stitch_talent2empower_website_redesign/` (12 MB) to `docs/stitch-prototypes/` or delete it
+  once R-06 no longer needs the renders.
+- `npm run lint` green: run `npm run format`, add `.prettierignore` for `dist` and `.astro`.
+- `deploy.sh`: remove `set ssl:verify-certificate no` and `sftp:auto-confirm yes`; pin the host
+  key instead. Add `public/.htaccess` with HSTS, `X-Content-Type-Options`, a
+  `Referrer-Policy` and long cache headers for `/_assets/`.
+- Update `README.md` (design section, scripts, docs folder).
+- Done when: `npm ci && npm run build && npm run lint` pass on a clean clone; `git status`
+  clean after a build.
+
+### F-05 Analytics (optional)
+- [ ] Effort: S · Needs owner: O-10
+- Add the chosen privacy-friendly analytics snippet in `BaseLayout.astro`, or close this ticket
+  as dropped.
+
+---
+
+## Sprint 3: message (StoryBrand)
+
+Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
+`zwakke-taal-coach` (quality gate), `question-first-coach` (FAQ), `tone-of-voice-ontwikkelaar`
+(voice). Every page passes the gate in `CLAUDE.md` before its PR.
+
+### M-01 BrandScript and tone-of-voice guide
+- [ ] Effort: M · Needs owner: O-09, O-05, O-06 · Files: `docs/BRANDSCRIPT.md` (new),
+  `docs/TONE-OF-VOICE.md` (new)
+- Turn the draft in `PLAN.md` into the final BrandScript per audience and a one-page
+  tone-of-voice guide (u-form, sentence case, banned words, jargon list with explanations).
+- Done when: the owner has confirmed the BrandScript (note the date in the file).
+
+### M-02 Home page rewrite
+- [ ] Effort: L · Depends on: M-01 · Files: `src/pages/index.astro`
+- Homepage template from `storybrand-adviseur`: H1 that names the service and the audiences
+  (draft: "Begeleiding voor hoogbegaafde en sensitieve kinderen – thuis, in de klas en op de
+  club"), three audience blocks with their own problem and CTA, a "what we do" section
+  (coaching, peergroepen, CoFun, coach-de-coach), the guide (people, not an illustration), the
+  plan, one direct CTA, one transitional CTA, footer.
+- Done when: passes the Grom test (a first-time visitor can say what is offered, for whom, and
+  what to click) and the copy gate.
+
+### M-03 Voor ouders rewrite
+- [ ] Effort: M · Depends on: M-01 · Files: `src/pages/voor-ouders.astro`
+- Keep "Weer rust in huis, omdat uw kind eindelijk wordt gezien."; add "met coaching en
+  peergroepen" in the subhead; add the 3-step plan, the stakes sentence, a guide block, a
+  "Wat kost het?" section with price factors `[AANVULLEN]`, and a FAQ (kosten, vergoeding, duur,
+  locatie/online, leeftijd, IQ-test, wie begeleidt, coaching of peergroep, samenwerking met
+  school). Fix "je niet alleen bent" (u-form). One direct CTA, one transitional CTA.
+
+### M-04 Voor scholen rewrite
+- [ ] Effort: M · Depends on: M-01 · Files: `src/pages/voor-scholen.astro`
+- Explain CoFun in plain language in the first screen; soften the "controle/regie herpakken"
+  tone (draft H1: "Hoogbegaafde leerlingen echt laten groeien – ook in een drukke klas"); merge
+  the two step plans into one; move the Challenger insight (bezig houden vs laten groeien;
+  executieve functies) to the top; FAQ (po/vo, tijdsinvestering team, kosten en bekostiging,
+  bewijs voor claims). Remove jargon caps ("SIGNALEERVAARDIGHEDEN").
+
+### M-05 Voor sportverenigingen rewrite
+- [ ] Effort: M · Depends on: M-01, O-07 · Files: `src/pages/voor-sportverenigingen.astro`
+- H1 that names the sport(s), the children and the outcome; connect to gifted/sensitive
+  children; one direct CTA instead of six; remove overpromises ("regionaal centrum van
+  topkwaliteit") and pseudo-stats; keep the three-phase plan with meaningful labels; FAQ
+  (sporten, kosten, tijd van vrijwillige trainers, wie certificeert).
+
+### M-06 Lead magnets (transitional CTAs)
+- [ ] Effort: M · Depends on: M-01, O-05 · Files: `src/pages/` (landing + thank-you), `public/`
+- One per audience, starting with parents: "Checklist: signalen dat uw hoogbegaafde kind
+  vastloopt" as a PDF (use `storybrand-adviseur`'s leadgen-PDF template; content `[AANVULLEN]`),
+  a small landing form (reuse R-01) and a thank-you page. Wire the transitional CTA on the
+  audience page.
+
+### M-07 Over ons rewrite
+- [ ] Effort: M · Depends on: O-06 · Files: `src/pages/over-ons.astro`
+- "Over ons" template: why Talent2Empower exists, who the begeleiders are (name, photo,
+  training), empathy, values (rewritten as promises to the reader), a CTA. Replace the
+  illustration.
+
+### M-08 Contact page copy
+- [ ] Effort: S · Depends on: R-01, O-02 · Files: `src/pages/contact.astro`
+- "Ik ben geïnteresseerd voor:" → "Waar gaat uw vraag over?"; placeholder "Hoe kunnen we uw
+  situatie verbeteren?" → "Wat speelt er bij uw kind, uw klas of uw club?"; state what happens
+  after sending (response time from O-02, kennismaking gratis/telefonisch `[AANVULLEN]`);
+  privacy note near the submit button.
+
+### M-09 Consistency pass
+- [ ] Effort: S · Depends on: M-02..M-08
+- Run `zwakke-taal-coach` and `copy-coach-assistent` over the rendered text of all pages
+  (`dist/`), fix u/je slips, Title Case, English words, hollow phrases; verify one CTA label per
+  audience site-wide.
+
+---
+
+## Sprint 4: design (refine Vibrant Kinetic)
+
+Use `redesign-existing-projects` (audit-first, keep the stack), `design-taste-frontend`
+(for new sections) and `web-design-guidelines` (review before each PR). Precedence: the
+StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dark mode, no React.
+
+### D-01 DESIGN.md and tokens
+- [ ] Effort: M · Files: `DESIGN.md` (new, root), `src/styles/theme.css`
+- Write `DESIGN.md` from the direction in `PLAN.md` (colour roles, type scale, spacing, radii
+  8/16/24, shadow, motion rules, component list). Reduce `theme.css` to the tokens actually
+  used: drop neon mint, violet and the unused Material 3 set; one neutral family; one H1 token;
+  `--header-h`. Delete `variables.css` if F-04 hasn't.
+- Done when: every colour and radius in the pages resolves to a token in `DESIGN.md`.
+
+### D-02 Shared components
+- [ ] Effort: L · Depends on: D-01 · Files: `src/components/{Button,Card,Section,Eyebrow,Faq,GuideCard,Steps}.astro`
+- `Button` renders `<a>` (or `type="submit"`), variants primary (orange) / secondary (teal
+  outline), one padding, radius 8, focus-visible ring. `Card` radius 16, one shadow. `Section`
+  with container + consistent `py`. `Eyebrow` in Plus Jakarta Sans 600 sentence case. `Faq`
+  (details/summary, with FAQPage JSON-LD). `GuideCard` (photo, name, background, CTA). `Steps`
+  with labels. Refactor all pages onto them; remove the 33× `transition-all`, the 8 radii and the
+  5 button paddings.
+
+### D-03 Typography and colour pass
+- [ ] Effort: M · Depends on: D-01, F-03
+- Remove the mono/caps eyebrow pattern, Title Case and faux italic/bold; one H1 scale
+  (≈56/36px); stats and step numbers readable; at most one dark band per page in deep teal;
+  contrast re-checked.
+
+### D-04 Motion and interaction
+- [ ] Effort: S · Depends on: D-02
+- Remove the four scroll-reveal scripts and the bouncing scroll cue; 150–200ms transitions on
+  hover/active/focus-visible only; all motion behind `prefers-reduced-motion`. Replace
+  hover-only colour effects on photos (grey on touch devices) with plain colour images.
+
+### D-05 Photography
+- [ ] Effort: M · Needs owner: O-08 · Depends on: R-06
+- Replace the interim neutral images with the real photos; add the guide card with a real
+  begeleider on every audience page; a real photo of who answers on `/contact`.
+
+### D-06 Design review
+- [ ] Effort: S · Depends on: D-02..D-05
+- Run `web-design-guidelines` on `src/` and `redesign-existing-projects`' checklist on the
+  build; screenshots at 360/390/768/1440; fix findings; update `DESIGN.md` with anything
+  learned.
+
+---
+
+## Sprint 5: growth
+
+### G-01 Knowledge base (blog)
+- [ ] Effort: L · Depends on: F-01, D-02 · Files: `src/content/`, `src/pages/kennisbank/`
+- Astro content collection `artikelen` with frontmatter (title, description, date, audience,
+  author), an index page with audience filters, an article layout with author box, related
+  articles and the audience CTA, RSS, and `BlogPosting` JSON-LD.
+
+### G-02 First three articles
+- [ ] Effort: L · Depends on: G-01, O-05 · Skill: `content-compass-artikelschrijver`, then
+  `review-je-artikelen`
+- The three topics from `PLAN.md`, 1500+ words each, PEP intro and 4R conclusion, written from
+  Talent2Empower's perspective with a Content Compass per article in `docs/content-compass/`.
+  Price facts only from O-05.
+
+### G-03 Video scripts
+- [ ] Effort: M · Depends on: M-01 · Skill: `selling-7-script-ondersteuner`
+- Scripts for the bio videos, the contact landing-page video and the 80% video, in
+  `docs/video/`. Embeds are added once videos exist (self-hosted or a privacy-friendly embed).
+
+### G-04 Launch communication
+- [ ] Effort: S · Depends on: Sprint 3 live · Skill: `linkedin-post-leverager`
+- Two or three LinkedIn posts announcing the new site and the first article.
+
+### G-05 Performance check
+- [ ] Effort: S · Depends on: Sprint 2 and 4 live
+- PageSpeed Insights on the live site for home and voor-ouders, mobile and desktop; fix anything
+  below 90 (typically images and font loading).
+
+---
+
+## Ticket index
+
+| ID | Title | Sprint | Effort | Needs owner |
+| --- | --- | --- | --- | --- |
+| R-01 | Contact form that sends | 1 | M | O-04 |
+| R-02 | Buttons that go somewhere | 1 | S | – |
+| R-03 | Mobile navigation and header | 1 | M | – |
+| R-04 | Real contact details, legal pages, footer | 1 | M | O-02, O-03 |
+| R-05 | Remove unverified claims and testimonial | 1 | S | O-01 |
+| R-06 | Self-hosted, honest images | 1 | M | O-08 |
+| R-07 | Mobile layout defects | 1 | S | – |
+| F-01 | SEO basics | 2 | M | – |
+| F-02 | Accessibility fixes | 2 | M | – |
+| F-03 | Fonts and icons self-hosted | 2 | M | – |
+| F-04 | Repo hygiene and dependencies | 2 | M | – |
+| F-05 | Analytics | 2 | S | O-10 |
+| M-01 | BrandScript and tone-of-voice guide | 3 | M | O-05, O-06, O-09 |
+| M-02 | Home page rewrite | 3 | L | – |
+| M-03 | Voor ouders rewrite | 3 | M | O-05 |
+| M-04 | Voor scholen rewrite | 3 | M | O-05 |
+| M-05 | Voor sportverenigingen rewrite | 3 | M | O-07 |
+| M-06 | Lead magnets | 3 | M | O-05 |
+| M-07 | Over ons rewrite | 3 | M | O-06 |
+| M-08 | Contact page copy | 3 | S | O-02 |
+| M-09 | Consistency pass | 3 | S | – |
+| D-01 | DESIGN.md and tokens | 4 | M | – |
+| D-02 | Shared components | 4 | L | – |
+| D-03 | Typography and colour pass | 4 | M | – |
+| D-04 | Motion and interaction | 4 | S | – |
+| D-05 | Photography | 4 | M | O-08 |
+| D-06 | Design review | 4 | S | – |
+| G-01 | Knowledge base | 5 | L | – |
+| G-02 | First three articles | 5 | L | O-05 |
+| G-03 | Video scripts | 5 | M | – |
+| G-04 | Launch communication | 5 | S | – |
+| G-05 | Performance check | 5 | S | – |
