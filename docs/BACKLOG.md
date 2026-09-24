@@ -138,7 +138,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   findings from F-02) because the new pages would otherwise inherit them.*
 
 ### R-05 Remove unverified claims and testimonial
-- [ ] Priority: highest · Effort: S · Needs owner: O-01 · Files: `index.astro:102-125`,
+- [x] Priority: highest · Effort: S · Needs owner: O-01 · Files: `index.astro:102-125`,
   `voor-ouders.astro:47,124,131-150`, `voor-scholen.astro:115-125`,
   `voor-sportverenigingen.astro:49-57`, `contact.astro:91`
 - Anything from O-01 without a confirmed source is removed, not rephrased. The stats band on
@@ -147,6 +147,11 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   Remove the "Bewezen impact" badge and the pseudo-stats ("Expert STATUS", "100% FOCUS").
 - Done when: `grep -rn -E '15\+|500\+|40\+|94%|90\+|\+25%|Bewezen|Marije' src/` returns only
   confirmed items with a comment pointing at `docs/OWNER-INPUT.md`.
+- *Done 2026-09-24: the grep returns nothing in `src/pages`. Home's stats band became a
+  "Wat we doen" band with the four services already named on the site. Also removed: the
+  "24 uur" response promise (now `[AANVULLEN]`, O-02), "topcoaches op het hoogste nationale
+  niveau" and "Certificering & status" (sport), and the contact badges (replaced by a
+  privacy note).*
 
 ### R-06 Self-hosted, honest images
 - [ ] Priority: high · Effort: M · Needs owner: O-08 · Files: all `src/pages/*.astro`,
