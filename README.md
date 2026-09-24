@@ -110,6 +110,19 @@ Na elke deploy met een formulierwijziging:
 
 ---
 
+## Leadmagneten
+
+De checklist voor ouders (`/checklist-ouders/`) is een pdf in
+`public/downloads/checklist-signalen-hoogbegaafd-kind.pdf`. De bron is
+`docs/leadmagnets/checklist-ouders.html`. Na een wijziging in de bron maakt u de pdf opnieuw,
+bijvoorbeeld met Playwright (`page.pdf({ format: 'A4', printBackground: true })`) of door de
+html in Chrome te openen en als pdf af te drukken (marges: geen, achtergrondafbeeldingen: aan).
+
+Het formulier op de landingspagina post naar `contact.php` met `download=checklist-ouders`; een
+nieuwe leadmagneet krijgt een regel in `DOWNLOADS` in `public/contact.php`.
+
+---
+
 ## Omgevingsvariabelen
 
 Kopieer `.env.example` naar `.env` en vul uw gegevens in.

@@ -352,6 +352,12 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
   vastloopt" as a PDF (use `storybrand-adviseur`'s leadgen-PDF template; content `[AANVULLEN]`),
   a small landing form (reuse R-01) and a thank-you page. Wire the transitional CTA on the
   audience page.
+- *Parents done 2026-09-24: `/checklist-ouders/` (form: name, e-mail, consent; posts to
+  `contact.php` with `download=checklist-ouders`), `/checklist-ouders/bedankt/` with the PDF,
+  source in `docs/leadmagnets/checklist-ouders.html` (leadgen-PDF template; marked concept until
+  the begeleiders check the signals). Wired as the transitional CTA on voor-ouders (hero + CTA
+  panel) and home. **Open:** the schools stappenplan and the sports lead magnet need their
+  content from the owner (O-05, O-07); `contact.php` takes a new `DOWNLOADS` entry for each.*
 
 ### M-07 Over ons rewrite
 - [ ] Effort: M · Depends on: O-06 · Files: `src/pages/over-ons.astro`

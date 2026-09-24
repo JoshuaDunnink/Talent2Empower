@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Button from '../../components/Button.astro';
+import Section from '../../components/Section.astro';
+
+const pdf = '/downloads/checklist-signalen-hoogbegaafd-kind.pdf';
+---
+
+<BaseLayout
+  title="Uw checklist"
+  description="Download de checklist: signalen dat uw hoogbegaafde kind vastloopt."
+  noindex
+>
+  <Section tone="tint" width="narrow">
+    <h1 class="text-display font-display text-ink mb-5">Hier is uw checklist</h1>
+    <p class="text-body-lg text-ink-soft mb-8">
+      Neem er rustig de tijd voor. Vink aan wat u herkent, en schrijf op wanneer en waar u het ziet.
+      Zo heeft u een goed beeld als u het gesprek aangaat, met school of met ons.
+    </p>
+    <a
+      class="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-action px-6 py-3 text-base font-semibold text-white transition-colors duration-150 hover:bg-action-hover active:translate-y-px md:text-[17px]"
+      href={pdf}
+      download
+    >
+      Download de checklist (pdf)
+    </a>
+
+    <h2 class="text-h2 font-display text-ink mt-16 mb-4">Wilt u bespreken wat u ziet?</h2>
+    <p class="text-body-lg text-ink-soft mb-8">
+      In een vrijblijvend kennismakingsgesprek vertelt u wat er speelt, en kijken we samen wat uw
+      kind nodig heeft.
+    </p>
+    <Button href="/contact/?voor=ouders" variant="secondary">Plan een kennismakingsgesprek</Button>
+  </Section>
+</BaseLayout>

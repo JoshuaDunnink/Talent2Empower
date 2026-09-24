@@ -1,0 +1,307 @@
+<!doctype html>
+<!--
+  Source of public/downloads/checklist-signalen-hoogbegaafd-kind.pdf (ticket M-06).
+  Structure: storybrand-adviseur lead-generating PDF template (problem, empathy, bigger problem
+  + paradigm shift, checklist and steps, stakes and success, call to action).
+  CONCEPT: the signals and steps must be checked by the begeleiders before the PDF goes live.
+  Regenerate the PDF after every change: see README, "Leadmagneten".
+-->
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Checklist: signalen dat uw hoogbegaafde kind vastloopt</title>
+    <style>
+      @font-face {
+        font-family: 'Epilogue';
+        src: url('../../node_modules/@fontsource-variable/epilogue/files/epilogue-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: 'Jakarta';
+        src: url('../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 200 800;
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: 'Jakarta', system-ui, sans-serif;
+        color: #2e3d39;
+        font-size: 11.5pt;
+        line-height: 1.6;
+      }
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        padding: 22mm 20mm 20mm;
+        position: relative;
+        page-break-after: always;
+      }
+      .page:last-child {
+        page-break-after: auto;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Epilogue', system-ui, sans-serif;
+        color: #13211d;
+        letter-spacing: -0.015em;
+        margin: 0;
+      }
+      h1 {
+        font-size: 32pt;
+        line-height: 1.08;
+        color: #fff;
+        margin-bottom: 10mm;
+      }
+      h2 {
+        font-size: 18pt;
+        line-height: 1.2;
+        margin: 9mm 0 4mm;
+      }
+      h3 {
+        font-size: 12.5pt;
+        margin: 6mm 0 2mm;
+        color: #006b5b;
+      }
+      p {
+        margin: 0 0 3.5mm;
+      }
+      .cover {
+        background: #005144;
+        color: #c7d9d6;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .cover .brand {
+        font-family: 'Epilogue', sans-serif;
+        font-weight: 800;
+        font-size: 16pt;
+        color: #fff;
+      }
+      .cover .lead {
+        font-size: 14pt;
+        line-height: 1.5;
+        max-width: 140mm;
+      }
+      .draft {
+        border-left: 3mm solid #a33800;
+        background: #ffdbce;
+        color: #370e00;
+        padding: 3mm 5mm;
+        font-size: 10pt;
+        border-radius: 2mm;
+      }
+      .cover .draft {
+        margin-top: 8mm;
+      }
+      .backbone {
+        font-family: 'Epilogue', sans-serif;
+        font-size: 14pt;
+        color: #006b5b;
+        border-left: 1.2mm solid #006b5b;
+        padding-left: 5mm;
+        margin: 7mm 0;
+      }
+      .group {
+        background: #e8f3f0;
+        border-radius: 4mm;
+        padding: 5mm 6mm;
+        margin-bottom: 5mm;
+        break-inside: avoid;
+      }
+      .group h3 {
+        margin-top: 0;
+      }
+      ul.check {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      ul.check li {
+        padding-left: 9mm;
+        position: relative;
+        margin: 2.2mm 0;
+      }
+      ul.check li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 1mm;
+        width: 4.2mm;
+        height: 4.2mm;
+        border: 0.45mm solid #006b5b;
+        border-radius: 1mm;
+        background: #fff;
+      }
+      ol.steps {
+        padding-left: 6mm;
+      }
+      ol.steps li {
+        margin-bottom: 3mm;
+      }
+      .cta {
+        background: #e8f3f0;
+        border-radius: 5mm;
+        padding: 7mm;
+        margin-top: 8mm;
+      }
+      .cta strong {
+        color: #a33800;
+      }
+      .foot {
+        position: absolute;
+        left: 20mm;
+        right: 20mm;
+        bottom: 10mm;
+        font-size: 8.5pt;
+        color: #56655f;
+        display: flex;
+        justify-content: space-between;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="page cover">
+      <div class="brand">Talent2Empower</div>
+      <div>
+        <h1>Checklist: signalen dat uw hoogbegaafde kind vastloopt</h1>
+        <p class="lead">
+          Herkent u wat er speelt, dan weet u waar u begint. Deze checklist helpt u ordenen wat u
+          ziet, thuis en op school. Lezen en invullen kost u ongeveer een kwartier.
+        </p>
+        <p class="draft">
+          Concept: de signalen en stappen in deze checklist worden nog getoetst door de
+          begeleiders van Talent2Empower. [AANVULLEN: laten toetsen door de begeleiders]
+        </p>
+      </div>
+      <div>talent2empower.nl</div>
+    </section>
+
+    <section class="page">
+      <h2 style="margin-top: 0">Uw kind kan zoveel. Waarom loopt het dan vast?</h2>
+      <p>
+        U ziet dat uw kind slim is, nieuwsgierig, snel van begrip. Toch gaat het niet goed. De
+        cijfers vallen tegen, het plezier in school is weg, of uw kind trekt zich terug. Thuis is
+        er vaker spanning dan u zou willen.
+      </p>
+      <p>
+        U bent niet de enige ouder die dit ziet en niet goed weet hoe te helpen. Dat u deze
+        checklist leest, laat zien dat u verder kijkt dan het gedrag.
+      </p>
+
+      <h2>Het lijkt op luiheid, maar vaak is het iets anders</h2>
+      <p>
+        Als een slim kind minder gaat presteren, lijkt dat op luiheid of onwil. Dat maakt het
+        lastig: aansporen helpt niet, en de discussies aan de keukentafel worden langer.
+      </p>
+      <p>
+        Vaak zit er iets anders achter: te weinig uitdaging, angst om te falen, of vaardigheden
+        als plannen, beginnen en volhouden die achterblijven bij hoe snel uw kind denkt. Wie dat
+        ziet, kijkt anders naar het gedrag, en weet beter wat helpt.
+      </p>
+      <p class="backbone">Elk kind verdient het om begrepen en gezien te worden.</p>
+
+      <h2>Hoe gebruikt u deze checklist?</h2>
+      <p>
+        Vink aan wat u de afgelopen maanden vaker hebt gezien dan u zou verwachten. Het gaat niet
+        om één slechte dag, maar om een patroon. Schrijf er in een paar woorden bij wanneer en waar
+        het gebeurt. Er is geen score: de checklist helpt u zien wat er speelt, het is geen test of
+        diagnose.
+      </p>
+      <div class="foot"><span>Checklist voor ouders</span><span>talent2empower.nl</span></div>
+    </section>
+
+    <section class="page">
+      <h2 style="margin-top: 0">De checklist</h2>
+
+      <div class="group">
+        <h3>Op school</h3>
+        <ul class="check">
+          <li>Uw kind zegt dat school saai is, of dat het er niets leert.</li>
+          <li>De cijfers dalen, zonder dat daar een duidelijke oorzaak voor is.</li>
+          <li>De leerkracht vertelt dat uw kind wegdroomt, afgeleid is of snel klaar is en dan niets doet.</li>
+          <li>Uw kind haakt af bij taken die niet meteen lukken.</li>
+          <li>Uw kind wil 's ochtends niet naar school, of klaagt vaker over buikpijn of hoofdpijn.</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Thuis en bij huiswerk</h3>
+        <ul class="check">
+          <li>Huiswerk leidt vaak tot discussie of ruzie.</li>
+          <li>Uw kind stelt het beginnen aan een taak steeds uit.</li>
+          <li>Plannen lukt niet: alles komt op het laatste moment.</li>
+          <li>Uw kind raakt snel overprikkeld, of heeft na school veel tijd nodig om bij te komen.</li>
+        </ul>
+      </div>
+
+      <div class="group">
+        <h3>Hoe uw kind zich voelt</h3>
+        <ul class="check">
+          <li>Uw kind zegt dingen als „ik ben dom” of „ik kan het toch niet”.</li>
+          <li>Uw kind is bang om fouten te maken, en probeert liever niets dan iets dat mislukt.</li>
+          <li>Uw kind trekt zich terug, en vertelt minder over school of vrienden.</li>
+          <li>Uw kind voelt zich anders dan leeftijdsgenoten, of zegt dat niemand het begrijpt.</li>
+        </ul>
+      </div>
+      <p style="font-size: 10pt; color: #56655f">
+        [AANVULLEN: laten toetsen door de begeleiders: kloppen deze signalen, en ontbreekt er een?]
+      </p>
+      <div class="foot"><span>Checklist voor ouders</span><span>talent2empower.nl</span></div>
+    </section>
+
+    <section class="page">
+      <h2 style="margin-top: 0">Drie eerste stappen die u zelf kunt zetten</h2>
+      <ol class="steps">
+        <li>
+          <strong>Schrijf op wat u ziet.</strong> Noteer twee weken lang kort wanneer het misgaat
+          en wanneer het juist goed gaat. Patronen worden dan zichtbaar, voor u en voor anderen.
+        </li>
+        <li>
+          <strong>Vraag uw kind wat het merkt.</strong> Kies een rustig moment, zonder huiswerk op
+          tafel. Vraag wat het lastig vindt, en wat het leuk vond deze week. Luister vooral.
+        </li>
+        <li>
+          <strong>Bespreek het met school.</strong> Neem uw aantekeningen mee naar de leerkracht of
+          de intern begeleider. Vraag wat zij zien, en of dat overeenkomt met wat u thuis ziet.
+        </li>
+      </ol>
+      <p style="font-size: 10pt; color: #56655f">
+        [AANVULLEN: laten toetsen door de begeleiders]
+      </p>
+
+      <h2>Wat als er niets verandert?</h2>
+      <p>
+        Hoe langer een kind zich niet begrepen voelt, hoe verder het zich terugtrekt, thuis en op
+        school. Intussen blijft de spanning in huis. Hebt u meerdere signalen aangevinkt, en helpen
+        de eerste stappen niet genoeg? Dan is het verstandig om hulp te vragen.
+      </p>
+      <p>
+        Wie wél ziet wat er speelt, kan gericht helpen. Dan komt er weer rust in huis, begrijpt u
+        wat er achter het gedrag van uw kind zit, en gaat uw kind weer met plezier naar school.
+      </p>
+
+      <div class="cta">
+        <h2 style="margin-top: 0">Plan een kennismakingsgesprek</h2>
+        <p>
+          Neem deze checklist mee naar een vrijblijvend kennismakingsgesprek. U vertelt wat er
+          speelt; wij luisteren, stellen vragen en kijken samen wat uw kind nodig heeft: individuele
+          coaching, een peergroep of iets anders.
+        </p>
+        <p>
+          <strong>talent2empower.nl/contact</strong> &nbsp;·&nbsp; info@talent2empower.nl
+        </p>
+      </div>
+      <div class="foot"><span>Checklist voor ouders</span><span>talent2empower.nl</span></div>
+    </section>
+  </body>
+</html>

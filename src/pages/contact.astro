@@ -49,14 +49,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div
           class="min-w-0 rounded-3xl border border-line bg-surface p-6 shadow-soft sm:p-10 lg:col-span-7 lg:p-12"
         >
-          <form
-            id="formulier"
-            class="space-y-8"
-            method="post"
-            action="/contact.php"
-            data-contact-form
-          >
-            <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+          <form id="formulier" class="space-y-8" method="post" action="/contact.php" data-form>
+            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
 
             <div class="grid sm:grid-cols-2 gap-8">
               <div class="space-y-2 min-w-0">
@@ -70,6 +64,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   maxlength="100"
                   required
                   aria-describedby="naam-fout"
+                  data-message="Vul uw naam in."
                 />
                 <p class="form-error" id="naam-fout"></p>
               </div>
@@ -87,6 +82,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   maxlength="200"
                   required
                   aria-describedby="email-fout"
+                  data-message="Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."
                 />
                 <p class="form-error" id="email-fout"></p>
               </div>
@@ -101,6 +97,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   name="voor"
                   required
                   aria-describedby="voor-fout"
+                  data-message="Kies waar uw vraag over gaat."
                 >
                   <option value="">Kies een optie</option>
                   <option value="ouders">Ouder</option>
@@ -127,7 +124,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 rows="5"
                 maxlength="5000"
                 required
-                aria-describedby="bericht-fout"></textarea>
+                aria-describedby="bericht-fout"
+                data-message="Schrijf kort wat er speelt."></textarea>
               <p class="form-error" id="bericht-fout"></p>
             </div>
 
@@ -141,6 +139,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   value="ja"
                   required
                   aria-describedby="toestemming-fout"
+                  data-message="Geef toestemming om uw bericht te kunnen versturen."
                 />
                 <label class="text-body text-ink-soft" for="toestemming">
                   Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in de{' '}
@@ -170,72 +169,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 </BaseLayout>
 
 <script>
-  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
-  if (form) {
-    const status = form.querySelector<HTMLElement>('#form-status')!;
-    const params = new URLSearchParams(window.location.search);
-
-    // Preselect the audience from ?voor=ouders|scholen|sport|anders
-    const audience = form.querySelector<HTMLSelectElement>('#voor')!;
-    const voor = params.get('voor');
-    if (voor && [...audience.options].some((option) => option.value === voor)) {
-      audience.value = voor;
-    }
-
-    // Record when the form was opened; contact.php rejects posts sent within seconds.
-    const started = form.querySelector<HTMLInputElement>('[data-started]');
-    if (started) started.value = String(Math.floor(Date.now() / 1000));
-
-    // Messages after a server-side rejection (contact.php redirects back with ?fout=)
-    const serverErrors: Record<string, string> = {
-      velden: 'Niet alle velden waren goed ingevuld. Controleer uw gegevens en verstuur opnieuw.',
-      toestemming:
-        'Geef toestemming voor de verwerking van uw gegevens om het bericht te versturen.',
-      verzenden:
-        'Uw bericht kon niet worden verstuurd. Probeer het later opnieuw of mail naar info@talent2empower.nl.',
-    };
-    const fout = params.get('fout');
-    if (fout && serverErrors[fout]) {
-      status.textContent = serverErrors[fout];
-      status.classList.add('is-error');
-    }
-
-    // Inline validation with Dutch messages. Without JavaScript the browser validates natively.
-    const messages: Record<string, string> = {
-      naam: 'Vul uw naam in.',
-      email: 'Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.',
-      voor: 'Kies waar uw vraag over gaat.',
-      bericht: 'Schrijf kort wat er speelt.',
-      toestemming: 'Geef toestemming om uw bericht te kunnen versturen.',
-    };
-    const fields = Object.keys(messages).map(
-      (id) => form.querySelector<HTMLInputElement>(`#${id}`)!
-    );
-    const validate = (field: HTMLInputElement) => {
-      const valid = field.checkValidity();
-      field.setAttribute('aria-invalid', String(!valid));
-      form.querySelector<HTMLElement>(`#${field.id}-fout`)!.textContent = valid
-        ? ''
-        : messages[field.id];
-      return valid;
-    };
-
-    form.noValidate = true;
-    form.addEventListener('submit', (event) => {
-      const invalid = fields.filter((field) => !validate(field));
-      if (invalid.length === 0) return;
-      event.preventDefault();
-      status.textContent =
-        invalid.length === 1
-          ? 'Eén veld is nog niet goed ingevuld.'
-          : `${invalid.length} velden zijn nog niet goed ingevuld.`;
-      status.classList.add('is-error');
-      invalid[0].focus();
-    });
-    for (const field of fields) {
-      const revalidate = () => field.hasAttribute('aria-invalid') && validate(field);
-      field.addEventListener('input', revalidate);
-      field.addEventListener('change', revalidate);
-    }
-  }
+  import '../scripts/forms';
 </script>
