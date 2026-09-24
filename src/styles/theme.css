@@ -1,127 +1,165 @@
 @import 'tailwindcss';
 
+/* Design tokens. DESIGN.md is the source of truth; change both together. */
 @theme {
-  --color-surface-bright: #faf8ff;
-  --color-surface: #faf8ff;
-  --color-surface-container-lowest: #ffffff;
-  --color-on-error: #ffffff;
-  --color-on-error-container: #93000a;
-  --color-outline-variant: #b9cac4;
-  --color-surface-container-low: #f2f3ff;
-  --color-on-primary: #ffffff;
-  --color-on-tertiary-container: #7316ff;
-  --color-on-secondary: #ffffff;
-  --color-tertiary-container: #e2d3ff;
-  --color-on-tertiary: #ffffff;
-  --color-secondary-fixed-dim: #ffb59a;
-  --color-on-background: #131b2e;
-  --color-surface-container-high: #e2e7ff;
-  --color-on-secondary-container: #fffbff;
-  --color-on-secondary-fixed-variant: #802a00;
-  --color-surface-tint: #006b5b;
-  --color-primary-fixed: #26fedc;
-  --color-error-container: #ffdad6;
-  --color-tertiary-fixed: #e9ddff;
-  --color-primary-fixed-dim: #00dfc1;
-  --color-on-primary-fixed-variant: #005144;
-  --color-inverse-surface: #283044;
-  --color-on-tertiary-fixed: #23005b;
-  --color-secondary-container: #cd4800;
+  /* ── Brand ─────────────────────────────────────────────────────────── */
+  --color-primary: #006b5b; /* teal: headings, links, structure (6.45:1 on white) */
+  --color-primary-strong: #005144; /* deep teal: one dark band + footer, hover */
+  --color-primary-wash: #e8f3f0; /* light teal wash: tinted sections, CTA panel */
+  --color-primary-wash-strong: #d4eae4; /* icon tiles, avatar placeholder */
+  --color-primary-on-dark: #b8e4da; /* teal text/links on the deep band (6.7:1) */
+  --color-action: #a33800; /* orange: the direct CTA only (white text 6.7:1) */
+  --color-action-hover: #8a2f00;
+
+  /* ── Neutrals (teal-tinted, one family) ───────────────────────────── */
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f5f8f7;
+  --color-surface-tint: #e8f3f0;
+  --color-ink: #13211d; /* strong text, headings on light (16.6:1) */
+  --color-ink-soft: #2e3d39; /* running text (11.4:1) */
+  --color-ink-muted: #56655f; /* meta and helper text (6.1:1) */
+  --color-on-dark-soft: #c7d9d6; /* secondary text on the deep band (6.3:1) */
+  --color-line: #d3dfdb; /* card hairline (decorative) */
+  --color-line-soft: #e4ecea; /* FAQ and footer dividers */
+  --color-line-strong: #74857f; /* input borders, >= 3:1 on every surface */
+
+  /* ── Feedback ──────────────────────────────────────────────────────── */
   --color-error: #ba1a1a;
-  --color-surface-variant: #dae2fd;
-  --color-surface-dim: #d2d9f4;
-  --color-on-surface: #131b2e;
-  --color-on-surface-variant: #3a4a46;
-  --color-surface-container-highest: #dae2fd;
-  --color-primary-container: #00f5d4;
-  --color-on-primary-container: #006c5c;
-  --color-tertiary: #7212ff;
-  --color-primary: #006b5b;
-  --color-inverse-on-surface: #eef0ff;
-  --color-inverse-primary: #00dfc1;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-note: #ffdbce; /* "concept" notes on draft pages */
+  --color-on-note: #370e00;
+
+  /* ── Legacy aliases (Stitch/Material names still used in the pages). They point at the
+        palette above so the neon, violet and lavender colours are gone. D-02 moves the pages
+        to the semantic names and deletes this block. ─────────────────── */
+  --color-surface-bright: #ffffff;
+  --color-background: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5f8f7;
+  --color-surface-container: #e8f3f0;
+  --color-surface-container-high: #e8f3f0;
+  --color-surface-variant: #c7d9d6;
+  --color-on-background: #13211d;
+  --color-on-surface: #13211d;
+  --color-on-surface-variant: #2e3d39;
+  --color-outline: #74857f;
+  --color-outline-variant: #d3dfdb;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #d4eae4;
+  --color-on-primary-container: #006b5b;
+  --color-primary-fixed: #b8e4da;
+  --color-primary-fixed-dim: #b8e4da;
+  --color-on-primary-fixed: #005144;
+  --color-secondary: #a33800;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #8a2f00;
   --color-secondary-fixed: #ffdbce;
   --color-on-secondary-fixed: #370e00;
-  --color-tertiary-fixed-dim: #d1bcff;
-  --color-on-primary-fixed: #00201a;
-  --color-secondary: #a33800;
-  --color-outline: #6a7b76;
-  --color-surface-container: #eaedff;
-  --color-on-tertiary-fixed-variant: #5700c9;
-  --color-background: #faf8ff;
+  --color-tertiary-container: #d4eae4;
+  --color-on-tertiary-container: #006b5b;
 
-  --radius: 0.25rem;
+  /* ── Radius: 8 buttons/inputs (lg), 16 cards (xl, 2xl), 24 panels (3xl), full avatars ─ */
   --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-full: 9999px;
+  --radius-xl: 1rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
 
+  /* ── Shadow: one tier, teal-tinted ─────────────────────────────────── */
+  --shadow-soft: 0 1px 2px rgba(0, 81, 68, 0.06), 0 8px 24px rgba(0, 81, 68, 0.08);
+
+  /* ── Layout ────────────────────────────────────────────────────────── */
   --spacing-header: 72px;
   --spacing-margin-mobile: 16px;
   --spacing-margin-desktop: 40px;
   --spacing-gutter: 24px;
   --spacing-base: 8px;
   --spacing-container-max: 1280px;
+  --spacing-reading: 768px;
   --spacing-stack-sm: 12px;
-  --spacing-stack-lg: 48px;
   --spacing-stack-md: 24px;
+  --spacing-stack-lg: 48px;
 
-  --font-label-md: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-headline-md: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
-  --font-body-lg: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-headline-lg-mobile: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
-  --font-display-lg: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
-  --font-body-md: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-label-sm: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
-  --font-headline-lg: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
-  --font-headline-sm: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
-  --font-display-lg-mobile: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
-  --font-caption: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* ── Font families ─────────────────────────────────────────────────── */
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Epilogue Variable', 'Epilogue', system-ui, sans-serif;
+  /* legacy family names used in the pages */
+  --font-headline-md: var(--font-display);
+  --font-headline-lg: var(--font-display);
+  --font-headline-lg-mobile: var(--font-display);
+  --font-headline-sm: var(--font-display);
+  --font-display-lg: var(--font-display);
+  --font-display-lg-mobile: var(--font-display);
+  --font-body-lg: var(--font-sans);
+  --font-body-md: var(--font-sans);
+  --font-label-md: var(--font-sans);
+  --font-label-sm: var(--font-sans);
+  --font-caption: var(--font-sans);
 
-  --text-label-md: 14px;
-  --text-label-md--line-height: 20px;
-  --text-label-md--font-weight: 500;
+  /* ── Type scale (fluid between 390px and 1280px) ───────────────────── */
+  --text-display: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem); /* H1: 36 -> 56 */
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
 
-  --text-headline-md: 28px;
-  --text-headline-md--line-height: 36px;
-  --text-headline-md--letter-spacing: -0.01em;
-  --text-headline-md--font-weight: 600;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); /* 28 -> 40 */
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 700;
 
-  --text-body-lg: 18px;
-  --text-body-lg--line-height: 28px;
-  --text-body-lg--font-weight: 400;
+  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem); /* 20 -> 24 */
+  --text-h3--line-height: 1.3;
+  --text-h3--letter-spacing: -0.01em;
+  --text-h3--font-weight: 600;
 
-  --text-headline-lg-mobile: 32px;
-  --text-headline-lg-mobile--line-height: 40px;
+  --text-h4: 1.125rem; /* 18: FAQ questions, small headings */
+  --text-h4--line-height: 1.55;
+  --text-h4--font-weight: 600;
+
+  --text-body-lg: clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem); /* 18 -> 20 */
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: clamp(1rem, 0.98rem + 0.1vw, 1.0625rem); /* 16 -> 17 */
+  --text-body--line-height: 1.65;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.01em;
+
+  /* legacy size names used in the pages, mapped onto the scale above */
+  --text-display-lg: var(--text-display);
+  --text-display-lg--line-height: 1.12;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: var(--text-display);
+  --text-display-lg-mobile--line-height: 1.12;
+  --text-headline-lg: var(--text-h2);
+  --text-headline-lg--line-height: 1.2;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-lg-mobile: var(--text-display);
+  --text-headline-lg-mobile--line-height: 1.12;
   --text-headline-lg-mobile--letter-spacing: -0.02em;
   --text-headline-lg-mobile--font-weight: 700;
-
-  --text-display-lg: 72px;
-  --text-display-lg--line-height: 80px;
-  --text-display-lg--letter-spacing: -0.04em;
-  --text-display-lg--font-weight: 800;
-
-  --text-body-md: 16px;
-  --text-body-md--line-height: 24px;
-  --text-body-md--font-weight: 400;
-
-  --text-label-sm: 12px;
-  --text-label-sm--line-height: 16px;
-  --text-label-sm--font-weight: 500;
-
-  --text-headline-lg: 40px;
-  --text-headline-lg--line-height: 48px;
-  --text-headline-lg--letter-spacing: -0.02em;
-  --text-headline-lg--font-weight: 700;
-
-  --text-headline-sm: 24px;
-  --text-headline-sm--line-height: 32px;
+  --text-headline-md: var(--text-h3);
+  --text-headline-md--line-height: 1.3;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 600;
+  --text-headline-sm: var(--text-h3);
+  --text-headline-sm--line-height: 1.3;
   --text-headline-sm--font-weight: 600;
-
-  --text-display-lg-mobile: 36px;
-  --text-display-lg-mobile--line-height: 42px;
-  --text-display-lg-mobile--letter-spacing: -0.02em;
-  --text-display-lg-mobile--font-weight: 700;
-
-  --text-caption: 12px;
-  --text-caption--line-height: 16px;
-  --text-caption--font-weight: 500;
+  --text-body-md: var(--text-body);
+  --text-body-md--line-height: 1.65;
+  --text-label-md: var(--text-label);
+  --text-label-md--line-height: 1.4;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: var(--text-label);
+  --text-label-sm--line-height: 1.4;
+  --text-label-sm--font-weight: 600;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.35;
 }

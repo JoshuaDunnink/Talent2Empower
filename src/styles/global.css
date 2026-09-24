@@ -43,15 +43,15 @@
 .hero-gradient {
   background: linear-gradient(
     to right,
-    rgba(19, 27, 46, 0.75) 0%,
-    rgba(19, 27, 46, 0.3) 60%,
-    rgba(19, 27, 46, 0) 100%
+    rgba(19, 33, 29, 0.75) 0%,
+    rgba(19, 33, 29, 0.3) 60%,
+    rgba(19, 33, 29, 0) 100%
   );
 }
 
 /* Sportverenigingen hero: top-to-bottom dark overlay for the full-bleed athlete image */
 .hero-gradient-sports {
-  background: linear-gradient(rgba(19, 27, 46, 0.6), rgba(19, 27, 46, 0.88));
+  background: linear-gradient(rgba(19, 33, 29, 0.6), rgba(19, 33, 29, 0.88));
 }
 
 .kinetic-energy-gradient {
@@ -122,8 +122,8 @@
 }
 .legal-draft {
   border-left: 4px solid var(--color-secondary);
-  background: var(--color-secondary-fixed);
-  color: var(--color-on-secondary-fixed);
+  background: var(--color-note);
+  color: var(--color-on-note);
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
   margin-bottom: 2rem;
@@ -141,7 +141,8 @@
   width: 100%;
   padding: 0.875rem 1.25rem;
   border-radius: 0.5rem;
-  border: 1px solid var(--color-outline);
+  border: 1px solid var(--color-line-strong);
+  min-height: 3.5rem;
   background: #fff;
   color: var(--color-on-surface);
   font-size: 1rem;
@@ -150,12 +151,12 @@
     box-shadow 150ms ease;
 }
 .form-field::placeholder {
-  color: var(--color-outline);
+  color: var(--color-ink-muted);
 }
 .form-field:focus-visible {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  box-shadow: inset 0 0 0 1px var(--color-primary); /* 2px teal border, no glow */
 }
 .form-field[aria-invalid='true'] {
   border-color: var(--color-error);

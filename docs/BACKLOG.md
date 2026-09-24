@@ -360,12 +360,17 @@ Use `redesign-existing-projects` (audit-first, keep the stack), `design-taste-fr
 StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dark mode, no React.
 
 ### D-01 DESIGN.md and tokens
-- [ ] Effort: M · Files: `DESIGN.md` (new, root), `src/styles/theme.css`
+- [x] Effort: M · Files: `DESIGN.md` (new, root), `src/styles/theme.css`
 - Write `DESIGN.md` from the direction in `PLAN.md` (colour roles, type scale, spacing, radii
   8/16/24, shadow, motion rules, component list). Reduce `theme.css` to the tokens actually
   used: drop neon mint, violet and the unused Material 3 set; one neutral family; one H1 token;
   `--header-h`. Delete `variables.css` if F-04 hasn't.
 - Done when: every colour and radius in the pages resolves to a token in `DESIGN.md`.
+- *Done 2026-09-24: `DESIGN.md` in the root (colour roles with contrast, type scale, spacing,
+  radii, shadow, motion, focus, imagery, components, do/don't). `theme.css` has the semantic
+  tokens plus a temporary legacy-alias block that maps the old Stitch names onto the new
+  palette (neon, violet, lavender and navy are gone from the build); D-02 moves the pages to
+  the semantic names and deletes the aliases.*
 
 ### D-02 Shared components
 - [ ] Effort: L · Depends on: D-01 · Files: `src/components/{Button,Card,Section,Eyebrow,Faq,GuideCard,Steps}.astro`
