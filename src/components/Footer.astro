@@ -1,11 +1,12 @@
 ---
+// Site footer in the umbrella brand colours. Columns come from src/data/offerings.ts.
 import Icon from './Icon.astro';
+import { offerings } from '../data/offerings';
 
 const currentYear = new Date().getFullYear();
-const navigation = [
-  { href: '/voor-ouders/', label: 'Voor ouders' },
-  { href: '/voor-scholen/', label: 'Voor scholen' },
-  { href: '/voor-sportverenigingen/', label: 'Voor sportverenigingen' },
+const begeleiding = offerings.find((o) => o.children);
+const otherOfferings = offerings.filter((o) => !o.children);
+const general = [
   { href: '/over-ons/', label: 'Over ons' },
   { href: '/kennisbank/', label: 'Kennisbank' },
   { href: '/contact/', label: 'Contact' },
@@ -14,40 +15,71 @@ const linkClass =
   'inline-block py-2 text-on-dark-soft underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white';
 ---
 
-<footer class="bg-primary-strong text-white">
+<footer class="bg-brand-strong text-white">
   <div class="mx-auto max-w-container-max px-margin-mobile py-16 md:px-margin-desktop md:py-20">
-    <div class="grid gap-12 md:grid-cols-12">
-      <div class="md:col-span-5">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
+      <div class="lg:col-span-4">
         <p class="font-display text-h3 font-bold mb-4" translate="no">Talent2Empower</p>
-        <p class="text-body text-on-dark-soft max-w-[40ch]">
-          Begeleiding voor hoogbegaafde en sensitieve kinderen – thuis, in de klas en op de club.
+        <p class="text-body text-on-dark-soft max-w-[38ch] mb-6">
+          Talent zien en laten groeien: begeleiding voor hoogbegaafde en sensitieve kinderen,
+          watersportlessen en turnfotografie.
+        </p>
+        <p class="flex items-center gap-3">
+          <Icon name="mail" class="text-[20px] text-brand-on-dark" />
+          <a class:list={[linkClass, 'break-all']} href="mailto:info@talent2empower.nl"
+            >info@talent2empower.nl</a
+          >
         </p>
       </div>
-      <nav class="md:col-span-3" aria-label="Voettekst">
-        <p class="text-label text-primary-on-dark mb-4">Navigatie</p>
+      {
+        begeleiding && (
+          <nav class="lg:col-span-3" aria-label={`Voettekst ${begeleiding.label.toLowerCase()}`}>
+            <p class="text-label text-brand-on-dark mb-3">{begeleiding.label}</p>
+            <ul class="space-y-1">
+              <li>
+                <a class={linkClass} href={begeleiding.href}>
+                  Overzicht
+                </a>
+              </li>
+              {begeleiding.children!.map((child) => (
+                <li>
+                  <a class={linkClass} href={child.href}>
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      <nav class="lg:col-span-2" aria-label="Voettekst aanbod">
+        <p class="text-label text-brand-on-dark mb-3">Ook</p>
         <ul class="space-y-1">
           {
-            navigation.map((item) => (
+            otherOfferings.map((offering) => (
               <li>
-                <a class={linkClass} href={item.href}>
-                  {item.label}
+                <a class={linkClass} href={offering.href}>
+                  {offering.label}
                 </a>
               </li>
             ))
           }
         </ul>
       </nav>
-      <div class="md:col-span-4">
-        <p class="text-label text-primary-on-dark mb-4">Contact</p>
+      <nav class="lg:col-span-3" aria-label="Voettekst Talent2Empower">
+        <p class="text-label text-brand-on-dark mb-3" translate="no">Talent2Empower</p>
         <ul class="space-y-1">
-          <li class="flex items-center gap-3">
-            <Icon name="mail" class="text-[20px] text-primary-on-dark" />
-            <a class:list={[linkClass, 'break-all']} href="mailto:info@talent2empower.nl"
-              >info@talent2empower.nl</a
-            >
-          </li>
+          {
+            general.map((link) => (
+              <li>
+                <a class={linkClass} href={link.href}>
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
         </ul>
-      </div>
+      </nav>
     </div>
     <div
       class="mt-12 flex flex-col gap-4 border-t border-white/15 pt-8 text-small md:flex-row md:items-center md:justify-between"

@@ -8,6 +8,10 @@ interface Cta {
   href: string;
   label: string;
 }
+interface TextLink extends Cta {
+  /** Short lead-in before the link, e.g. "Voor scholen:". */
+  intro?: string;
+}
 interface Props {
   title: string;
   text: string;
@@ -15,10 +19,27 @@ interface Props {
   secondary?: Cta;
   /** On pages for every audience: show the schools' and clubs' own CTA as text links. */
   otherAudiences?: boolean;
+  /** Other audiences' or offerings' own CTAs, as text links under the text. */
+  links?: TextLink[];
   id?: string;
 }
 
 const { title, text, primary, secondary, otherAudiences = false, id } = Astro.props;
+const links: TextLink[] = Astro.props.links ?? [];
+if (otherAudiences) {
+  links.push(
+    {
+      intro: 'Voor scholen:',
+      href: '/contact/?voor=scholen',
+      label: 'Plan een adviesgesprek voor uw school',
+    },
+    {
+      intro: 'Voor sportverenigingen:',
+      href: '/contact/?voor=sport',
+      label: 'Plan een gesprek over uw trainers',
+    }
+  );
+}
 const headingId = id ? `${id}-titel` : undefined;
 ---
 
@@ -31,18 +52,17 @@ const headingId = id ? `${id}-titel` : undefined;
         <h2 id={headingId} class="text-h2 font-display text-ink mb-4">{title}</h2>
         <p class="text-body-lg text-ink-soft max-w-[52ch]">{text}</p>
         {
-          otherAudiences && (
-            <p class="text-body text-ink-soft mt-5">
-              Voor scholen:{' '}
-              <a class="font-semibold text-primary underline" href="/contact/?voor=scholen">
-                Plan een adviesgesprek voor uw school
-              </a>
-              . Voor sportverenigingen:{' '}
-              <a class="font-semibold text-primary underline" href="/contact/?voor=sport">
-                Plan een gesprek over uw trainers
-              </a>
-              .
-            </p>
+          links.length > 0 && (
+            <ul class="mt-5 space-y-1">
+              {links.map((link) => (
+                <li class="text-body text-ink-soft">
+                  {link.intro && <span class="mr-1">{link.intro}</span>}
+                  <Button href={link.href} variant="link">
+                    {link.label}
+                  </Button>
+                </li>
+              ))}
+            </ul>
           )
         }
       </div>

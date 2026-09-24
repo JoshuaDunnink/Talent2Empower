@@ -9,6 +9,7 @@ import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
 import epilogueLatin from '@fontsource-variable/epilogue/files/epilogue-latin-wght-normal.woff2?url';
 import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import type { ThemeId } from '../data/offerings';
 
 interface Props {
   /** Page title without the brand; the layout appends " | Talent2Empower" once. */
@@ -20,6 +21,8 @@ interface Props {
   image?: string;
   /** Extra JSON-LD objects for this page (for example FAQPage). */
   jsonLd?: Record<string, unknown>[];
+  /** Accent theme of the page's offering (DESIGN.md → Offerings and themes). */
+  theme?: ThemeId;
 }
 
 const {
@@ -28,6 +31,7 @@ const {
   noindex = false,
   image = '/og-default.png',
   jsonLd = [],
+  theme = 'begeleiding',
 } = Astro.props;
 
 const siteName = 'Talent2Empower';
@@ -52,7 +56,7 @@ const structuredData = JSON.stringify([organization, ...jsonLd]).replace(/</g, '
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang="nl" data-theme={theme}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

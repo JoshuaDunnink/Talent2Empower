@@ -1,15 +1,15 @@
 ---
+// Site header. Menu items come from src/data/offerings.ts, so a new offering appears here
+// automatically. The header always uses the umbrella brand colours, whatever the page theme.
 import Icon from './Icon.astro';
+import { offerings } from '../data/offerings';
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '');
-
-const navItems = [
-  { href: '/over-ons/', label: 'Over ons' },
-  { href: '/voor-ouders/', label: 'Ouders' },
-  { href: '/voor-scholen/', label: 'Scholen' },
-  { href: '/voor-sportverenigingen/', label: 'Sportverenigingen' },
-];
-const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
+const normalize = (href: string) => href.replace(/\/$/, '') || '/';
+const currentPath = normalize(Astro.url.pathname);
+const isCurrent = (href: string) => currentPath === normalize(href);
+const inGroup = (offering: (typeof offerings)[number]) =>
+  isCurrent(offering.href) || (offering.children ?? []).some((child) => isCurrent(child.href));
+const menuLinks = [{ href: '/over-ons/', label: 'Over ons' }];
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-canvas border-b border-line">
@@ -17,7 +17,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     class="relative flex justify-between items-center gap-4 w-full h-header px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
   >
     <a
-      class="order-1 inline-flex min-h-11 items-center font-display text-xl sm:text-2xl font-bold text-primary shrink-0"
+      class="order-1 inline-flex min-h-11 items-center font-display text-xl sm:text-2xl font-bold text-brand shrink-0"
       href="/"
       translate="no">Talent2Empower</a
     >
@@ -27,13 +27,13 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     <div class="order-3 flex items-center gap-2 sm:gap-4">
       <a
         href="/contact/"
-        class="max-[359px]:hidden inline-flex min-h-11 items-center rounded-lg border-2 border-primary px-4 sm:px-5 font-semibold text-primary transition-colors duration-150 hover:bg-primary-wash"
+        class="max-[359px]:hidden inline-flex min-h-11 items-center rounded-lg border-2 border-brand px-4 sm:px-5 font-semibold text-brand transition-colors duration-150 hover:bg-brand-wash"
       >
         Contact
       </a>
       <button
         id="menu-toggle"
-        class="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-lg text-primary transition-colors duration-150 hover:bg-primary-wash"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-lg text-brand transition-colors duration-150 hover:bg-brand-wash"
         type="button"
         aria-label="Menu"
         aria-expanded="false"
@@ -44,17 +44,67 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
       </button>
     </div>
 
-    <nav id="nav-menu" class="nav-menu order-2" aria-label="Hoofdmenu" data-nav>
+    <nav id="nav-menu" class="nav-menu order-2" aria-label="Hoofdmenu">
       <ul class="nav-list">
         {
-          navItems.map((item) => (
+          offerings.map((offering) =>
+            offering.children ? (
+              <li class="nav-group" data-nav-group>
+                <button
+                  type="button"
+                  class:list={['nav-link nav-group-toggle', inGroup(offering) && 'is-current']}
+                  aria-expanded="false"
+                  aria-controls={`submenu-${offering.id}`}
+                  data-submenu-toggle
+                >
+                  {offering.label}
+                  <Icon name="expand_more" class="submenu-chevron text-[20px]" />
+                </button>
+                <ul id={`submenu-${offering.id}`} class="submenu" data-submenu>
+                  <li>
+                    <a
+                      href={offering.href}
+                      class="submenu-link"
+                      aria-current={isCurrent(offering.href) ? 'page' : undefined}
+                    >
+                      Overzicht {offering.label.toLowerCase()}
+                    </a>
+                  </li>
+                  {offering.children.map((child) => (
+                    <li>
+                      <a
+                        href={child.href}
+                        class="submenu-link"
+                        aria-current={isCurrent(child.href) ? 'page' : undefined}
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li>
+                <a
+                  href={offering.href}
+                  class:list={['nav-link', isCurrent(offering.href) && 'is-current']}
+                  aria-current={isCurrent(offering.href) ? 'page' : undefined}
+                >
+                  {offering.label}
+                </a>
+              </li>
+            )
+          )
+        }
+        {
+          menuLinks.map((link) => (
             <li>
               <a
-                href={item.href}
-                class:list={['nav-link', isCurrent(item.href) && 'is-current']}
-                aria-current={isCurrent(item.href) ? 'page' : undefined}
+                href={link.href}
+                class:list={['nav-link', isCurrent(link.href) && 'is-current']}
+                aria-current={isCurrent(link.href) ? 'page' : undefined}
               >
-                {item.label}
+                {link.label}
               </a>
             </li>
           ))
@@ -76,11 +126,38 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
 <script>
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('nav-menu');
+  const submenuToggles = [...document.querySelectorAll<HTMLButtonElement>('[data-submenu-toggle]')];
+
+  const setSubmenu = (button: HTMLButtonElement, open: boolean) => {
+    button.setAttribute('aria-expanded', String(open));
+    document
+      .getElementById(button.getAttribute('aria-controls')!)
+      ?.toggleAttribute('data-open', open);
+  };
+  const closeSubmenus = (except?: HTMLButtonElement) =>
+    submenuToggles.filter((b) => b !== except).forEach((b) => setSubmenu(b, false));
+
+  for (const button of submenuToggles) {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      closeSubmenus(button);
+      setSubmenu(button, open);
+    });
+    // On desktop the submenu is a dropdown: close it when focus leaves the group.
+    button.closest('[data-nav-group]')?.addEventListener('focusout', (event) => {
+      const group = event.currentTarget as HTMLElement;
+      const next = (event as FocusEvent).relatedTarget as Node | null;
+      if (window.matchMedia('(min-width: 1024px)').matches && next && !group.contains(next)) {
+        setSubmenu(button, false);
+      }
+    });
+  }
 
   if (toggle && menu) {
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
       menu.toggleAttribute('data-open', open);
+      if (!open) closeSubmenus();
     };
     const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
 
@@ -89,14 +166,25 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
       if ((event.target as HTMLElement).closest('a')) setOpen(false);
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && isOpen()) {
+      if (event.key !== 'Escape') return;
+      const openSubmenu = submenuToggles.find((b) => b.getAttribute('aria-expanded') === 'true');
+      if (openSubmenu) {
+        setSubmenu(openSubmenu, false);
+        openSubmenu.focus();
+      } else if (isOpen()) {
         setOpen(false);
         toggle.focus();
       }
     });
     document.addEventListener('click', (event) => {
       const target = event.target as Node;
-      if (isOpen() && !menu.contains(target) && !toggle.contains(target)) setOpen(false);
+      if (!target.isConnected) return;
+      if (!menu.contains(target) && !toggle.contains(target)) {
+        closeSubmenus();
+        if (isOpen()) setOpen(false);
+      } else if (!(target as HTMLElement).closest('[data-nav-group]')) {
+        closeSubmenus();
+      }
     });
     // Leaving the mobile breakpoint resets the menu so it never stays open behind the desktop nav.
     window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setOpen(false));
@@ -112,18 +200,62 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
   .nav-link {
     display: inline-flex;
     align-items: center;
+    gap: 0.125rem;
     min-height: 2.75rem;
     color: var(--color-ink-soft);
     transition: color 150ms ease;
   }
   .nav-link:hover {
-    color: var(--color-primary);
+    color: var(--color-brand);
   }
   /* An inset line instead of a border, so the active item stays on the same baseline */
   .nav-link.is-current {
-    color: var(--color-primary);
+    color: var(--color-brand);
     font-weight: 700;
-    box-shadow: inset 0 -2px 0 var(--color-primary);
+    box-shadow: inset 0 -2px 0 var(--color-brand);
+  }
+  .nav-group {
+    position: relative;
+  }
+  .nav-group-toggle[aria-expanded='true'] :global(.submenu-chevron) {
+    transform: rotate(180deg);
+  }
+  :global(.submenu-chevron) {
+    transition: transform 150ms ease;
+  }
+  .submenu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: -1rem;
+    min-width: 16rem;
+    padding: 0.5rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-soft);
+  }
+  .submenu[data-open] {
+    display: block;
+  }
+  .submenu-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border-radius: 0.5rem;
+    color: var(--color-ink-soft);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .submenu-link:hover,
+  .submenu-link[aria-current='page'] {
+    background: var(--color-brand-wash);
+    color: var(--color-brand);
+  }
+  .submenu-link[aria-current='page'] {
+    font-weight: 700;
   }
   .menu-icon-close,
   [aria-expanded='true'] .menu-icon-open {
@@ -133,7 +265,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     display: inline;
   }
 
-  /* Below lg the nav is a disclosure panel under the header */
+  /* Below lg the nav is a disclosure panel under the header; submenus open in place */
   @media (max-width: 1023.98px) {
     .nav-menu {
       display: none;
@@ -141,6 +273,8 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
       top: 100%;
       left: 0;
       right: 0;
+      max-height: calc(100dvh - var(--spacing-header));
+      overflow-y: auto;
       background: var(--color-surface);
       border-bottom: 1px solid var(--color-line);
       box-shadow: var(--shadow-soft);
@@ -156,11 +290,22 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     }
     .nav-link {
       display: flex;
+      width: 100%;
+      justify-content: space-between;
       padding: 0.625rem 0;
       font-size: 1.125rem;
       border-bottom: 1px solid var(--color-line-soft);
     }
     .nav-link.is-current {
+      box-shadow: none;
+    }
+    .submenu {
+      position: static;
+      min-width: 0;
+      padding: 0.25rem 0 0.5rem 0.75rem;
+      border: 0;
+      border-bottom: 1px solid var(--color-line-soft);
+      border-radius: 0;
       box-shadow: none;
     }
   }

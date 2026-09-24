@@ -3,6 +3,12 @@
 /* Design tokens. DESIGN.md is the source of truth; change both together. */
 @theme {
   /* ── Brand ─────────────────────────────────────────────────────────── */
+  /* The umbrella brand never changes: wordmark, header, footer. */
+  --color-brand: #006b5b;
+  --color-brand-strong: #005144;
+  --color-brand-on-dark: #b8e4da;
+  --color-brand-wash: #e8f3f0;
+  /* The accent of the page's offering; [data-theme] below overrides these for other offerings. */
   --color-primary: #006b5b; /* teal: headings, links, structure (6.45:1 on white) */
   --color-primary-strong: #005144; /* deep teal: one dark band + footer, hover */
   --color-primary-wash: #e8f3f0; /* light teal wash: tinted sections, CTA panel */
@@ -87,4 +93,24 @@
   --text-label: 0.875rem;
   --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.01em;
+}
+
+/* Offering themes (DESIGN.md → Offerings and themes). Only the accent family changes; neutrals,
+   type, spacing, radii and the orange action colour stay the same everywhere. A theme can sit on
+   <html> (the whole page) or on any element (a card on the home hub). */
+[data-theme='watersport'] {
+  --color-primary: #0b5c86; /* 7.3:1 on white */
+  --color-primary-strong: #073f5e;
+  --color-primary-wash: #e7f1f8;
+  --color-primary-wash-strong: #cfe3f0;
+  --color-primary-on-dark: #a9d6f0;
+  --color-surface-tint: #e7f1f8;
+}
+[data-theme='fotografie'] {
+  --color-primary: #32373d; /* 12:1 on white */
+  --color-primary-strong: #1b1f23;
+  --color-primary-wash: #eef0f2;
+  --color-primary-wash-strong: #dce0e4;
+  --color-primary-on-dark: #d3d8de;
+  --color-surface-tint: #eef0f2;
 }

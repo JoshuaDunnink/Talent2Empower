@@ -26,6 +26,8 @@ const AUDIENCES = [
     'ouders' => 'Ouder',
     'scholen' => 'School',
     'sport' => 'Sportvereniging',
+    'watersport' => 'Watersportlessen',
+    'fotografie' => 'Fotoshoot',
     'anders' => 'Anders',
 ];
 
