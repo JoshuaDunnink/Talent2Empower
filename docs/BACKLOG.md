@@ -369,11 +369,14 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
   The three values became promises to the reader; the illustration is gone.*
 
 ### M-08 Contact page copy
-- [ ] Effort: S · Depends on: R-01, O-02 · Files: `src/pages/contact.astro`
+- [x] Effort: S · Depends on: R-01, O-02 · Files: `src/pages/contact.astro`
 - "Ik ben geïnteresseerd voor:" → "Waar gaat uw vraag over?"; placeholder "Hoe kunnen we uw
   situatie verbeteren?" → "Wat speelt er bij uw kind, uw klas of uw club?"; state what happens
   after sending (response time from O-02, kennismaking gratis/telefonisch `[AANVULLEN]`);
   privacy note near the submit button.
+- *Done 2026-09-24: new question label and options, new placeholder, a hint not to send
+  medical details, "Wat gebeurt er na uw bericht?" in three steps, response time and the form
+  of the kennismaking stay `[AANVULLEN]` (O-02).*
 
 ### M-09 Consistency pass
 - [ ] Effort: S · Depends on: M-02..M-08

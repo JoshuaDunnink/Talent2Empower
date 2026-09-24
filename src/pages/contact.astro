@@ -17,8 +17,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         >
           <h1 class="text-display font-display mb-5">Zet de eerste stap</h1>
           <p class="text-body-lg text-on-dark-soft mb-10">
-            Klaar voor meer rust, controle of groei? Laat ons weten hoe we kunnen helpen en we nemen
-            [AANVULLEN: reactietermijn] contact met u op.
+            Vertel ons wat er speelt bij uw kind, uw klas of uw club. U hoort binnen [AANVULLEN:
+            reactietermijn] van ons.
           </p>
           <ul class="space-y-6">
             <li class="flex items-start gap-4">
@@ -37,12 +37,28 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <Icon name="location_on" class="mt-1 text-[24px] text-primary-on-dark" />
               <div class="min-w-0">
                 <p class="text-label text-primary-on-dark">Locatie</p>
-                <p class="text-body-lg font-semibold break-words">
-                  Nederland - werkzaam op locatie
-                </p>
+                <p class="text-body-lg font-semibold break-words">Nederland, diverse locaties</p>
               </div>
             </li>
           </ul>
+
+          <h2 class="text-h3 font-display mt-12 mb-5">Wat gebeurt er na uw bericht?</h2>
+          <ol class="space-y-4 text-body text-on-dark-soft">
+            <li class="flex gap-3">
+              <span class="font-display font-bold text-primary-on-dark" aria-hidden="true">1</span>
+              We lezen uw bericht en kijken wat er speelt.
+            </li>
+            <li class="flex gap-3">
+              <span class="font-display font-bold text-primary-on-dark" aria-hidden="true">2</span>
+              We nemen contact met u op en plannen een kennismakingsgesprek. [AANVULLEN: kosten, duur
+              en vorm: telefonisch, online of op locatie]
+            </li>
+            <li class="flex gap-3">
+              <span class="font-display font-bold text-primary-on-dark" aria-hidden="true">3</span>
+              Samen kijken we wat uw kind, uw klas of uw club nodig heeft. U beslist daarna of u verder
+              wilt.
+            </li>
+          </ol>
         </div>
 
         <!-- Contact Form -->
@@ -89,7 +105,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
 
             <div class="space-y-2">
-              <label class="form-label" for="voor">Ik ben geïnteresseerd voor:</label>
+              <label class="form-label" for="voor">Waar gaat uw vraag over?</label>
               <div class="relative">
                 <select
                   class="form-field appearance-none pr-12"
@@ -100,10 +116,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   data-message="Kies waar uw vraag over gaat."
                 >
                   <option value="">Kies een optie</option>
-                  <option value="ouders">Ouder</option>
-                  <option value="scholen">School</option>
-                  <option value="sport">Sportvereniging</option>
-                  <option value="anders">Anders</option>
+                  <option value="ouders">Mijn kind (ik ben ouder)</option>
+                  <option value="scholen">Onze school</option>
+                  <option value="sport">Onze sportvereniging</option>
+                  <option value="anders">Iets anders</option>
                 </select>
                 <div
                   class="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-primary"
@@ -120,12 +136,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 class="form-field"
                 id="bericht"
                 name="bericht"
-                placeholder="Hoe kunnen we uw situatie verbeteren?"
+                placeholder="Wat speelt er bij uw kind, uw klas of uw club?"
                 rows="5"
                 maxlength="5000"
                 required
-                aria-describedby="bericht-fout"
+                aria-describedby="bericht-hint bericht-fout"
                 data-message="Schrijf kort wat er speelt."></textarea>
+              <p class="text-small text-ink-muted" id="bericht-hint">
+                Deel alleen wat nodig is om uw vraag te begrijpen. Medische gegevens en
+                testrapporten bespreken we liever in een gesprek.
+              </p>
               <p class="form-error" id="bericht-fout"></p>
             </div>
 
