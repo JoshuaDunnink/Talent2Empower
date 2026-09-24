@@ -336,11 +336,15 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
   card with the evidence slot, 12-question FAQ, CTA panel.*
 
 ### M-05 Voor sportverenigingen rewrite
-- [ ] Effort: M · Depends on: M-01, O-07 · Files: `src/pages/voor-sportverenigingen.astro`
+- [x] Effort: M · Depends on: M-01, O-07 · Files: `src/pages/voor-sportverenigingen.astro`
 - H1 that names the sport(s), the children and the outcome; connect to gifted/sensitive
   children; one direct CTA instead of six; remove overpromises ("regionaal centrum van
   topkwaliteit") and pseudo-stats; keep the three-phase plan with meaningful labels; FAQ
   (sporten, kosten, tijd van vrijwillige trainers, wie certificeert).
+- *Done 2026-09-24 as far as O-07 allows: H1 names the children and the outcome (sport and
+  ages are `[AANVULLEN]` in the lead), the link to gifted/sensitive children is the page's
+  insight, one CTA label ("Plan een gesprek over uw trainers") instead of six, no pseudo-stats
+  or overpromises, three phases with meaningful labels, 11-question FAQ.*
 
 ### M-06 Lead magnets (transitional CTAs)
 - [ ] Effort: M · Depends on: M-01, O-05 · Files: `src/pages/` (landing + thank-you), `public/`
