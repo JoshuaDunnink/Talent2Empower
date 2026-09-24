@@ -34,19 +34,25 @@ MSG
   exit 1
 fi
 
-# try to add the host key to the user's known_hosts (quietly).
-if command -v ssh-keyscan >/dev/null 2>&1; then
-  ssh-keyscan -H "${FTP_HOST}" >> "${HOME}/.ssh/known_hosts" 2>/dev/null || true
+# The SFTP host key must already be pinned in ~/.ssh/known_hosts. We never accept an unknown
+# key automatically: that would let anyone in the middle receive the FTP password.
+if ! ssh-keygen -F "${FTP_HOST}" >/dev/null 2>&1; then
+  cat <<MSG
+Error: no pinned host key for ${FTP_HOST} in ~/.ssh/known_hosts.
+
+1. Get the fingerprint:   ssh-keyscan ${FTP_HOST} 2>/dev/null | ssh-keygen -lf -
+2. Compare it with the fingerprint Strato shows in its control panel (or support).
+3. Only if they match:    ssh-keyscan -H ${FTP_HOST} >> ~/.ssh/known_hosts
+MSG
+  exit 1
 fi
 
 # determine remote directory locally so it expands correctly
 remote_dir="${FTP_REMOTE_DIR:-/httpdocs/}"
 
 lftp -u "${FTP_USER},${FTP_PASS}" sftp://"${FTP_HOST}" <<LFTP
-set ssl:verify-certificate no
-set sftp:auto-confirm yes
-mirror --reverse --delete --verbose --parallel=4 \
-  dist/ "${remote_dir}"
+set sftp:auto-confirm no
+mirror --reverse --delete --verbose --parallel=4 dist/ "${remote_dir}"
 bye
 LFTP
 

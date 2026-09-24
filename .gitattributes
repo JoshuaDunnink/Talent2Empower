@@ -1,0 +1,10 @@
+# Keep LF in the repo and in working copies so Prettier's check passes on Windows too.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.woff2 binary
+*.pdf binary

@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   --color-surface-bright: #faf8ff;
@@ -48,12 +48,12 @@
   --color-surface-container: #eaedff;
   --color-on-tertiary-fixed-variant: #5700c9;
   --color-background: #faf8ff;
-  
+
   --radius: 0.25rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
   --radius-full: 9999px;
-  
+
   --spacing-margin-mobile: 16px;
   --spacing-margin-desktop: 40px;
   --spacing-gutter: 24px;
@@ -62,64 +62,64 @@
   --spacing-stack-sm: 12px;
   --spacing-stack-lg: 48px;
   --spacing-stack-md: 24px;
-  
-  --font-label-md: "JetBrains Mono", monospace;
-  --font-headline-md: "Epilogue", sans-serif;
-  --font-body-lg: "Plus Jakarta Sans", sans-serif;
-  --font-headline-lg-mobile: "Epilogue", sans-serif;
-  --font-display-lg: "Epilogue", sans-serif;
-  --font-body-md: "Plus Jakarta Sans", sans-serif;
-  --font-label-sm: "JetBrains Mono", monospace;
-  --font-headline-lg: "Epilogue", sans-serif;
-  --font-headline-sm: "Epilogue", sans-serif;
-  --font-display-lg-mobile: "Epilogue", sans-serif;
-  --font-caption: "Plus Jakarta Sans", sans-serif;
-  
+
+  --font-label-md: 'JetBrains Mono', monospace;
+  --font-headline-md: 'Epilogue', sans-serif;
+  --font-body-lg: 'Plus Jakarta Sans', sans-serif;
+  --font-headline-lg-mobile: 'Epilogue', sans-serif;
+  --font-display-lg: 'Epilogue', sans-serif;
+  --font-body-md: 'Plus Jakarta Sans', sans-serif;
+  --font-label-sm: 'JetBrains Mono', monospace;
+  --font-headline-lg: 'Epilogue', sans-serif;
+  --font-headline-sm: 'Epilogue', sans-serif;
+  --font-display-lg-mobile: 'Epilogue', sans-serif;
+  --font-caption: 'Plus Jakarta Sans', sans-serif;
+
   --text-label-md: 14px;
   --text-label-md--line-height: 20px;
   --text-label-md--font-weight: 500;
-  
+
   --text-headline-md: 28px;
   --text-headline-md--line-height: 36px;
   --text-headline-md--letter-spacing: -0.01em;
   --text-headline-md--font-weight: 600;
-  
+
   --text-body-lg: 18px;
   --text-body-lg--line-height: 28px;
   --text-body-lg--font-weight: 400;
-  
+
   --text-headline-lg-mobile: 32px;
   --text-headline-lg-mobile--line-height: 40px;
   --text-headline-lg-mobile--letter-spacing: -0.02em;
   --text-headline-lg-mobile--font-weight: 700;
-  
+
   --text-display-lg: 72px;
   --text-display-lg--line-height: 80px;
   --text-display-lg--letter-spacing: -0.04em;
   --text-display-lg--font-weight: 800;
-  
+
   --text-body-md: 16px;
   --text-body-md--line-height: 24px;
   --text-body-md--font-weight: 400;
-  
+
   --text-label-sm: 12px;
   --text-label-sm--line-height: 16px;
   --text-label-sm--font-weight: 500;
-  
+
   --text-headline-lg: 40px;
   --text-headline-lg--line-height: 48px;
   --text-headline-lg--letter-spacing: -0.02em;
   --text-headline-lg--font-weight: 700;
-  
+
   --text-headline-sm: 24px;
   --text-headline-sm--line-height: 32px;
   --text-headline-sm--font-weight: 600;
-  
+
   --text-display-lg-mobile: 36px;
   --text-display-lg-mobile--line-height: 42px;
   --text-display-lg-mobile--letter-spacing: -0.02em;
   --text-display-lg-mobile--font-weight: 700;
-  
+
   --text-caption: 12px;
   --text-caption--line-height: 16px;
   --text-caption--font-weight: 500;

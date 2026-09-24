@@ -1,139 +1,120 @@
 # Talent2Empower
 
-Website voor Talent2Empower - Ondersteuning voor ouders, scholen en sportverenigingen. Gebouwd met [Astro](https://astro.build).
+Website voor Talent2Empower: begeleiding voor hoogbegaafde en sensitieve kinderen, en
+programma's voor scholen en sportverenigingen. Gebouwd met [Astro](https://astro.build) en
+Tailwind CSS, statische output, gehost op Strato.
 
 ---
 
-## Getting Started
+## Aan de slag
 
 ### Vereisten
 
-- **Node.js** ≥ 22 (aanbevolen: v22 LTS)
-- **npm** ≥ 10
+- **Node.js** 22.12 of hoger
+- **npm** 10 of hoger
 
 ### Installatie
 
 ```bash
-cd Talent2Empower
-npm install
+npm ci
 ```
+
+### Scripts
+
+| Commando          | Beschrijving                               |
+| ----------------- | ------------------------------------------ |
+| `npm run dev`     | Lokale ontwikkelserver op `localhost:4321` |
+| `npm run build`   | Productiebuild in `dist/`                  |
+| `npm run preview` | De productiebuild lokaal bekijken          |
+| `npm run lint`    | Controleert de opmaak met Prettier         |
+| `npm run format`  | Zet de opmaak recht met Prettier           |
+
+Met `make` kan het ook: `make dev`, `make build`, `make preview`, `make lint`, `make format`,
+`make clean`. `make deploy` en `make release` uploaden naar Strato en zijn alleen voor de
+eigenaar.
 
 ---
 
-## Local Development
-
-Start de ontwikkelserver:
-
-```bash
-npm run dev
-# of
-make dev
-```
-
-De site is beschikbaar op `http://localhost:4321`.
-
-### Beschikbare scripts
-
-| Commando          | Beschrijving                     |
-| ----------------- | -------------------------------- |
-| `npm run dev`     | Start de lokale ontwikkelserver  |
-| `npm run build`   | Bouw de site voor productie      |
-| `npm run preview` | Preview de productiebuild lokaal |
-| `npm run format`  | Format code met Prettier         |
-| `npm run lint`    | Controleer formatting            |
-
-### Makefile
-
-Je kunt ook `make` gebruiken:
-
-```bash
-make dev        # Ontwikkelserver
-make build      # Productie-build
-make preview    # Preview
-make deploy     # Deploy naar Strato
-make release    # Build + deploy
-make clean      # Verwijder build-output
-```
-
----
-
-## Project Structure
+## Projectstructuur
 
 ```
 Talent2Empower/
-├── public/               # Statische bestanden (images, favicon)
+├── public/               # Bestanden die ongewijzigd in de webroot komen (favicon, .htaccess)
 ├── src/
-│   ├── components/       # Herbruikbare Astro-componenten
-│   ├── layouts/          # Pagina-layouts
-│   ├── pages/            # Pagina's
-│   └── styles/           # CSS variabelen en global styles
-├── astro.config.mjs      # Astro configuratie
-├── package.json
-├── tsconfig.json
-├── Makefile
-└── deploy.sh             # Handmatig FTP deploy script
+│   ├── components/       # Header, Footer en gedeelde componenten
+│   ├── layouts/          # BaseLayout (head, header, main, footer)
+│   ├── pages/            # Eén .astro-bestand per pagina
+│   └── styles/           # global.css en theme.css (Tailwind-tokens)
+├── docs/                 # Audit, plan, backlog, owner input, Stitch-prototypes (referentie)
+├── astro.config.mjs
+├── deploy.sh             # SFTP-deploy (lftp), alleen voor de eigenaar
+└── Makefile
 ```
+
+`docs/BACKLOG.md` bevat het werk in volgorde, `docs/PLAN.md` de strategie erachter en
+`docs/OWNER-INPUT.md` de feiten die de eigenaar heeft bevestigd. `CLAUDE.md` bevat de
+werkregels voor elke wijziging.
 
 ---
 
-## Building for Production
+## Productiebuild
 
 ```bash
 npm run build
 ```
 
-De output verschijnt in `dist/`. Dit is de map die naar Strato wordt geüpload.
+De output staat in `dist/` (niet in git). Die map gaat naar de webroot op Strato.
 
 ---
 
-## Deploying to Strato
+## Deployen naar Strato
 
-### Handmatig (deploy.sh)
+Alleen de eigenaar deployt, en alleen na akkoord op de release.
+
+### Met deploy.sh
 
 ```bash
-cp .env.example .env
-# Vul je FTP-credentials in .env
+cp .env.example .env   # vul de SFTP-gegevens in; .env staat nooit in git
 make deploy
 ```
 
-### Handmatig (FileZilla of andere FTP client)
+`deploy.sh` vereist `lftp` en een **vastgepinde hostsleutel** in `~/.ssh/known_hosts`. Een
+onbekende sleutel wordt nooit automatisch geaccepteerd; het script legt uit hoe u de
+vingerafdruk controleert en toevoegt.
 
-1. Open je FTP-client
-2. Verbind met `5019631714.ssh.w2.strato.hosting`
-3. Upload de inhoud van `dist/` naar `/httpdocs/`
+### Met een SFTP-programma
 
----
+1. Verbind met `5019631714.ssh.w2.strato.hosting` via SFTP en controleer de vingerafdruk.
+2. Upload de inhoud van `dist/` naar `/httpdocs/`, inclusief `.htaccess`.
 
-## Environment Variables
-
-Kopieer `.env.example` naar `.env` en vul je gegevens in:
-
-```bash
-cp .env.example .env
-```
-
-| Variabele        | Beschrijving                            |
-| ---------------- | --------------------------------------- |
-| `FTP_HOST`       | 5019631714.ssh.w2.strato.hosting        |
-| `FTP_USER`       | FTP-gebruikersnaam                      |
-| `FTP_PASS`       | FTP-wachtwoord                          |
-| `FTP_REMOTE_DIR` | Webroot (standaard: /httpdocs/)         |
-| `SITE_URL`       | Publieke URL van de site                |
-
-**Let op:** `.env` staat in `.gitignore` en wordt nooit gecommit.
+`public/.htaccess` dwingt HTTPS af, zet beveiligingsheaders (HSTS, `nosniff`,
+`Referrer-Policy`) en laat de gehashte bestanden in `/_assets/` een jaar cachen.
 
 ---
 
-## Design
+## Omgevingsvariabelen
 
-De website gebruikt het **Vibrant Kinetic** design systeem met de volgende kenmerken:
+Kopieer `.env.example` naar `.env` en vul uw gegevens in.
 
-- **Kleuren**: Levendige kleuren met primaire kleuren in teal (#006b5b) en oranje (#a33800)
-- **Typografie**: Epilogue voor headers, Plus Jakarta Sans voor body text
-- **Stijl**: Modern, energiek en dynamisch
+| Variabele        | Beschrijving                      |
+| ---------------- | --------------------------------- |
+| `FTP_HOST`       | 5019631714.ssh.w2.strato.hosting  |
+| `FTP_USER`       | SFTP-gebruikersnaam               |
+| `FTP_PASS`       | SFTP-wachtwoord                   |
+| `FTP_REMOTE_DIR` | Webroot (standaard: `/httpdocs/`) |
+| `SITE_URL`       | Publieke URL van de site          |
 
 ---
 
-## License
+## Ontwerp
 
-© 2026 Talent2Empower. All rights reserved.
+De site gebruikt een verfijnde versie van het **Vibrant Kinetic**-ontwerp: teal `#006b5b` als
+merkkleur, oranje `#a33800` als actiekleur, Epilogue voor koppen en Plus Jakarta Sans voor
+tekst. De richting staat in `docs/PLAN.md`; de definitieve regels komen in `DESIGN.md`
+(ticket D-01).
+
+---
+
+## Licentie
+
+© 2026 Talent2Empower. Alle rechten voorbehouden.

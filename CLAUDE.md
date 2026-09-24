@@ -30,7 +30,7 @@ Never run `make deploy`, `./deploy.sh` or anything that uploads to Strato. Never
 
 1. **Invent nothing.** No testimonials, names, figures, prices, badges, logos, credentials or
    dates that aren't in `docs/OWNER-INPUT.md` or already verified. Use `[AANVULLEN: what is
-   needed]` in the copy and list it in the PR description.
+needed]` in the copy and list it in the PR description.
 2. **Copy is Dutch,** formal "u/uw", sentence case in headings and buttons, Dutch spelling and
    punctuation, no English marketing words. See `docs/PLAN.md` → Tone of voice.
 3. **StoryBrand stays.** Each audience page keeps: hero with problem, guide, plan, one direct
@@ -61,11 +61,11 @@ Never run `make deploy`, `./deploy.sh` or anything that uploads to Strato. Never
 ```
 src/pages/        one .astro per page (index, over-ons, voor-ouders, voor-scholen,
                   voor-sportverenigingen, contact)
-src/components/   Header, Footer (Hero, FeatureCard, TestimonialCard are unused; see F-04)
+src/components/   Header, Footer and shared components
 src/layouts/      BaseLayout (head, header, main, footer)
 src/styles/       global.css (imports theme.css), theme.css (Tailwind @theme tokens)
 public/           favicon; later robots.txt, .htaccess, contact.php
 docs/             plan, backlog, audit, owner input
-stitch_talent2empower_website_redesign/   Google Stitch prototypes the site was exported
+docs/stitch-prototypes/   Google Stitch prototypes the site was exported
                   from; reference only, see ticket F-04
 ```

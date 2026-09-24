@@ -205,8 +205,10 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   the classes ask for.
 
 ### F-04 Repo hygiene and dependencies
-- [ ] Effort: M · Files: repo root
+- [x] Effort: M · Files: repo root
 - `npm audit`: update Astro to latest 5.x (critical advisory in 5.18.2) and rerun the build.
+  *Done 2026-09-24: 5.18.2 is the last 5.x and still affected (fixed only in >=7.2.8), so
+  Astro went to 7.3.4; build unchanged, `npm audit` reports 0 vulnerabilities.*
 - Remove from git and ignore: `dist/`, `.astro/`; replace the Next.js `.gitignore` with an
   Astro one.
 - Delete dead code: `src/components/Hero.astro`, `FeatureCard.astro`,

@@ -1,0 +1,6 @@
+dist/
+.astro/
+node_modules/
+package-lock.json
+# prose and reference material, wrapped by hand
+docs/
