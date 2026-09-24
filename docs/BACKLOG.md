@@ -25,7 +25,7 @@ D-03/D-04 before M-09 (they don't touch copy). D-05 is open (needs real photos).
 
 O-00 → F-04 → R-04 → R-01 → R-02 → R-03 → R-05 → R-07 → R-06 → F-01 → F-02 → F-03 → F-05 →
 D-01 → D-02 → M-01 → M-02 → M-03 → M-04 → M-05 → M-06 → M-07 → M-08 → D-03 → D-04 → M-09 →
-D-06 → G-01 → G-02 → G-03 → G-04 → G-05 → H-00 → H-01 → H-02 → H-03 → H-04 → H-05 → H-06. The
+D-06 → G-01 → G-02 → G-03 → G-04 → G-05 → H-00 → H-01 → H-02 → H-03 → H-04 → H-05 → H-06 → H-07 → H-08. The
 overall result is in
 [`RAPPORT-2026-09-24.md`](RAPPORT-2026-09-24.md).
 
@@ -582,6 +582,20 @@ Talent2Empower as one site with one design system (`DESIGN.md` section 12).
 
 - [x] `DESIGN.md` section 12 "Offerings and themes"; owner input O-11 to O-15; report.
 
+### H-07 Watersport photos
+
+- [x] Four licensed stock photos of adults replace the 512px AI images (O-15).
+- [x] Full-bleed hero stacks photo above text below `lg`; scrim and lead width keep white
+      text at 4.5:1 or more.
+
+### H-08 Partners
+
+- [x] Partner cards for De Interactie, Dynamic-IQ and CoFun on /begeleiding/, /voor-ouders/,
+      /voor-scholen/ and /over-ons/ (`src/data/partners.ts`, `PartnerList`).
+- [x] CoFun described as the lespakket of partner CoFun, for the basisonderwijs, instead of
+      "ons programma".
+- [ ] What each partnership involves, and whether the peergroepen are Dynamic-IQ's (O-16).
+
 ## Ticket index
 
 | ID | Title | Sprint | Effort | Needs owner |
@@ -625,3 +639,5 @@ Talent2Empower as one site with one design system (`DESIGN.md` section 12).
 | H-04 | CoFun page | 6 | S | O-05 |
 | H-05 | Cleanup | 6 | S | – |
 | H-06 | Documentation | 6 | S | – |
+| H-07 | Watersport photos | 6 | S | O-15 |
+| H-08 | Partners | 6 | S | O-16 |

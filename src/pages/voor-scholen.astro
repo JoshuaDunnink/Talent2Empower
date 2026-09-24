@@ -8,10 +8,12 @@ import Faq from '../components/Faq.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import PartnerList from '../components/PartnerList.astro';
 import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import scholenKlaslokaal from '../assets/photos/scholen-klaslokaal.jpg';
 import scholenLokaalWit from '../assets/photos/scholen-lokaal-wit.jpg';
+import { partnersFor } from '../data/partners';
 
 const directCta = {
   href: '/contact/?voor=scholen',
@@ -59,7 +61,7 @@ const faq = [
   {
     question: 'Wat is CoFun precies?',
     answer:
-      'CoFun is ons programma voor scholen, gericht op de executieve en cognitieve functies die bij snelle denkers vaak achterblijven. Wij helpen uw team om CoFun in het dagelijkse rooster in te passen. [AANVULLEN: wat leerlingen concreet doen, hoe vaak en hoe lang]',
+      'CoFun is een lespakket voor het basisonderwijs, gericht op de executieve en cognitieve functies die bij snelle denkers vaak achterblijven. Wij helpen uw team om CoFun in het dagelijkse rooster in te passen. [AANVULLEN: wat leerlingen concreet doen, hoe vaak en hoe lang]',
   },
   {
     question: 'Is het voor het primair onderwijs, het voortgezet onderwijs of beide?',
@@ -118,11 +120,11 @@ const faq = [
 
 <BaseLayout
   title="Hoogbegaafde leerlingen laten groeien"
-  description="Met CoFun, ons programma voor scholen, en training voor uw team groeien hoogbegaafde leerlingen, ook in een drukke klas."
+  description="Met het lespakket CoFun en training voor uw team groeien hoogbegaafde leerlingen, ook in een drukke klas."
 >
   <PageHero
     title="Hoogbegaafde leerlingen echt laten groeien – ook in een drukke klas"
-    lead="Met CoFun, ons programma voor scholen, werkt uw team aan de executieve functies van snelle denkers: plannen, beginnen en volhouden."
+    lead="Met CoFun, een lespakket voor het basisonderwijs, werkt uw team aan de executieve functies van snelle denkers: plannen, beginnen en volhouden."
     image={scholenKlaslokaal}
     imageAlt="Leeg klaslokaal met houten tafels en zonlicht door de ramen"
     primary={directCta}
@@ -167,9 +169,9 @@ const faq = [
       <div class="lg:col-span-6">
         <h2 id="cofun-titel" class="text-h2 font-display text-ink mb-6">Wat is CoFun?</h2>
         <p class="text-body-lg text-ink-soft mb-5">
-          CoFun is ons programma voor scholen. Het richt zich op de executieve functies (plannen,
-          beginnen, volhouden) en de cognitieve functies van snelle denkers, zoals aandacht,
-          geheugen en redeneren.
+          CoFun is een lespakket voor het basisonderwijs, van onze partner CoFun. Het richt zich op
+          de executieve functies (plannen, beginnen, volhouden) en de cognitieve functies van snelle
+          denkers, zoals aandacht, geheugen en redeneren.
         </p>
         <p class="text-body-lg text-ink-soft">
           Wij helpen uw team om CoFun in het dagelijkse rooster in te passen. [AANVULLEN: wat
@@ -268,6 +270,15 @@ const faq = [
         />
       </div>
     </div>
+  </Section>
+
+  <!-- Partners (src/data/partners.ts) -->
+  <Section tone="tint" labelledby="partners-titel">
+    <div class="mb-10 max-w-[60ch]">
+      <h2 id="partners-titel" class="text-h2 font-display text-ink mb-5">Samen met partners</h2>
+      <p class="text-body-lg text-ink-soft">Talent2Empower werkt samen met deze organisaties.</p>
+    </div>
+    <PartnerList partners={partnersFor('scholen')} />
   </Section>
 
   <Section tone="white" width="narrow" labelledby="faq-titel">

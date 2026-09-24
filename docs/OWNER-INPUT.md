@@ -27,6 +27,7 @@ O-tickets stay open until the owner replaces a default with a real answer.
 | O-13 | Watersport facts | Location or spots, season and lesson times, minimum age, swimming requirement, gear provided, instructor name and certification, safety agreements, price, group lessons: all `[AANVULLEN]` on `/watersport/`. | No. |
 | O-14 | Fotografie facts | Prices per package, what a Wedstrijdverslaglegging includes, delivery method and term, usage rights, working area and travel costs, how consent is recorded: all `[AANVULLEN]` on `/turn-fotografie/`. | No. |
 | O-15 | Watersport photos | The live images are 512px AI renders. **Default:** licensed stock photos of adults (no children, no readable logos) until real lesson photos exist; recorded in `src/assets/LICENSES.md`. | Photos to be chosen by the owner. |
+| O-16 | Partners for begeleiding | **Confirmed by the owner (24 September 2026):** Talent2Empower works with De Interactie (deinteractie.nl), CoFun (cofun.nl) and Dynamic-IQ (dynamic-iq.nl). Shown as text cards with a one-line description taken from each partner's own site (`src/data/partners.ts`). **Open:** what each partnership involves (referral, joint guidance, CoFun implementation); whether the peergroepen on /voor-ouders/ are the Dynamic-IQ peergroepen; how Dynamic-IQ writes its name; permission to show partner logos. **Note:** cofun.nl has an expired TLS certificate (24 September 2026), so visitors get a browser warning when they follow the link. | Partnerships yes; details no. |
 
 ## How to update this file
 

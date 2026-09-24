@@ -1,0 +1,37 @@
+---
+// Partner organisations as plain cards: name, what they do, a link to their site (opens in a
+// new window). Text only: no partner logos without their permission (DESIGN.md → Imagery).
+import Icon from './Icon.astro';
+import type { Partner } from '../data/partners';
+
+interface Props {
+  partners: Partner[];
+  /** Heading level of the partner names (h3 under a section h2 by default). */
+  headingLevel?: 3 | 4;
+}
+
+const { partners, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h3' | 'h4';
+const cols = partners.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
+---
+
+<ul role="list" class:list={['grid gap-6', cols]}>
+  {
+    partners.map((partner) => (
+      <li class="flex flex-col rounded-3xl border border-line bg-surface p-6 md:p-8">
+        <Heading class="text-h3 font-display text-ink mb-3">{partner.name}</Heading>
+        <p class="text-body text-ink-soft mb-6">{partner.summary}</p>
+        <a
+          href={partner.url}
+          target="_blank"
+          rel="noopener"
+          class="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-semibold text-primary underline decoration-2 underline-offset-4 decoration-primary/30 hover:decoration-primary"
+        >
+          {partner.domain}
+          <span class="sr-only">(website van {partner.name}, opent in een nieuw venster)</span>
+          <Icon name="open_in_new" class="text-[20px]" />
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -9,17 +9,19 @@ import Faq from '../components/Faq.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import PartnerList from '../components/PartnerList.astro';
 import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import homeGesprek from '../assets/photos/home-gesprek.jpg';
 import homeTweeStoelen from '../assets/photos/home-twee-stoelen.jpg';
+import { partners } from '../data/partners';
 
 const audiences = [
   {
     href: '/voor-scholen/',
     title: 'Voor scholen',
     problem: 'Hoogbegaafde leerlingen krijgen extra werk, maar ze groeien niet.',
-    help: 'Met ons schoolprogramma CoFun en training leert uw team wat werkt, ook in een volle klas.',
+    help: 'Met het lespakket CoFun en training leert uw team wat werkt, ook in een volle klas.',
   },
   {
     href: '/voor-sportverenigingen/',
@@ -44,7 +46,7 @@ const services = [
   },
   {
     title: 'CoFun voor scholen',
-    text: 'Een programma voor de executieve en cognitieve functies (zoals aandacht, geheugen en redeneren) van snelle denkers. Uw team krijgt training en begeleiding.',
+    text: 'Het lespakket CoFun, voor de executieve en cognitieve functies (zoals aandacht, geheugen en redeneren) van snelle denkers. Uw team krijgt training en begeleiding.',
     href: '/voor-scholen/',
     link: 'Voor scholen',
   },
@@ -232,6 +234,22 @@ const faq = [
         />
       </div>
     </div>
+  </Section>
+
+  <!-- Partners (src/data/partners.ts) -->
+  <Section tone="canvas" labelledby="partners-titel">
+    <div class="mb-10 max-w-[60ch]">
+      <h2 id="partners-titel" class="text-h2 font-display text-ink mb-5">Samen met partners</h2>
+      <p class="text-body-lg text-ink-soft">
+        Voor begeleiding werkt Talent2Empower samen met deze organisaties uit het werkveld van
+        hoogbegaafdheid.
+      </p>
+    </div>
+    <PartnerList partners={partners} />
+    <p class="text-small text-ink-muted mt-8">
+      [AANVULLEN: wat de samenwerking per partner inhoudt, bijvoorbeeld doorverwijzen of samen
+      begeleiden]
+    </p>
   </Section>
 
   <!-- The plan -->

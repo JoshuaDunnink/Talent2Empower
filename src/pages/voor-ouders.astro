@@ -8,10 +8,12 @@ import Faq from '../components/Faq.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import PartnerList from '../components/PartnerList.astro';
 import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import oudersThee from '../assets/photos/ouders-thee.jpg';
 import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
+import { partnersFor } from '../data/partners';
 
 const directCta = { href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' };
 const checklistCta = { href: '/checklist-ouders/', label: 'Download de checklist' };
@@ -245,6 +247,17 @@ const faq = [
         />
       </div>
     </div>
+  </Section>
+
+  <!-- Partners (src/data/partners.ts) -->
+  <Section tone="tint" labelledby="partners-titel">
+    <div class="mb-10 max-w-[60ch]">
+      <h2 id="partners-titel" class="text-h2 font-display text-ink mb-5">Samen met partners</h2>
+      <p class="text-body-lg text-ink-soft">
+        Talent2Empower werkt samen met deze organisaties in Zeewolde.
+      </p>
+    </div>
+    <PartnerList partners={partnersFor('ouders')} />
   </Section>
 
   <!-- Price factors -->

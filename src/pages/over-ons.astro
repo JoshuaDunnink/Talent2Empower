@@ -6,9 +6,11 @@ import CtaPanel from '../components/CtaPanel.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
+import PartnerList from '../components/PartnerList.astro';
 import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import overOnsWerkplek from '../assets/photos/over-ons-werkplek.jpg';
+import { partners } from '../data/partners';
 
 const promises = [
   {
@@ -90,6 +92,18 @@ const steps = [
         ctaLabel="Plan een kennismakingsgesprek"
       />
     </div>
+  </Section>
+
+  <!-- Partners (src/data/partners.ts) -->
+  <Section tone="white" labelledby="partners-titel">
+    <div class="mb-10 max-w-[60ch]">
+      <h2 id="partners-titel" class="text-h2 font-display text-ink mb-5">Samen met partners</h2>
+      <p class="text-body-lg text-ink-soft">
+        Voor begeleiding werkt Talent2Empower samen met deze organisaties uit het werkveld van
+        hoogbegaafdheid.
+      </p>
+    </div>
+    <PartnerList partners={partners} />
   </Section>
 
   <!-- Values rewritten as promises: the page's one deep band -->
