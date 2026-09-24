@@ -134,7 +134,8 @@ PUBLIC_SHOW_DRAFTS=true npm run build
 ```
 
 Deploy nooit een reviewbuild. Publiceren: zet `draft: false` en vul `date` in met de echte
-publicatiedatum. Pas dan komt het artikel in de sitemap, de RSS-feed
+publicatiedatum. Artikelen die naar elkaar linken, publiceert u samen; een link naar een
+concept geeft op de live site een 404. Pas dan komt het artikel in de sitemap, de RSS-feed
 (`/kennisbank/rss.xml`) en de gestructureerde data.
 
 ---

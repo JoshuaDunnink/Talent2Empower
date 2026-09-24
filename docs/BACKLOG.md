@@ -17,13 +17,16 @@ ticket is small enough for one branch and one pull request.
 Status: `[ ]` open, `[x]` done, `[-]` dropped (say why in the ticket).
 
 **Execution order used (24 september 2026).** Branches are stacked: each ticket branch starts
-from the previous one, so PRs merge in this order. Two deviations from sprint order, both to
-avoid doing work twice: F-04 goes first (every PR needs a green `npm run lint`), and D-01/D-02
-(tokens and shared components) go before the Sprint 3 rewrites so the new copy lands in the
-new components once.
+from the previous one, so PRs merge in this order. Deviations from sprint order, all to avoid
+doing work twice or to respect real dependencies: F-04 goes first (every PR needs a green
+`npm run lint`); R-04 before R-01 (the form links to `/privacy`); D-01/D-02 (tokens and shared
+components) before the Sprint 3 rewrites so the new copy lands in the new components once;
+D-03/D-04 before M-09 (they don't touch copy). D-05 is open (needs real photos).
 
-O-00 → F-04 → R-01…R-07 → F-01 → F-02 → F-03 → F-05 → D-01 → D-02 → M-01…M-09 → D-03 → D-04 →
-D-05 → D-06 → G-01…G-05.
+O-00 → F-04 → R-04 → R-01 → R-02 → R-03 → R-05 → R-07 → R-06 → F-01 → F-02 → F-03 → F-05 →
+D-01 → D-02 → M-01 → M-02 → M-03 → M-04 → M-05 → M-06 → M-07 → M-08 → D-03 → D-04 → M-09 →
+D-06 → G-01 → G-02 → G-03 → G-04 → G-05. The overall result is in
+[`RAPPORT-2026-09-24.md`](RAPPORT-2026-09-24.md).
 
 ---
 
@@ -525,6 +528,9 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
 - [ ] Effort: S · Depends on: Sprint 2 and 4 live
 - PageSpeed Insights on the live site for home and voor-ouders, mobile and desktop; fix anything
   below 90 (typically images and font loading).
+- *Local baseline 2026-09-24 in `docs/performance-2026-09-24.md` (Lighthouse on the production
+  build: 99–100 in all four categories, mobile and desktop). Stays open for the live check with
+  PageSpeed Insights after the first deploy.*
 
 ---
 
