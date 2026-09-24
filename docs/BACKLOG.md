@@ -312,12 +312,16 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
   (`[AANVULLEN]` until O-06), plan in three steps, FAQ, CTA panel. Copy gate runs in M-09.*
 
 ### M-03 Voor ouders rewrite
-- [ ] Effort: M · Depends on: M-01 · Files: `src/pages/voor-ouders.astro`
+- [x] Effort: M · Depends on: M-01 · Files: `src/pages/voor-ouders.astro`
 - Keep "Weer rust in huis, omdat uw kind eindelijk wordt gezien."; add "met coaching en
   peergroepen" in the subhead; add the 3-step plan, the stakes sentence, a guide block, a
   "Wat kost het?" section with price factors `[AANVULLEN]`, and a FAQ (kosten, vergoeding, duur,
   locatie/online, leeftijd, IQ-test, wie begeleidt, coaching of peergroep, samenwerking met
   school). Fix "je niet alleen bent" (u-form). One direct CTA, one transitional CTA.
+- *Done 2026-09-24: hero line kept, subhead names coaching and peergroepen; problem + "Is het
+  luiheid of onvermogen?" insight, the two services, three-step plan, success + stakes (the
+  one deep band), guide card, "Wat kost het?" with `[AANVULLEN]` factors, 12-question FAQ,
+  CTA panel. The transitional CTA (checklist) is wired in M-06.*
 
 ### M-04 Voor scholen rewrite
 - [ ] Effort: M · Depends on: M-01 · Files: `src/pages/voor-scholen.astro`
