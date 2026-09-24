@@ -84,7 +84,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   submission on Strato to confirm delivery (see README, "Contactformulier").*
 
 ### R-02 Buttons that go somewhere
-- [ ] Priority: highest · Effort: S · Files: `src/pages/voor-ouders.astro:25`,
+- [x] Priority: highest · Effort: S · Files: `src/pages/voor-ouders.astro:25`,
   `voor-scholen.astro:23,26`, `voor-sportverenigingen.astro:25,28,69,133`, `index.astro`
   ("Bekijk Diensten" → `/over-ons`), `voor-ouders.astro:100` (`href="#"`),
   `voor-ouders.astro:162` ("Download Brochure" → `/contact`)
@@ -94,6 +94,11 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   no brochure) or point them to the transitional CTA once it exists (M-06).
 - Done when: no `<button>` outside the form and the menu; every link resolves (check with a
   link crawl of `dist/`).
+- *Done 2026-09-24: all navigation `<button>`s and CTA `mailto:`s are links; direct CTAs go
+  to `/contact?voor=<audience>`, secondary ones to `#doelgroepen`, `#aanpak`, `#cofun`,
+  `#stappen`. Both brochure buttons and the dead "Lees meer over coaching" link are gone;
+  "Ontmoet onze coaches" and "Vraag een audit aan" became "Plan een gesprek" (no coaches
+  or audit exist yet). Link crawl of `dist/`: 0 broken links. Labels are rewritten in M-02..M-05.*
 
 ### R-03 Mobile navigation and header
 - [ ] Priority: highest · Effort: M · Files: `src/components/Header.astro`,

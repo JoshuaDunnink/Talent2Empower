@@ -41,13 +41,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </p>
           <div class="flex flex-wrap gap-4 pt-4">
             <a
-              href="mailto:info@talent2empower.nl"
+              href="/contact?voor=ouders"
               class="bg-secondary text-on-secondary px-8 py-4 rounded-xl font-bold text-lg hover:opacity-90 shadow-lg shadow-secondary/20 transition-all"
               >Direct Hulp Vragen</a
             >
-            <button
+            <a
+              href="#aanpak"
               class="border-2 border-primary text-primary px-8 py-4 rounded-xl font-bold text-lg hover:bg-primary/5 transition-all"
-              >Ontdek onze aanpak</button
+              >Ontdek onze aanpak</a
             >
           </div>
 
@@ -105,7 +106,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </header>
 
   <!-- Bento Grid Content -->
-  <section class="py-24 bg-white">
+  <section id="aanpak" class="py-24 bg-white">
     <div class="container mx-auto px-margin-mobile md:px-margin-desktop max-w-container-max">
       <div class="mb-16 text-center max-w-3xl mx-auto">
         <h2
@@ -167,17 +168,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Maatwerk begeleiding gericht op de specifieke behoeften van uw kind. We werken aan
             executieve functies, faalangst of motivatie.
           </p>
-          <div class="pt-8">
-            <a
-              class="inline-flex items-center gap-2 text-primary-container font-bold group"
-              href="#"
-            >
-              Lees meer over coaching
-              <span class="material-symbols-outlined transition-transform group-hover:translate-x-1"
-                >arrow_forward</span
-              >
-            </a>
-          </div>
         </div>
         <!-- Info Card: Underperformance -->
         <div
@@ -272,14 +262,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </p>
           <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="mailto:info@talent2empower.nl"
+              href="/contact?voor=ouders"
               class="bg-white text-secondary px-10 py-4 rounded-xl font-bold text-lg hover:bg-surface-bright transition-all"
               >Plan Kennismaking</a
-            >
-            <a
-              href="/contact"
-              class="border-2 border-white text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-white/10 transition-all"
-              >Download Brochure</a
             >
           </div>
         </div>

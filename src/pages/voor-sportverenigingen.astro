@@ -32,16 +32,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           leden excelleren en transformeer uw club tot een regionaal centrum van topkwaliteit.
         </p>
         <div class="flex flex-wrap gap-4">
-          <button
+          <a
+            href="/contact?voor=sport"
             class="bg-secondary text-on-secondary px-10 py-4 rounded-lg font-bold text-body-lg hover:opacity-90 transition-all shadow-lg active:translate-y-1"
           >
             Start Professionalisering
-          </button>
-          <button
+          </a>
+          <a
+            href="#stappen"
             class="border-2 border-primary text-primary-fixed px-10 py-4 rounded-lg font-bold text-body-lg hover:bg-primary hover:text-white transition-all"
           >
             Bekijk Programma's
-          </button>
+          </a>
         </div>
       </div>
     </div>
@@ -91,11 +93,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p class="mb-8 opacity-90 relative z-10">
           Onze methode helpt trainers naar een hoger niveau te stijgen.
         </p>
-        <button
-          class="bg-surface-container-lowest text-primary px-6 py-3 rounded-lg font-bold w-full hover:bg-secondary hover:text-white transition-all relative z-10"
+        <a
+          href="/contact?voor=sport"
+          class="bg-surface-container-lowest text-primary px-6 py-3 rounded-lg font-bold w-full text-center hover:bg-secondary hover:text-white transition-all relative z-10"
         >
-          Ontmoet onze Coaches
-        </button>
+          Plan een Gesprek
+        </a>
       </div>
       <!-- Three Small Feature Cards -->
       <div
@@ -194,16 +197,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
           </li>
         </ul>
-        <button
-          class="mt-12 bg-primary-fixed text-on-primary-fixed px-8 py-4 rounded-lg font-bold hover:scale-105 transition-transform"
+        <a
+          href="/contact?voor=sport"
+          class="inline-block mt-12 bg-primary-fixed text-on-primary-fixed px-8 py-4 rounded-lg font-bold hover:scale-105 transition-transform"
         >
-          Vraag een Audit aan
-        </button>
+          Plan een Gesprek
+        </a>
       </div>
     </div>
   </section>
   <!-- Membership Growth Grid -->
-  <section class="py-24 px-margin-desktop max-w-container-max mx-auto text-center">
+  <section id="stappen" class="py-24 px-margin-desktop max-w-container-max mx-auto text-center">
     <h2 class="font-headline-lg text-headline-lg mb-16">Een Visie voor Elke Vereniging</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
       <div
@@ -276,7 +280,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
       <div class="flex flex-col sm:flex-row gap-4 relative z-10">
         <a
-          href="/contact"
+          href="/contact?voor=sport"
           class="bg-surface-container-lowest text-secondary px-12 py-4 rounded-lg font-bold text-lg hover:scale-105 transition-transform active:scale-95 shadow-xl"
         >
           Plan een Gesprek
