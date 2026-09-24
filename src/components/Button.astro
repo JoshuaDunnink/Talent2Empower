@@ -15,6 +15,8 @@ interface Props {
   icon?: string;
   /** Stretch to the container width (forms, narrow cards). */
   block?: boolean;
+  /** Link to a file the browser should download (lead magnets). */
+  download?: boolean;
   class?: string;
 }
 
@@ -24,6 +26,7 @@ const {
   variant = 'primary',
   icon,
   block = false,
+  download = false,
   class: className,
 } = Astro.props;
 
@@ -44,7 +47,7 @@ const trailingIcon = icon ?? (variant === 'link' ? 'arrow_forward' : undefined);
 
 {
   href ? (
-    <a href={href} class:list={classes}>
+    <a href={href} class:list={classes} download={download || undefined}>
       <slot />
       {trailingIcon && <Icon name={trailingIcon} class="text-[20px]" />}
     </a>

@@ -432,10 +432,15 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
   Order note: done before M-09, since M-09 only touches copy.*
 
 ### D-04 Motion and interaction
-- [ ] Effort: S · Depends on: D-02
+- [x] Effort: S · Depends on: D-02
 - Remove the four scroll-reveal scripts and the bouncing scroll cue; 150–200ms transitions on
   hover/active/focus-visible only; all motion behind `prefers-reduced-motion`. Replace
   hover-only colour effects on photos (grey on touch devices) with plain colour images.
+- *Done 2026-09-24 (most of it landed in F-02, R-06 and D-02): no scroll reveal, no bouncing
+  cue, no hover lifts or zooms, no `transition-all`; buttons 150ms on named properties with a
+  1px press. Verified in Chromium: 0 running animations, and under `reduce` transitions drop
+  to 0.01ms and smooth scrolling is off. `Button` gained `download` so the checklist
+  thank-you page no longer hand-rolls a button.*
 
 ### D-05 Photography
 - [ ] Effort: M · Needs owner: O-08 · Depends on: R-06
