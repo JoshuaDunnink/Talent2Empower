@@ -84,7 +84,7 @@
 
 /* Long-form legal text (privacy, voorwaarden) */
 .legal {
-  color: var(--color-on-surface);
+  color: var(--color-ink-soft);
   font-size: 1.0625rem;
   line-height: 1.7;
 }
@@ -92,7 +92,7 @@
   font-size: clamp(2rem, 5vw, 2.75rem);
   line-height: 1.15;
   font-weight: 700;
-  color: var(--color-on-background);
+  color: var(--color-ink);
   margin-bottom: 0.5rem;
 }
 .legal h2 {
@@ -116,12 +116,12 @@
   text-decoration: underline;
 }
 .legal-meta {
-  color: var(--color-on-surface-variant);
+  color: var(--color-ink-muted);
   font-size: 0.9375rem;
   margin-bottom: 2rem;
 }
 .legal-draft {
-  border-left: 4px solid var(--color-secondary);
+  border-left: 4px solid var(--color-action);
   background: var(--color-note);
   color: var(--color-on-note);
   padding: 0.75rem 1rem;
@@ -135,7 +135,7 @@
   display: block;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--color-on-surface);
+  color: var(--color-ink-soft);
 }
 .form-field {
   width: 100%;
@@ -144,7 +144,7 @@
   border: 1px solid var(--color-line-strong);
   min-height: 3.5rem;
   background: #fff;
-  color: var(--color-on-surface);
+  color: var(--color-ink-soft);
   font-size: 1rem;
   transition:
     border-color 150ms ease,
@@ -203,7 +203,7 @@
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
   background: var(--color-primary);
-  color: var(--color-on-primary);
+  color: #fff;
   font-weight: 700;
 }
 .skip-link:focus {

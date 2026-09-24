@@ -1,0 +1,61 @@
+---
+// FAQ rows (details/summary: keyboard and screen-reader friendly without JavaScript) plus
+// FAQPage structured data. Answers that still contain [AANVULLEN] are left out of the JSON-LD
+// so placeholders never reach search results.
+import Icon from './Icon.astro';
+
+interface Item {
+  question: string;
+  /** Plain text; may contain [AANVULLEN: ...] until the owner supplies the fact. */
+  answer: string;
+}
+interface Props {
+  items: Item[];
+  /** Heading level of the questions inside the summary (h3 under a section h2). */
+  headingLevel?: 3 | 4;
+}
+
+const { items, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h3' | 'h4';
+
+const answered = items.filter((item) => !item.answer.includes('[AANVULLEN'));
+const faqSchema = answered.length
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: answered.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    }).replace(/</g, '\\u003c')
+  : undefined;
+---
+
+<div class="border-t border-line">
+  {
+    items.map((item) => (
+      <details class="faq group border-b border-line">
+        <summary class="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left">
+          <Heading class="text-h4 font-headline-md text-ink">{item.question}</Heading>
+          <Icon
+            name="expand_more"
+            class="mt-0.5 text-[24px] text-primary transition-transform duration-150 group-open:rotate-180"
+          />
+        </summary>
+        <p class="max-w-[65ch] pb-6 text-body text-ink-soft">{item.answer}</p>
+      </details>
+    ))
+  }
+</div>
+{faqSchema && <script type="application/ld+json" set:html={faqSchema} />}
+
+<style>
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary:hover h3,
+  .faq summary:hover h4 {
+    color: var(--color-primary);
+  }
+</style>

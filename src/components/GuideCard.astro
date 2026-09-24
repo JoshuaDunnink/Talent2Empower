@@ -1,0 +1,66 @@
+---
+// The guide (StoryBrand): a real person with photo, role and background, plus the direct CTA.
+// Inspired by a host card: portrait, name, one short paragraph. Until the owner supplies the
+// people (O-06), pass the [AANVULLEN] strings; the portrait slot then shows a neutral avatar.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  name: string;
+  role: string;
+  background: string;
+  photo?: ImageMetadata;
+  photoAlt?: string;
+  ctaHref: string;
+  ctaLabel: string;
+  headingLevel?: 2 | 3;
+}
+
+const {
+  name,
+  role,
+  background,
+  photo,
+  photoAlt = '',
+  ctaHref,
+  ctaLabel,
+  headingLevel = 3,
+} = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<div
+  class="grid gap-6 rounded-2xl border border-line bg-surface p-6 shadow-soft sm:grid-cols-[auto_1fr] sm:items-start md:p-8"
+>
+  {
+    photo ? (
+      <Image
+        src={photo}
+        alt={photoAlt}
+        widths={[112, 224]}
+        sizes="112px"
+        class="h-28 w-28 rounded-full object-cover"
+      />
+    ) : (
+      <div
+        class="flex h-28 w-28 items-center justify-center rounded-full bg-primary-wash text-primary"
+        role="img"
+        aria-label="Foto volgt"
+      >
+        <Icon name="person" class="text-[48px]" />
+      </div>
+    )
+  }
+  <div class="flex flex-col gap-3">
+    <div>
+      <Heading class="text-h3 font-headline-md text-ink">{name}</Heading>
+      <p class="text-body font-semibold text-primary">{role}</p>
+    </div>
+    <p class="text-body text-ink-soft max-w-[60ch]">{background}</p>
+    <div class="pt-2">
+      <Button href={ctaHref}>{ctaLabel}</Button>
+    </div>
+  </div>
+</div>

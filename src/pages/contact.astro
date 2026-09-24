@@ -1,4 +1,5 @@
 ---
+import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -7,56 +8,47 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Contact"
   description="Neem contact op met Talent2Empower. We helpen u graag verder met vragen over uw kind, uw school of uw sportvereniging."
 >
-  <section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-bright">
-    <div class="max-w-container-max mx-auto">
-      <div
-        class="bg-white rounded-[2rem] shadow-2xl overflow-hidden grid md:grid-cols-2 border border-outline-variant/30"
-      >
-        <!-- Contact Information -->
-        <div class="min-w-0 p-6 sm:p-10 md:p-12 bg-primary text-on-primary space-y-12">
-          <div>
-            <h1 class="font-headline-md text-4xl md:text-5xl font-bold mb-6">Zet de eerste stap</h1>
-            <p class="font-body text-xl opacity-90">
-              Klaar voor meer rust, controle of groei? Laat ons weten hoe we kunnen helpen en we
-              nemen [AANVULLEN: reactietermijn] contact met u op.
-            </p>
-          </div>
-
-          <div class="space-y-8">
-            <div class="flex items-center gap-6">
-              <div
-                class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20"
-              >
-                <Icon name="mail" class="text-3xl" />
-              </div>
-              <div>
-                <p class="font-label-sm text-xs uppercase tracking-widest mb-1">Email ons</p>
-                <p class="font-body text-lg font-bold">
-                  <a class="break-all underline" href="mailto:info@talent2empower.nl"
-                    >info@talent2empower.nl</a
+  <section class="bg-surface-tint py-12 md:py-20">
+    <div class="mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-8">
+        <!-- Contact information: the page's one deep band -->
+        <div
+          class="min-w-0 rounded-3xl bg-primary-strong p-6 text-white sm:p-10 lg:col-span-5 lg:p-12"
+        >
+          <h1 class="text-display font-display mb-5">Zet de eerste stap</h1>
+          <p class="text-body-lg text-on-dark-soft mb-10">
+            Klaar voor meer rust, controle of groei? Laat ons weten hoe we kunnen helpen en we nemen
+            [AANVULLEN: reactietermijn] contact met u op.
+          </p>
+          <ul class="space-y-6">
+            <li class="flex items-start gap-4">
+              <Icon name="mail" class="mt-1 text-[24px] text-primary-on-dark" />
+              <div class="min-w-0">
+                <p class="text-label text-primary-on-dark">E-mail</p>
+                <p class="text-body-lg font-semibold">
+                  <a
+                    class="break-all underline underline-offset-4"
+                    href="mailto:info@talent2empower.nl">info@talent2empower.nl</a
                   >
                 </p>
               </div>
-            </div>
-
-            <div class="flex items-center gap-6">
-              <div
-                class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/20"
-              >
-                <Icon name="location_on" class="text-3xl" />
-              </div>
-              <div>
-                <p class="font-label-sm text-xs uppercase tracking-widest mb-1">Locatie</p>
-                <p class="font-body text-lg font-bold break-words">
-                  Nederland - Werkzaam op locatie
+            </li>
+            <li class="flex items-start gap-4">
+              <Icon name="location_on" class="mt-1 text-[24px] text-primary-on-dark" />
+              <div class="min-w-0">
+                <p class="text-label text-primary-on-dark">Locatie</p>
+                <p class="text-body-lg font-semibold break-words">
+                  Nederland - werkzaam op locatie
                 </p>
               </div>
-            </div>
-          </div>
+            </li>
+          </ul>
         </div>
 
         <!-- Contact Form -->
-        <div class="min-w-0 p-6 sm:p-10 md:p-12 bg-white">
+        <div
+          class="min-w-0 rounded-3xl border border-line bg-surface p-6 shadow-soft sm:p-10 lg:col-span-7 lg:p-12"
+        >
           <form
             id="formulier"
             class="space-y-8"
@@ -150,8 +142,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   required
                   aria-describedby="toestemming-fout"
                 />
-                <label class="text-body-md text-on-surface" for="toestemming">
-                  Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in de
+                <label class="text-body text-ink-soft" for="toestemming">
+                  Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in de{' '}
                   <a class="text-primary underline" href="/privacy/">privacyverklaring</a>.
                 </label>
               </div>
@@ -165,14 +157,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             <input type="hidden" name="t" value="" data-started />
 
-            <button
-              class="w-full py-5 bg-secondary text-on-secondary rounded-xl font-body font-bold text-lg hover:bg-secondary-container transition-colors shadow-xl shadow-secondary/20 active:scale-[0.98]"
-              type="submit"
-            >
-              Bericht versturen
-            </button>
+            <Button type="submit" block>Bericht versturen</Button>
           </form>
-          <p class="mt-8 text-body-md text-on-surface-variant">
+          <p class="mt-8 text-small text-ink-muted">
             We gebruiken uw gegevens alleen om uw vraag te beantwoorden. Lees hoe we daarmee omgaan
             in de <a class="text-primary underline" href="/privacy/">privacyverklaring</a>.
           </p>

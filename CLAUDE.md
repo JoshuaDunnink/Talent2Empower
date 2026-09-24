@@ -56,6 +56,13 @@ needed]` in the copy and list it in the PR description.
 - No `href="#"`, no `<button>` used as a link, no `lh3.googleusercontent.com`, no
   `tel:+31000000000`, none of the unverified claims listed in ticket R-05.
 
+## Gotchas
+
+- Astro's HTML compression drops the space between a line of text and an inline `<a>` that
+  starts the next line ("in de<a>privacyverklaring</a>"). End the text line with `{' '}`.
+- Page bodies use the components in `src/components/` and the semantic tokens in `DESIGN.md`;
+  never the Stitch/Material names (`surface-container-low`, `primary-fixed`, `headline-md`).
+
 ## Layout
 
 ```

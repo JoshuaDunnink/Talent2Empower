@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 
 const navItems = [
-  { href: '/over-ons/', label: 'Over Ons' },
+  { href: '/over-ons/', label: 'Over ons' },
   { href: '/voor-ouders/', label: 'Ouders' },
   { href: '/voor-scholen/', label: 'Scholen' },
   { href: '/voor-sportverenigingen/', label: 'Sportverenigingen' },
@@ -11,13 +11,11 @@ const navItems = [
 const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
 ---
 
-<header
-  class="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/40"
->
+<header class="fixed top-0 left-0 right-0 z-50 bg-canvas/95 backdrop-blur-md border-b border-line">
   <div
     class="relative flex justify-between items-center gap-4 w-full h-header px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
   >
-    <a class="font-headline-md text-xl sm:text-2xl font-bold text-primary shrink-0" href="/"
+    <a class="font-display text-xl sm:text-2xl font-bold text-primary shrink-0" href="/"
       >Talent2Empower</a
     >
 
@@ -51,7 +49,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     <div class="flex items-center gap-2 sm:gap-4">
       <a
         href="/contact/"
-        class="max-[359px]:hidden bg-secondary text-on-secondary px-5 sm:px-6 py-2.5 rounded-lg font-body font-bold hover:bg-secondary-container transition-colors active:opacity-80"
+        class="max-[359px]:hidden inline-flex min-h-11 items-center rounded-lg border-2 border-primary px-4 sm:px-5 font-semibold text-primary transition-colors duration-150 hover:bg-primary-wash"
       >
         Contact
       </a>
@@ -107,7 +105,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     gap: 2rem;
   }
   .nav-link {
-    color: var(--color-on-surface-variant);
+    color: var(--color-ink-soft);
     transition: color 150ms ease;
   }
   .nav-link:hover {
@@ -135,9 +133,9 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
       top: 100%;
       left: 0;
       right: 0;
-      background: var(--color-surface-container-lowest);
-      border-bottom: 1px solid var(--color-outline-variant);
-      box-shadow: 0 12px 24px rgba(0, 107, 91, 0.08);
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-line);
+      box-shadow: var(--shadow-soft);
       padding: 0.5rem var(--spacing-margin-mobile) 1rem;
     }
     .nav-menu[data-open] {
@@ -152,10 +150,10 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
       display: block;
       padding: 0.875rem 0;
       font-size: 1.125rem;
-      border-bottom: 1px solid var(--color-outline-variant);
+      border-bottom: 1px solid var(--color-line-soft);
     }
     .nav-link.is-current {
-      border-bottom: 1px solid var(--color-outline-variant);
+      border-bottom: 1px solid var(--color-line-soft);
       padding-bottom: 0.875rem;
     }
   }

@@ -1,0 +1,57 @@
+---
+// The only button on the site (DESIGN.md → Components → Button). Renders a link when it has an
+// href (navigation is never a <button>), otherwise a real <button>.
+//   primary   orange, only for the direct CTA of the page
+//   secondary teal outline, for the transitional CTA or an in-page jump
+//   on-dark   white fill, for CTAs on the deep teal band
+//   link      text link with an arrow, for tertiary actions
+import Icon from './Icon.astro';
+
+interface Props {
+  href?: string;
+  type?: 'button' | 'submit';
+  variant?: 'primary' | 'secondary' | 'on-dark' | 'link';
+  /** Material Symbols name shown after the label. */
+  icon?: string;
+  /** Stretch to the container width (forms, narrow cards). */
+  block?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  type = 'button',
+  variant = 'primary',
+  icon,
+  block = false,
+  class: className,
+} = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 font-semibold leading-tight transition-[color,background-color,border-color,transform] duration-150 ease-out active:translate-y-px';
+const variants = {
+  primary:
+    'min-h-12 rounded-lg px-6 py-3 bg-action text-white hover:bg-action-hover text-base md:text-[17px]',
+  secondary:
+    'min-h-12 rounded-lg px-6 py-3 border-2 border-primary text-primary hover:bg-primary-wash text-base md:text-[17px]',
+  'on-dark':
+    'min-h-12 rounded-lg px-6 py-3 bg-white text-primary-strong hover:bg-primary-wash text-base md:text-[17px]',
+  link: 'text-primary underline decoration-2 underline-offset-4 decoration-primary/30 hover:decoration-primary',
+};
+const classes = [base, variants[variant], block && 'w-full', className];
+const trailingIcon = icon ?? (variant === 'link' ? 'arrow_forward' : undefined);
+---
+
+{
+  href ? (
+    <a href={href} class:list={classes}>
+      <slot />
+      {trailingIcon && <Icon name={trailingIcon} class="text-[20px]" />}
+    </a>
+  ) : (
+    <button type={type} class:list={classes}>
+      <slot />
+      {trailingIcon && <Icon name={trailingIcon} class="text-[20px]" />}
+    </button>
+  )
+}

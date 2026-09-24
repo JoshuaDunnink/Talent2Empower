@@ -1,0 +1,42 @@
+---
+// The StoryBrand plan: an ordered list of 3 (or 4) steps with meaningful labels
+// ("Kennismaken", "Plan op maat", "Begeleiding"), never "Stap 01" (DESIGN.md → Components).
+interface Step {
+  title: string;
+  text: string;
+}
+interface Props {
+  steps: Step[];
+  onDark?: boolean;
+  /** Heading level of the step titles (h3 under a section h2 by default). */
+  headingLevel?: 3 | 4;
+}
+
+const { steps, onDark = false, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as 'h3' | 'h4';
+const cols = steps.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3';
+---
+
+<ol class:list={['grid gap-8 md:gap-10', cols]}>
+  {
+    steps.map((step, index) => (
+      <li class="flex flex-col gap-3">
+        <span
+          class:list={[
+            'inline-flex h-10 w-10 items-center justify-center rounded-full font-headline-md text-lg font-bold',
+            onDark ? 'bg-white/15 text-white' : 'bg-primary-wash text-primary',
+          ]}
+          aria-hidden="true"
+        >
+          {index + 1}
+        </span>
+        <Heading class:list={['text-h3 font-headline-md', onDark ? 'text-white' : 'text-ink']}>
+          {step.title}
+        </Heading>
+        <p class:list={['text-body max-w-[42ch]', onDark ? 'text-white/85' : 'text-ink-soft']}>
+          {step.text}
+        </p>
+      </li>
+    ))
+  }
+</ol>

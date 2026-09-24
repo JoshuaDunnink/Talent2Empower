@@ -1,0 +1,19 @@
+---
+// Small sentence-case label above a heading. Use at most one per three sections
+// (DESIGN.md → Typography); most sections need no eyebrow at all.
+interface Props {
+  onDark?: boolean;
+  class?: string;
+}
+const { onDark = false, class: className } = Astro.props;
+---
+
+<p
+  class:list={[
+    'text-label font-semibold mb-3',
+    onDark ? 'text-primary-on-dark' : 'text-primary',
+    className,
+  ]}
+>
+  <slot />
+</p>

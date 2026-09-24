@@ -1,0 +1,76 @@
+---
+// Split hero: message left, photo right (stacked on phones, photo second). Max four text
+// elements: optional eyebrow, H1 (max two lines on desktop), lead (about 20 words), CTAs
+// (one direct, at most one secondary). DESIGN.md → Components → Page hero.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Button from './Button.astro';
+import Eyebrow from './Eyebrow.astro';
+
+interface Cta {
+  href: string;
+  label: string;
+}
+interface Props {
+  title: string;
+  lead: string;
+  eyebrow?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  primary: Cta;
+  secondary?: Cta;
+  tone?: 'canvas' | 'tint';
+}
+
+const {
+  title,
+  lead,
+  eyebrow,
+  image,
+  imageAlt = '',
+  primary,
+  secondary,
+  tone = 'tint',
+} = Astro.props;
+---
+
+<section
+  class:list={['pt-10 pb-16 md:pt-16 md:pb-24', tone === 'tint' ? 'bg-surface-tint' : 'bg-canvas']}
+>
+  <div
+    class="mx-auto grid max-w-container-max items-center gap-10 px-margin-mobile md:px-margin-desktop lg:grid-cols-12 lg:gap-16"
+  >
+    <div class:list={[image ? 'lg:col-span-7' : 'lg:col-span-9']}>
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      <h1 class="text-display font-headline-md text-ink mb-5">
+        <Fragment set:html={title} />
+      </h1>
+      <p class="text-body-lg text-ink-soft mb-8 max-w-[52ch]">{lead}</p>
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button href={primary.href}>{primary.label}</Button>
+        {
+          secondary && (
+            <Button href={secondary.href} variant="secondary">
+              {secondary.label}
+            </Button>
+          )
+        }
+      </div>
+    </div>
+    {
+      image && (
+        <div class="lg:col-span-5">
+          <Image
+            src={image}
+            alt={imageAlt}
+            widths={[480, 720, 960, 1200]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[4/3] w-full rounded-3xl object-cover lg:aspect-[4/5]"
+          />
+        </div>
+      )
+    }
+  </div>
+</section>

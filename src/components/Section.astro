@@ -1,0 +1,46 @@
+---
+// Page section with the site container and the standard vertical rhythm (DESIGN.md → Layout).
+// Tones: canvas (page background), white, tint (light teal wash) and dark (deep teal band; at
+// most one per page, see DESIGN.md → Colour).
+interface Props {
+  id?: string;
+  tone?: 'canvas' | 'white' | 'tint' | 'dark';
+  /** narrow = reading width (768px) for text-led sections. */
+  width?: 'default' | 'narrow';
+  /** Tighter vertical padding, e.g. for a band directly under the hero. */
+  compact?: boolean;
+  labelledby?: string;
+  class?: string;
+}
+
+const {
+  id,
+  tone = 'canvas',
+  width = 'default',
+  compact = false,
+  labelledby,
+  class: className,
+} = Astro.props;
+
+const tones = {
+  canvas: 'bg-canvas text-ink',
+  white: 'bg-surface text-ink',
+  tint: 'bg-surface-tint text-ink',
+  dark: 'bg-primary-strong text-white',
+};
+---
+
+<section
+  id={id}
+  aria-labelledby={labelledby}
+  class:list={[compact ? 'py-12 md:py-16' : 'py-16 md:py-24', tones[tone], className]}
+>
+  <div
+    class:list={[
+      'mx-auto px-margin-mobile md:px-margin-desktop',
+      width === 'narrow' ? 'max-w-reading' : 'max-w-container-max',
+    ]}
+  >
+    <slot />
+  </div>
+</section>

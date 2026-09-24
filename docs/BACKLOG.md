@@ -373,13 +373,20 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
   the semantic names and deletes the aliases.*
 
 ### D-02 Shared components
-- [ ] Effort: L · Depends on: D-01 · Files: `src/components/{Button,Card,Section,Eyebrow,Faq,GuideCard,Steps}.astro`
+- [x] Effort: L · Depends on: D-01 · Files: `src/components/{Button,Card,Section,Eyebrow,Faq,GuideCard,Steps}.astro`
 - `Button` renders `<a>` (or `type="submit"`), variants primary (orange) / secondary (teal
   outline), one padding, radius 8, focus-visible ring. `Card` radius 16, one shadow. `Section`
   with container + consistent `py`. `Eyebrow` in Plus Jakarta Sans 600 sentence case. `Faq`
   (details/summary, with FAQPage JSON-LD). `GuideCard` (photo, name, background, CTA). `Steps`
   with labels. Refactor all pages onto them; remove the 33× `transition-all`, the 8 radii and the
   5 button paddings.
+- *Done 2026-09-24: `Button`, `Section`, `PageHero`, `Eyebrow`, `Card`, `Steps`, `Faq` (with
+  FAQPage JSON-LD for answered items only), `GuideCard`, `CtaPanel` (wash panel: the orange
+  button fails contrast on deep teal) and `Icon`. Header, footer (now deep teal), contact,
+  thank-you, 404 and legal pages use them. **Deviation:** the five marketing pages move onto the
+  components in their own rewrite ticket (M-02..M-07), so each page is rebuilt once instead of
+  twice; the legacy token aliases and the old helper classes are deleted in D-03, after the last
+  page has moved.*
 
 ### D-03 Typography and colour pass
 - [ ] Effort: M · Depends on: D-01, F-03

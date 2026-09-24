@@ -1,0 +1,23 @@
+---
+// Card: 16px radius, one shadow tier (DESIGN.md → Components → Card). Use a card only when the
+// box groups something the reader compares or clicks; otherwise let spacing do the work.
+interface Props {
+  as?: 'div' | 'article' | 'li';
+  tone?: 'white' | 'tint' | 'teal';
+  /** Soft teal-tinted shadow; off by default (flat cards with a hairline). */
+  raised?: boolean;
+  class?: string;
+}
+
+const { as: Tag = 'div', tone = 'white', raised = false, class: className } = Astro.props;
+
+const tones = {
+  white: 'bg-surface border border-line text-ink',
+  tint: 'bg-surface-tint text-ink',
+  teal: 'bg-primary text-white',
+};
+---
+
+<Tag class:list={['rounded-2xl p-6 md:p-8', tones[tone], raised && 'shadow-soft', className]}>
+  <slot />
+</Tag>
