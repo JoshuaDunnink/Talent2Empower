@@ -503,9 +503,14 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
   the content, the owner fills the placeholders, then `draft: false` and a real `date`.*
 
 ### G-03 Video scripts
-- [ ] Effort: M · Depends on: M-01 · Skill: `selling-7-script-ondersteuner`
+- [x] Effort: M · Depends on: M-01 · Skill: `selling-7-script-ondersteuner`
 - Scripts for the bio videos, the contact landing-page video and the 80% video, in
   `docs/video/`. Embeds are added once videos exist (self-hosted or a privacy-friendly embed).
+- *Done 2026-09-24 with `selling-7-script-ondersteuner`: bio video (with 20–40 s cuts per
+  audience page), contact landing video, 80% video for home, and the coaching service video;
+  `docs/video/README.md` covers recording order, consent, placement and privacy-friendly
+  embedding (self-hosted MP4 or youtube-nocookie after a click). Every personal fact is
+  `[AANVULLEN]`; `.htaccess` now serves `.mp4` and `.vtt` with the right type.*
 
 ### G-04 Launch communication
 - [ ] Effort: S · Depends on: Sprint 3 live · Skill: `linkedin-post-leverager`

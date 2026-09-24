@@ -31,6 +31,10 @@
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
 </IfModule>
 
+# Media types for self-hosted video and captions (docs/video/README.md)
+AddType video/mp4 .mp4
+AddType text/vtt .vtt
+
 Options -Indexes
 
 # House-style 404 page built from src/pages/404.astro
