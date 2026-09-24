@@ -1,5 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import homeGesprek from '../assets/photos/home-gesprek.jpg';
+import homeTweeStoelen from '../assets/photos/home-twee-stoelen.jpg';
+import homeOverlegruimte from '../assets/photos/home-overlegruimte.jpg';
 ---
 
 <BaseLayout
@@ -9,10 +13,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Hero Section -->
   <section class="relative min-h-[90vh] flex items-center overflow-hidden">
     <div class="absolute inset-0 z-0">
-      <img
-        alt="Professionele begeleiding - kind krijgt de aandacht die het verdient"
+      <Image
+        src={homeGesprek}
+        alt=""
         class="w-full h-full object-cover"
-        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHDAWbeBeYD1UgUrAhmSPnXGED_uskOhIvbv3pCfTGdIA4rzPanVzv5Yloh8A2YXm2-hxgOUWMxl8Y89FH0J5ZlnZvrX5oqJa9HhrAK79SVqZSO93xpQvMe34MSyuokfAouy2UDvXcKB_16225imiCxOBkTWdmIhQ_x4CyUHkb7FuHzBWTZrHAVGpi-yKQKm_PApykCykoFKrLvLN_3CvhkUY574DZdAKR75CWstXLDzLKFSnwjOSKBK4AfjYz1GhSV4OOwTDHXts"
+        widths={[640, 960, 1280, 1600, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
       />
       <div class="absolute inset-0 hero-gradient"></div>
     </div>
@@ -247,10 +255,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div class="lg:col-span-7 grid grid-cols-2 gap-4">
           <div class="space-y-4">
             <div class="h-64 rounded-xl overflow-hidden shadow-lg">
-              <img
+              <Image
+                src={homeTweeStoelen}
+                alt="Twee stoelen en een tafeltje bij een zonnig raam"
                 class="w-full h-full object-cover"
-                alt="Expert begeleiding tijdens een coachingsessie"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuClgXiBPb31JbBOLlFl14YT2lRP04Jj2FemcEfH7GE4geKclk8EC7gb92VsWX6JNOm4v9MtSMIzwX-OOy6Fp4G901Elf9VeJU2nSaJtKxcSLmRCoVB03TIB-IjBai9Wiptk_VdYVmZOTtwbDu23b6AwBIyRVNsfKluuW2fr_1N00OT8taRnwU0foDwQnQGC2iTwYh-e3UH5i08yCttyG5eNF8QH798HZz2Vfk3AYaGSu9Y9f4_zvJmek-cztE2zZb1MjQQ7s-IR7xw"
+                widths={[400, 700, 1000]}
+                sizes="(min-width: 1024px) 30vw, 50vw"
               />
             </div>
             <div class="p-6 bg-surface-container-high rounded-xl">
@@ -270,10 +280,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </p>
             </div>
             <div class="h-64 rounded-xl overflow-hidden shadow-lg">
-              <img
+              <Image
+                src={homeOverlegruimte}
+                alt="Lege overlegruimte met een houten tafel en oranje stoelen"
                 class="w-full h-full object-cover"
-                alt="Strategische planning in samenwerking"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyGlMwfeoWC57PsfkLk4OIaFgalcc-PvzuzUFx8PubFTUqypaZoJC_d41lePYXszNkc8WmQtsf1Ubh2ADY-j61jwmwyMKEl_dIU21r8DsW-NHafsMEf9IKm15o72jtlsbpThKCJo0nTVdiKM4fmTgVK_3Fdl7Ck0aVtj7tI5z-eQfb8ERnxhRFAYFeEQLsf1qCNY2xC_W3wflkDf-mLUt9Ag1tbQ0DLMtsBt3LJEJ5XmJZ59XOdMPgeCLlFXmFnQkGyUOP4mMAT4o"
+                widths={[400, 700, 1000]}
+                sizes="(min-width: 1024px) 30vw, 50vw"
               />
             </div>
           </div>

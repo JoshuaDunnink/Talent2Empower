@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import sportSporthal from '../assets/photos/sport-sporthal.jpg';
+import sportHal from '../assets/photos/sport-hal-verlichting.jpg';
 ---
 
 <BaseLayout
@@ -9,10 +12,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Hero Section -->
   <section class="relative min-h-[85svh] flex items-center overflow-hidden py-16">
     <div class="absolute inset-0 z-0">
-      <img
-        alt="Gymnast performing on beam"
+      <Image
+        src={sportSporthal}
+        alt=""
         class="w-full h-full object-cover"
-        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxi9dk0abyxWR7PoBUwOYquz2KKJ2uZAHw3fmDrwatv8Ih6Uzs4hRleEoIkt5IH7Fmp60OjYj8damxH2nmHxKXoWSAqlZdv22hz3ZXYwW9blJPqH0fm4KupJqFBiopyHz-t7cyerGZb8y5fMqpU7aT6NGQb5Ii8Xlg5FsUf0lbdKxHXk1LiRVpBWFwk-Jy7B21TShKkQBFB3XnFhSO4wFtAmFwwiD8RchO1LJcMcSXDxmUwZAY63HjIiGFEurM2O2AcqQy_JDbuVU"
+        widths={[640, 960, 1280, 1600, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
       />
       <div class="absolute inset-0 hero-gradient-sports"></div>
     </div>
@@ -143,10 +150,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     >
       <div class="w-full md:w-1/2 relative">
         <div class="relative z-10 aspect-[4/5] rounded-xl overflow-hidden border-4 border-primary">
-          <img
+          <Image
+            src={sportHal}
+            alt="Lege sporthal met tribunes en lange rijen lampen"
             class="w-full h-full object-cover"
-            data-alt="A dynamic, high-performance wide-angle shot of a male gymnast executing a complex rings routine in a modern dark-walled gymnasium. Intense white spotlights cut through the dark atmosphere, reflecting off metallic equipment. The aesthetic is professional and athletic, dominated by primary teal lighting accents and deep navy shadows, conveying a sense of high-stakes performance and elite training quality."
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6N1eUIyk3exi0Oz2h-_G8bCIQRyvOc9qp8SF2_VdVRrjgkUKmD-r2RNrejRs557ZCQqm32JdVVDY4_69Za7Km-ljN2oA-k5aBifZbZa9DaWSBKsQK0-G2iysIFijjLCI_7LTwV28UM86A26bg9E2e340Wk5RQRWTr1-OOdUljXA4wq797XYMqC6c5HsapQK38dWJo_UaEH4npOBcJev8df-T5eIG0IU2xE1dLBLxgcy7cinP9N0crj7-jbS9BN9oP31-4okfCCKg"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 768px) 50vw, 100vw"
           />
         </div>
         <div

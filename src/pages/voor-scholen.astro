@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import scholenKlaslokaal from '../assets/photos/scholen-klaslokaal.jpg';
+import scholenLokaalWit from '../assets/photos/scholen-lokaal-wit.jpg';
 ---
 
 <BaseLayout
@@ -9,10 +12,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <!-- Hero Section -->
   <section class="relative min-h-[80vh] flex items-center overflow-hidden py-16">
     <div class="absolute inset-0 z-0">
-      <img
-        alt="High performance classroom environment"
+      <Image
+        src={scholenKlaslokaal}
+        alt=""
         class="w-full h-full object-cover opacity-90"
-        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXr6gL6L4cUjmME80XBMFsqU_JfExDBrQKmrpKdg-f9u4DBKlPiCePNZ1qoFxOLw-qgGqgYphaiq3CC42oFsQHLyfIpgrgWNiO47e454zIwyxSXV5-Hq_DIocPB6Tl2d-816vDK2ZbWdgqzcqU8WGVzcZaKm8YzowhxDfSUMxqlfZnXICkn1yq9q5fD_CXC-At-WklW5Q63OkAnYvQx2qF3n8Llctb9rJa-jGxGmVzv-AAFjrCHVkMHPlW3L8waK4pTZuzY6DcY-I"
+        widths={[640, 960, 1280, 1600, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
       />
       <div
         class="absolute inset-0 bg-gradient-to-r from-surface-bright via-surface-bright/80 to-transparent"
@@ -189,11 +196,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center"
     >
       <div class="relative">
-        <img
-          alt="Teacher mentoring a student"
-          class="rounded-2xl shadow-2xl grayscale transition-all duration-700 hover:grayscale-0"
-          data-alt="A focused close-up photo of a professional teacher in a modern workspace environment guiding a young student. The lighting is crisp and academic, emphasizing clarity and focus. The aesthetic is professional and clean, using high contrast between dark background elements and bright foreground subjects. The mood is supportive and authoritative."
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5W49lHLOENoa6e20KtWrLBuIMKmmSqEG-JeR5Z71_eslj_Ngvk7LtYx9Fuy-cdq4BurHYZqB1-O6VU58F5r1m-msLN19s6IYDOguul7Eypv3xLn_VntUhIu-99dWhXvxPL5rs_H6nu_MxGACdo-lw1GwgHrRlNkCXXFuwgZ_C0FRjf-LVMbImhBod9HTuQc_n1CJgVgk0gD9Md4mkiUtnU66sDTyDDD3ruftUZab9BYOc572yLassr7YlbFYU0OxkZcTc8xD1crw"
+        <Image
+          src={scholenLokaalWit}
+          alt="Leeg klaslokaal met witte tafels en stoelen"
+          class="rounded-2xl shadow-2xl"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 768px) 50vw, 100vw"
         />
       </div>
       <div>

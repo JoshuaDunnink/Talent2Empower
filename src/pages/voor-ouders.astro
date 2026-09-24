@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import oudersThee from '../assets/photos/ouders-thee.jpg';
+import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
 ---
 
 <BaseLayout
@@ -53,11 +56,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </div>
         </div>
 
-        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl group">
-          <img
-            alt="Warm thuissituatie met ouder en kind die samen leren"
-            class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcW_xBgfhC_KY-c7LYn0Ic7e3SfSVFEb_oMmdGCCayH-ljk5ZZzQXdo6SIFFiD6mbHTROnYaDizUY8eqx6lSw1oAmUYvIuqCKCgSJ8oQpfKMddWI8sHuwiFuzRozs9ig4IEyvUfiQs8taQReENTh4dbXB-Iox8w9jzgam_f8aG0_XbTKnDOZ4iApav5AI6o0yvM-E3nwmK9fKoiM47YgRv2TfCACJOtoODfxlyFsOLB4foxaJ4OwjsC6lC_DphYmMe0XaqXFLGpw8"
+        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl">
+          <Image
+            src={oudersThee}
+            alt="Theepot en drie aardewerken bekers op een houten tafel"
+            class="w-full aspect-[4/5] object-cover"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
           />
         </div>
       </div>
@@ -109,10 +116,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               </li>
             </ul>
           </div>
-          <img
+          <Image
+            src={oudersPuzzel}
+            alt="Houten puzzelkubus op een tafel"
             class="w-full h-64 object-cover rounded-xl mt-4"
-            alt="Kinderen in een groepsactiviteit in een moderne ruimte"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0J9Gnjyjs32g7UXBNXXXY3z93qiBVUrYQ0R6BCgwQgtkGoyyaJCwgp2MISoRgWzcq7QUADwsXB6Lp725R94GbQopVwxqH6yOpAhJp7fR2vDfw1iBwKsHotHKKwNeNMsUP4dZXyZ-ixgJTYP6fEz9NAsi4ohv3SeK7BZFIHhY6L5uzmnYftXLKsMVpcDTHg9AAZV2lvGTxtGlEHuHIxbHKYXrYA8A_yWQf9F2x0XjrgDIN3RhbgyDn294XgGmFpgfS2qEBDwuQc0A"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 768px) 60vw, 100vw"
           />
         </div>
         <!-- Small Card: Individual Coaching -->

@@ -1,0 +1,26 @@
+# Image licences
+
+Every image in `src/assets/` with its source and licence. Add a row for each new image in the
+same PR that adds it.
+
+These are **interim** stock photos, chosen under the owner's decision O-08 (neutral images
+without children, logos or text, until real photos of the begeleiders and their work exist;
+see `docs/OWNER-INPUT.md` and ticket D-05). None of them shows Talent2Empower, its team or its
+clients, and no alt text may suggest that they do.
+
+All photos: [Unsplash License](https://unsplash.com/license) (free to use, commercial use
+allowed, no attribution required; photos may not be sold unaltered or used to build a competing
+image service). Credit is kept here anyway. Downloaded 24 September 2026 at 2000px width.
+
+| File                               | Used on                        | Photographer        | Source                                                                                      |
+| ---------------------------------- | ------------------------------ | ------------------- | ------------------------------------------------------------------------------------------- |
+| `photos/home-gesprek.jpg`          | Home, hero                     | Vitaly Gariev       | https://unsplash.com/photos/two-women-talking-in-a-modern-office-setting-ek9VJwUNNA4        |
+| `photos/home-twee-stoelen.jpg`     | Home, content split            | An Duc Cao Xuan     | https://unsplash.com/photos/potted-plant-two-chairs-and-table-by-a-sunny-window-al-o2zPeVNk |
+| `photos/home-overlegruimte.jpg`    | Home, content split            | S O C I A L . C U T | https://unsplash.com/photos/brown-wooden-9-piece-office-table-and-chairs-1RT4txDDAbM        |
+| `photos/over-ons-werkplek.jpg`     | Over ons                       | Clay Banks          | https://unsplash.com/photos/a-chair-and-desk-by-a-window-with-a-lamp-QWaV-Wp_GkQ            |
+| `photos/ouders-thee.jpg`           | Voor ouders, hero              | Abhinav Bhardwaj    | https://unsplash.com/photos/a-group-of-clay-pots-on-a-table-dzBDWmbVFD8                     |
+| `photos/ouders-houten-puzzel.jpg`  | Voor ouders, peergroepen       | Kieran Wood         | https://unsplash.com/photos/brown-wooden-blocks-on-black-wooden-table-UOk1ghQ7juY           |
+| `photos/scholen-klaslokaal.jpg`    | Voor scholen, hero             | 2y.kang             | https://unsplash.com/photos/an-empty-classroom-with-wooden-desks-and-windows-dFohf_GUZJ0    |
+| `photos/scholen-lokaal-wit.jpg`    | Voor scholen, programma        | mouad bouallayel    | https://unsplash.com/photos/a-row-of-desks-and-chairs-in-a-room-Y4pvI2pFkTY                 |
+| `photos/sport-sporthal.jpg`        | Voor sportverenigingen, hero   | ARTO SURAJ          | https://unsplash.com/photos/empty-indoor-stadium-with-blue-and-red-mat-pKU2ydvsysM          |
+| `photos/sport-hal-verlichting.jpg` | Voor sportverenigingen, aanpak | ARTO SURAJ          | https://unsplash.com/photos/empty-indoor-sports-arena-with-spectator-seating-_XlTp6nHbm0    |

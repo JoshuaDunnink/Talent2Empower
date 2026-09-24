@@ -154,7 +154,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   privacy note).*
 
 ### R-06 Self-hosted, honest images
-- [ ] Priority: high · Effort: M · Needs owner: O-08 · Files: all `src/pages/*.astro`,
+- [x] Priority: high · Effort: M · Needs owner: O-08 · Files: all `src/pages/*.astro`,
   `src/assets/` (new)
 - Stop hotlinking `lh3.googleusercontent.com`. Move images to `src/assets/` and render them
   with `<Image>` from `astro:assets` (width/height, `loading="lazy"` except the hero which gets
@@ -167,6 +167,12 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   `voor-sportverenigingen.astro:102` (no alt) and remove `data-alt` prompt leftovers.
 - Done when: no external image hosts in `dist/`; axe `image-alt` clean; hero LCP image
   preloaded.
+- *Done 2026-09-24: ten interim Unsplash photos (no children, logos or text; approved by the
+  owner) in `src/assets/photos/`, rendered with `<Image>` (WebP, `srcset`, width/height, lazy
+  except the heroes, which are `loading="eager" fetchpriority="high"`). Credits in
+  `src/assets/LICENSES.md`. Hero backgrounds are decorative (`alt=""`); the others have
+  literal Dutch alts that never suggest the people or rooms are Talent2Empower's. The contact
+  map was dropped. `dist/` has no external image host; axe `image-alt` is clean.*
 
 ### R-07 Mobile layout defects
 - [x] Priority: high · Effort: S · Files: `voor-sportverenigingen.astro:8,18`,
