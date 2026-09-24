@@ -2,6 +2,7 @@
 // Page hero in three variants, one per kind of offering (DESIGN.md → Offerings and themes):
 //   split     message left, photo right (stacked on phones)          – calm, people-first
 //   fullbleed full-width action photo with a scrim in the theme colour – movement, outdoors
+//             (below lg the photo sits above the text, so the subject stays visible)
 //   gallery   message left, a mosaic of up to three photos right      – the work is the proof
 // Max four text elements: optional eyebrow, H1 (two lines on desktop), lead (about 20 words),
 // CTAs (one direct, at most one secondary). Images ship as AVIF with WebP fallback.
@@ -29,6 +30,9 @@ interface Props {
   variant?: 'split' | 'fullbleed' | 'gallery';
   image?: ImageMetadata;
   imageAlt?: string;
+  /** fullbleed only: CSS object-position that keeps the subject in view when the photo is
+   *  cropped, e.g. "70% 50%" for a subject right of centre. */
+  imageFocus?: string;
   /** split only: portrait (4:5 on desktop) suits objects; landscape (3:2) keeps wide scenes intact. */
   imageShape?: 'portrait' | 'landscape';
   /** gallery only: up to three images; the first one is the large one. */
@@ -45,6 +49,7 @@ const {
   variant = 'split',
   image,
   imageAlt = '',
+  imageFocus,
   imageShape = 'portrait',
   gallery = [],
   primary,
@@ -57,7 +62,7 @@ const formats = ['avif', 'webp'] as const;
 
 {
   variant === 'fullbleed' && image ? (
-    <section class="relative isolate flex min-h-[min(78svh,760px)] items-end overflow-hidden bg-primary-strong md:items-center">
+    <section class="relative isolate overflow-hidden bg-primary-strong lg:flex lg:min-h-[min(78svh,760px)] lg:items-center">
       <Picture
         src={image}
         alt={imageAlt}
@@ -66,16 +71,17 @@ const formats = ['avif', 'webp'] as const;
         sizes="100vw"
         loading="eager"
         fetchpriority="high"
-        class="absolute inset-0 -z-20 h-full w-full object-cover"
+        class="block aspect-[4/3] w-full object-cover md:aspect-[16/9] lg:absolute lg:inset-0 lg:-z-20 lg:aspect-auto lg:h-full"
+        style={imageFocus ? `object-position: ${imageFocus}` : undefined}
       />
-      <div class="hero-scrim absolute inset-0 -z-10" aria-hidden="true" />
-      <div class="mx-auto w-full max-w-container-max px-margin-mobile pb-12 pt-40 md:px-margin-desktop md:py-24">
+      <div class="hero-scrim absolute inset-0 -z-10 hidden lg:block" aria-hidden="true" />
+      <div class="mx-auto w-full max-w-container-max px-margin-mobile pb-12 pt-8 md:px-margin-desktop md:pt-12 lg:py-24">
         <div class="max-w-2xl text-white">
           {eyebrow && <Eyebrow onDark>{eyebrow}</Eyebrow>}
           <h1 class="text-display font-display mb-5">
             <Fragment set:html={title} />
           </h1>
-          <p class="text-body-lg text-white/90 mb-8 max-w-[48ch]">{lead}</p>
+          <p class="text-body-lg text-white/90 mb-8 max-w-[48ch] lg:max-w-[34ch]">{lead}</p>
           <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button href={primary.href}>{primary.label}</Button>
             {secondary && (

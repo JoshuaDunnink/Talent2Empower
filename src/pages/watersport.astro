@@ -19,12 +19,12 @@ const { cta: directCta } = offeringById('watersport');
 const disciplines = [
   {
     title: 'Windsurfen',
-    icon: 'sailing',
+    image: watersportImages.windsurfen,
     text: 'U staat op een plank met een zeil dat met een mast aan de plank vastzit. U stuurt met uw gewicht en met de stand van het zeil. Een goede basis om wind en water te leren lezen.',
   },
   {
     title: 'Wingfoilen',
-    icon: 'air',
+    image: watersportImages.wingfoilen,
     text: 'U houdt een opblaasbare vleugel los in uw handen. Onder de plank zit een foil: een draagvleugel die de plank bij snelheid boven het water tilt. Het voelt stil en licht, alsof u zweeft.',
   },
 ];
@@ -109,6 +109,7 @@ const faq = [
     lead="Lessen voor beginners en voor wie verder wil. U leert vallen, opstaan en rust bewaren als de wind draait."
     image={watersportImages.hero.src}
     imageAlt={watersportImages.hero.alt}
+    imageFocus="68% 50%"
     primary={directCta}
     secondary={{ href: '#lessen', label: 'Zo verloopt een les' }}
   />
@@ -127,10 +128,17 @@ const faq = [
     <ul class="grid gap-6 md:grid-cols-2">
       {
         disciplines.map((discipline) => (
-          <li class="rounded-3xl bg-surface-tint p-6 md:p-10">
-            <Icon name={discipline.icon} class="mb-5 text-[32px] text-primary" />
-            <h3 class="text-h3 font-display text-ink mb-3">{discipline.title}</h3>
-            <p class="text-body-lg text-ink-soft max-w-[48ch]">{discipline.text}</p>
+          <li class="overflow-hidden rounded-3xl bg-surface-tint">
+            <Img
+              {...discipline.image}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              class="aspect-[16/9]"
+            />
+            <div class="p-6 md:p-10">
+              <h3 class="text-h3 font-display text-ink mb-3">{discipline.title}</h3>
+              <p class="text-body-lg text-ink-soft max-w-[48ch]">{discipline.text}</p>
+            </div>
           </li>
         ))
       }
