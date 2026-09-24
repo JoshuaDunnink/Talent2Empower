@@ -20,6 +20,8 @@ interface Props {
   primary: Cta;
   secondary?: Cta;
   tone?: 'canvas' | 'tint';
+  /** portrait (4:5 on desktop) suits objects; landscape (3:2) keeps wide scenes with people intact. */
+  imageShape?: 'portrait' | 'landscape';
 }
 
 const {
@@ -31,6 +33,7 @@ const {
   primary,
   secondary,
   tone = 'tint',
+  imageShape = 'portrait',
 } = Astro.props;
 ---
 
@@ -67,7 +70,10 @@ const {
             sizes="(min-width: 1024px) 40vw, 100vw"
             loading="eager"
             fetchpriority="high"
-            class="aspect-[4/3] w-full rounded-3xl object-cover lg:aspect-[4/5]"
+            class:list={[
+              'aspect-[4/3] w-full rounded-3xl object-cover',
+              imageShape === 'portrait' ? 'lg:aspect-[4/5]' : 'lg:aspect-[3/2]',
+            ]}
           />
         </div>
       )

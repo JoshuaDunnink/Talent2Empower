@@ -15,6 +15,8 @@ interface Props {
   photoAlt?: string;
   ctaHref: string;
   ctaLabel: string;
+  /** primary when this is the page's direct CTA; secondary for a softer next step. */
+  ctaVariant?: 'primary' | 'secondary';
   headingLevel?: 2 | 3;
 }
 
@@ -26,6 +28,7 @@ const {
   photoAlt = '',
   ctaHref,
   ctaLabel,
+  ctaVariant = 'primary',
   headingLevel = 3,
 } = Astro.props;
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
@@ -60,7 +63,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     </div>
     <p class="text-body text-ink-soft max-w-[60ch]">{background}</p>
     <div class="pt-2">
-      <Button href={ctaHref}>{ctaLabel}</Button>
+      <Button href={ctaHref} variant={ctaVariant}>{ctaLabel}</Button>
     </div>
   </div>
 </div>

@@ -298,7 +298,7 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
   use it.*
 
 ### M-02 Home page rewrite
-- [ ] Effort: L · Depends on: M-01 · Files: `src/pages/index.astro`
+- [x] Effort: L · Depends on: M-01 · Files: `src/pages/index.astro`
 - Homepage template from `storybrand-adviseur`: H1 that names the service and the audiences
   (draft: "Begeleiding voor hoogbegaafde en sensitieve kinderen – thuis, in de klas en op de
   club"), three audience blocks with their own problem and CTA, a "what we do" section
@@ -306,6 +306,10 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
   plan, one direct CTA, one transitional CTA, footer.
 - Done when: passes the Grom test (a first-time visitor can say what is offered, for whom, and
   what to click) and the copy gate.
+- *Done 2026-09-24: rebuilt on the components from `docs/BRANDSCRIPT.md`: split hero (H1 names
+  service and audiences, one direct + one jump CTA), audience entry points (parents largest),
+  problem/philosophy/stakes, "Wat we doen" as the page's one deep band, guide card
+  (`[AANVULLEN]` until O-06), plan in three steps, FAQ, CTA panel. Copy gate runs in M-09.*
 
 ### M-03 Voor ouders rewrite
 - [ ] Effort: M · Depends on: M-01 · Files: `src/pages/voor-ouders.astro`

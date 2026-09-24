@@ -1,312 +1,253 @@
 ---
-import Icon from '../components/Icon.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
+// Home: StoryBrand homepage template (docs/BRANDSCRIPT.md → Kern), ticket M-02.
 import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import CtaPanel from '../components/CtaPanel.astro';
+import Faq from '../components/Faq.astro';
+import GuideCard from '../components/GuideCard.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
 import homeGesprek from '../assets/photos/home-gesprek.jpg';
 import homeTweeStoelen from '../assets/photos/home-twee-stoelen.jpg';
-import homeOverlegruimte from '../assets/photos/home-overlegruimte.jpg';
+
+const audiences = [
+  {
+    href: '/voor-scholen/',
+    title: 'Voor scholen',
+    problem: 'Hoogbegaafde leerlingen worden beziggehouden, maar ze groeien niet.',
+    help: 'Met CoFun en training leert uw team wat werkt, ook in een volle klas.',
+  },
+  {
+    href: '/voor-sportverenigingen/',
+    title: 'Voor sportverenigingen',
+    problem: 'Talentvolle en sensitieve kinderen haken af, en u weet niet waarom.',
+    help: 'Met coach-de-coach leren uw trainers deze kinderen begrijpen en begeleiden.',
+  },
+];
+
+const services = [
+  {
+    title: 'Individuele coaching',
+    text: 'Begeleiding op maat voor uw kind, gericht op executieve functies (plannen, beginnen, volhouden), faalangst of motivatie.',
+    href: '/voor-ouders/',
+    link: 'Voor ouders',
+  },
+  {
+    title: 'Peergroepen',
+    text: 'Uw kind ontmoet kinderen die net zo denken, en oefent sociale vaardigheden in een veilige omgeving.',
+    href: '/voor-ouders/',
+    link: 'Voor ouders',
+  },
+  {
+    title: 'CoFun voor scholen',
+    text: 'Een programma voor de executieve en cognitieve functies van snelle denkers, met training en begeleiding van het team.',
+    href: '/voor-scholen/',
+    link: 'Voor scholen',
+  },
+  {
+    title: 'Coach-de-coach',
+    text: 'Wij begeleiden de trainers van uw vereniging, zodat zij talentvolle en sensitieve kinderen met vertrouwen begeleiden.',
+    href: '/voor-sportverenigingen/',
+    link: 'Voor sportverenigingen',
+  },
+];
+
+const steps = [
+  {
+    title: 'Kennismaken',
+    text: 'U plant een kennismakingsgesprek en vertelt wat er speelt. Wij luisteren en stellen vragen.',
+  },
+  {
+    title: 'Plan op maat',
+    text: 'Samen ontdekken we wat het kind nodig heeft: thuis, in de klas of op de club.',
+  },
+  {
+    title: 'Begeleiding',
+    text: 'Uw kind, uw team of uw trainers gaan aan de slag, met ons ernaast.',
+  },
+];
+
+const faq = [
+  {
+    question: 'Voor wie is Talent2Empower?',
+    answer:
+      'Voor ouders van hoogbegaafde en sensitieve kinderen, voor scholen die deze leerlingen willen laten groeien, en voor sportverenigingen die talentvolle en sensitieve kinderen willen behouden.',
+  },
+  {
+    question: 'Wat kost begeleiding?',
+    answer: 'Dat hangt af van wat er nodig is. [AANVULLEN: tarieven of prijsfactoren per aanbod]',
+  },
+  {
+    question: 'Is het kennismakingsgesprek vrijblijvend?',
+    answer:
+      'Ja. U vertelt wat er speelt, wij stellen vragen, en daarna beslist u of u verder wilt. [AANVULLEN: kosten, duur en vorm van het gesprek: telefonisch, online of op locatie]',
+  },
+  {
+    question: 'Waar vindt de begeleiding plaats?',
+    answer: '[AANVULLEN: locatie(s), werkgebied en of begeleiding online kan]',
+  },
+];
 ---
 
 <BaseLayout
   title="Begeleiding hoogbegaafde kinderen"
   description="Begeleiding voor hoogbegaafde en sensitieve kinderen, en programma's voor hun ouders, scholen en sportverenigingen."
 >
-  <!-- Hero Section -->
-  <section class="relative min-h-[90vh] flex items-center overflow-hidden">
-    <div class="absolute inset-0 z-0">
-      <Image
-        src={homeGesprek}
-        alt=""
-        class="w-full h-full object-cover"
-        widths={[640, 960, 1280, 1600, 1920]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div class="absolute inset-0 hero-gradient"></div>
-    </div>
-    <div
-      class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop"
-    >
-      <div class="max-w-3xl">
-        <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container text-on-primary-container mb-6"
-        >
-          <Icon name="verified" class="text-[18px]" />
-          <span class="font-label-sm text-label-sm uppercase tracking-wider"
-            >Expertise in Hoogbegaafdheid</span
-          >
+  <PageHero
+    title="Begeleiding voor hoogbegaafde en sensitieve kinderen"
+    lead="Thuis, in de klas en op de club. Wij helpen ouders, scholen en sportverenigingen zien wat een kind nodig heeft."
+    image={homeGesprek}
+    imageShape="landscape"
+    primary={{ href: '/contact/', label: 'Plan een kennismakingsgesprek' }}
+    secondary={{ href: '#doelgroepen', label: 'Kies uw situatie' }}
+  />
+
+  <!-- Audience entry points: parents first and largest, schools and clubs beside them -->
+  <Section id="doelgroepen" tone="white" labelledby="doelgroepen-titel">
+    <h2 id="doelgroepen-titel" class="text-h2 font-display text-ink mb-4 max-w-[24ch]">
+      Waar loopt het kind vast?
+    </h2>
+    <p class="text-body-lg text-ink-soft mb-12 max-w-[52ch]">
+      Elke omgeving vraagt iets anders. Het doel is steeds hetzelfde: een kind dat weer met plezier
+      leert, speelt en presteert.
+    </p>
+    <div class="grid gap-6 lg:grid-cols-12">
+      <article
+        class="grid overflow-hidden rounded-3xl bg-surface-tint lg:col-span-7 md:grid-cols-2"
+      >
+        <Image
+          src={homeTweeStoelen}
+          alt="Twee stoelen en een tafeltje bij een zonnig raam"
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+          class="h-56 w-full object-cover md:h-full"
+        />
+        <div class="flex flex-col gap-4 p-6 md:p-8">
+          <h3 class="text-h3 font-display text-ink">Voor ouders</h3>
+          <p class="text-body text-ink-soft">
+            Uw kind presteert onder zijn kunnen of trekt zich terug, en u weet niet hoe u het helpt.
+          </p>
+          <p class="text-body text-ink-soft">
+            Met individuele coaching en peergroepen komt er weer rust in huis.
+          </p>
+          <div class="mt-auto pt-2">
+            <Button href="/voor-ouders/" variant="link">Voor ouders</Button>
+          </div>
         </div>
-        <h1
-          class="font-display-lg text-headline-lg-mobile md:text-display-lg text-white mb-6 leading-tight"
-        >
-          Ontketen potentieel, <br /><span class="text-primary-fixed">herstel balans.</span>
-        </h1>
-        <p class="font-body-lg text-body-lg text-surface-variant mb-10 max-w-xl opacity-90">
-          Elk kind verdient het om begrepen en gezien te worden. Wij helpen hoogbegaafde kinderen
-          groeien — en geven ouders, scholen en sportverenigingen de tools om dit mogelijk te maken.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a
-            href="/voor-ouders/"
-            class="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-body-md font-bold flex items-center justify-center gap-2 hover:translate-y-[-2px] transition-transform shadow-lg shadow-secondary/20"
-          >
-            Start Jouw Traject
-            <Icon name="arrow_forward" />
-          </a>
-          <a
-            href="#doelgroepen"
-            class="border-2 border-primary-fixed text-primary-fixed px-8 py-4 rounded-lg font-body-md font-bold hover:bg-primary-fixed/10 transition-colors text-center"
-          >
-            Bekijk Diensten
-          </a>
-        </div>
+      </article>
+      <div class="grid gap-6 lg:col-span-5">
+        {
+          audiences.map((audience) => (
+            <article class="flex flex-col gap-3 rounded-3xl border border-line bg-surface p-6 md:p-8">
+              <h3 class="text-h3 font-display text-ink">{audience.title}</h3>
+              <p class="text-body text-ink-soft">{audience.problem}</p>
+              <p class="text-body text-ink-soft">{audience.help}</p>
+              <div class="pt-1">
+                <Button href={audience.href} variant="link">
+                  {audience.title}
+                </Button>
+              </div>
+            </article>
+          ))
+        }
       </div>
     </div>
-  </section>
+  </Section>
 
-  <!-- Target Groups / Entry Points -->
-  <section id="doelgroepen" class="py-24 bg-surface-bright relative">
-    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-      <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-        <div class="max-w-2xl">
-          <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">
-            Maatwerk voor elke context
-          </h2>
-          <p class="font-body-lg text-body-lg text-on-surface-variant">
-            We begrijpen dat de uitdagingen rondom hoogbegaafdheid en talentontwikkeling verschillen
-            per omgeving. Kies uw vertrekpunt.
-          </p>
-        </div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-        <!-- Ouders (Mental Peace) -->
-        <div
-          class="group relative bg-white p-8 rounded-xl border border-outline-variant hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 flex flex-col h-full transform hover:-translate-y-2"
-        >
-          <div
-            class="mb-8 w-16 h-16 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-500"
-          >
-            <Icon name="family_restroom" class="text-[32px]" />
-          </div>
-          <h3 class="font-headline-md text-headline-md text-on-background mb-4">Ouders</h3>
-          <p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
-            Creëer <span class="text-primary font-bold">Mental Peace</span> binnen het gezin. Wij bieden
-            de inzichten en tools om uw kind weer met plezier te laten leren en leven.
-          </p>
-          <div class="pt-6 border-t border-outline-variant flex items-center justify-between">
-            <span class="font-label-md text-label-md text-primary font-bold">ONTDEK MEER</span>
-            <Icon
-              name="trending_flat"
-              class="text-primary group-hover:translate-x-2 transition-transform"
-            />
-          </div>
-          <a aria-label="Meer voor ouders" class="absolute inset-0 z-10" href="/voor-ouders/"></a>
-        </div>
-        <!-- Scholen (Controle) -->
-        <div
-          class="group relative bg-white p-8 rounded-xl border border-outline-variant hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 flex flex-col h-full transform hover:-translate-y-2"
-        >
-          <div
-            class="mb-8 w-16 h-16 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-500"
-          >
-            <Icon name="school" class="text-[32px]" />
-          </div>
-          <h3 class="font-headline-md text-headline-md text-on-background mb-4">Scholen</h3>
-          <p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
-            Krijg de <span class="text-primary font-bold">Controle</span> terug over passend onderwijs.
-            Strategische ondersteuning voor leerkrachten en IB-ers.
-          </p>
-          <div class="pt-6 border-t border-outline-variant flex items-center justify-between">
-            <span class="font-label-md text-label-md text-primary font-bold">BEKIJK STRATEGIE</span>
-            <Icon
-              name="trending_flat"
-              class="text-primary group-hover:translate-x-2 transition-transform"
-            />
-          </div>
-          <a aria-label="Meer voor scholen" class="absolute inset-0 z-10" href="/voor-scholen/"></a>
-        </div>
-        <!-- Sportverenigingen (Status) -->
-        <div
-          class="group relative bg-white p-8 rounded-xl border border-outline-variant hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 flex flex-col h-full transform hover:-translate-y-2"
-        >
-          <div
-            class="mb-8 w-16 h-16 rounded-lg bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-500"
-          >
-            <Icon name="sports_score" class="text-[32px]" />
-          </div>
-          <h3 class="font-headline-md text-headline-md text-on-background mb-4">
-            Sportverenigingen
-          </h3>
-          <p class="font-body-md text-body-md text-on-surface-variant mb-8 flex-grow">
-            Verhoog de <span class="text-primary font-bold">Status</span> van uw jeugdopleiding. Innovatieve
-            coachingtechnieken voor cognitief getalenteerde atleten.
-          </p>
-          <div class="pt-6 border-t border-outline-variant flex items-center justify-between">
-            <span class="font-label-md text-label-md text-primary font-bold">VOOR VERENIGINGEN</span
-            >
-            <Icon
-              name="trending_flat"
-              class="text-primary group-hover:translate-x-2 transition-transform"
-            />
-          </div>
-          <a
-            aria-label="Meer voor sportverenigingen"
-            class="absolute inset-0 z-10"
-            href="/voor-sportverenigingen/"></a>
-        </div>
-      </div>
+  <!-- Problem, philosophy and stakes -->
+  <Section tone="canvas" width="narrow" labelledby="probleem-titel">
+    <h2 id="probleem-titel" class="text-h2 font-display text-ink mb-6">
+      Een slim kind dat vastloopt, lijkt vaak lui
+    </h2>
+    <div class="space-y-5 text-body-lg text-ink-soft">
+      <p>
+        Een kind dat anders denkt of voelt, laat dat niet altijd zien zoals u verwacht. Het haalt
+        lagere cijfers dan het kan, verveelt zich in de klas of stopt met de sport waar het zo van
+        genoot.
+      </p>
+      <p>
+        De omgeving ziet dan luiheid of onwil. Vaak speelt er iets anders: te weinig uitdaging,
+        angst om te falen, of vaardigheden als plannen en volhouden die achterblijven.
+      </p>
     </div>
-  </section>
+    <p class="my-10 border-l-4 border-primary pl-6 font-display text-h3 text-primary text-balance">
+      Elk kind verdient het om begrepen en gezien te worden.
+    </p>
+    <p class="text-body-lg text-ink-soft">
+      Hoe langer een kind zich niet begrepen voelt, hoe verder het zich terugtrekt: thuis, op school
+      en op de club. [AANVULLEN: laten toetsen door de begeleiders]
+    </p>
+  </Section>
 
-  <!-- What we do (replaces the unverified stats band, see R-05 and docs/OWNER-INPUT.md) -->
-  <section class="py-20 bg-on-background text-white">
-    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-      <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-12">
-        Wat we doen
-      </h2>
-      <ul class="grid gap-gutter sm:grid-cols-2 lg:grid-cols-4">
-        <li class="space-y-3">
-          <h3 class="font-headline-md text-headline-sm">Individuele coaching</h3>
-          <p class="text-surface-variant">
-            Begeleiding op maat voor uw kind, gericht op executieve functies, faalangst of
-            motivatie.
-          </p>
-          <a class="inline-block font-bold underline" href="/voor-ouders/">Voor ouders</a>
-        </li>
-        <li class="space-y-3">
-          <h3 class="font-headline-md text-headline-sm">Peergroepen</h3>
-          <p class="text-surface-variant">
-            Kinderen ontmoeten leeftijdsgenoten die net zo denken, en oefenen samen in een veilige
-            omgeving.
-          </p>
-          <a class="inline-block font-bold underline" href="/voor-ouders/">Voor ouders</a>
-        </li>
-        <li class="space-y-3">
-          <h3 class="font-headline-md text-headline-sm">CoFun voor scholen</h3>
-          <p class="text-surface-variant">
-            Een programma voor de executieve en cognitieve functies van snelle denkers, met training
-            voor het team.
-          </p>
-          <a class="inline-block font-bold underline" href="/voor-scholen/">Voor scholen</a>
-        </li>
-        <li class="space-y-3">
-          <h3 class="font-headline-md text-headline-sm">Coach-de-coach</h3>
-          <p class="text-surface-variant">
-            Wij begeleiden de trainers van uw vereniging, zodat zij talentvolle kinderen beter
-            begeleiden.
-          </p>
-          <a class="inline-block font-bold underline" href="/voor-sportverenigingen/"
-            >Voor sportverenigingen</a
-          >
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Content Split Section (Bento Lite) -->
-  <section class="py-24">
-    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
-        <div class="lg:col-span-5">
-          <h2 class="font-headline-lg text-headline-lg text-on-background mb-6 leading-tight">
-            Expertise die verder gaat dan de standaard.
-          </h2>
-          <p class="font-body-lg text-body-lg text-on-surface-variant mb-8">
-            Talent2Empower combineert diepgaande psychologische kennis met jarenlange
-            praktijkervaring in onderwijs en sport. Wij kijken niet alleen naar wat er aan de
-            oppervlakte zichtbaar is, maar naar de drijfveren en de context van het talent.
-          </p>
-          <ul class="space-y-4 mb-10">
-            <li class="flex items-center gap-3">
-              <Icon name="check_circle" class="text-primary" />
-              <span class="font-body-md text-body-md font-medium"
-                >Wetenschappelijk onderbouwde methodieken</span
+  <!-- What we do: the page's one deep band -->
+  <Section tone="dark" labelledby="aanbod-titel">
+    <h2 id="aanbod-titel" class="text-h2 font-display mb-12">Wat we doen</h2>
+    <ul class="grid gap-x-12 gap-y-10 md:grid-cols-2">
+      {
+        services.map((service) => (
+          <li class="flex gap-5">
+            <Icon name="check_circle" class="mt-1 text-[28px] text-primary-on-dark" />
+            <div class="space-y-2">
+              <h3 class="text-h3 font-display">{service.title}</h3>
+              <p class="text-body text-on-dark-soft max-w-[48ch]">{service.text}</p>
+              <a
+                class="inline-block font-semibold text-primary-on-dark underline underline-offset-4 hover:text-white"
+                href={service.href}
               >
-            </li>
-            <li class="flex items-center gap-3">
-              <Icon name="check_circle" class="text-primary" />
-              <span class="font-body-md text-body-md font-medium"
-                >Focus op duurzame gedragsverandering</span
-              >
-            </li>
-            <li class="flex items-center gap-3">
-              <Icon name="check_circle" class="text-primary" />
-              <span class="font-body-md text-body-md font-medium"
-                >Holistische benadering van talent</span
-              >
-            </li>
-          </ul>
-          <a
-            href="/over-ons/"
-            class="text-primary font-bold font-body-md flex items-center gap-2 group"
-          >
-            Lees meer over onze visie
-            <Icon name="arrow_right_alt" class="group-hover:translate-x-1 transition-transform" />
-          </a>
-        </div>
-        <div class="lg:col-span-7 grid grid-cols-2 gap-4">
-          <div class="space-y-4">
-            <div class="h-64 rounded-xl overflow-hidden shadow-lg">
-              <Image
-                src={homeTweeStoelen}
-                alt="Twee stoelen en een tafeltje bij een zonnig raam"
-                class="w-full h-full object-cover"
-                widths={[400, 700, 1000]}
-                sizes="(min-width: 1024px) 30vw, 50vw"
-              />
+                {service.link}
+              </a>
             </div>
-            <div class="p-6 bg-surface-container-high rounded-xl">
-              <h3 class="font-headline-md text-headline-md text-primary mb-2">Focus</h3>
-              <p class="font-body-md text-body-md opacity-80">
-                Wij brengen de focus terug op wat echt belangrijk is: het kind in zijn kracht
-                zetten.
-              </p>
-            </div>
-          </div>
-          <div class="space-y-4 pt-12">
-            <div class="p-6 bg-primary text-white rounded-xl shadow-xl shadow-primary/20">
-              <Icon name="psychology" class="text-4xl mb-4" />
-              <h3 class="font-headline-md text-headline-md mb-2">Inzicht</h3>
-              <p class="font-body-md text-body-md text-white/90">
-                Begrip is de eerste stap naar verandering en groei.
-              </p>
-            </div>
-            <div class="h-64 rounded-xl overflow-hidden shadow-lg">
-              <Image
-                src={homeOverlegruimte}
-                alt="Lege overlegruimte met een houten tafel en oranje stoelen"
-                class="w-full h-full object-cover"
-                widths={[400, 700, 1000]}
-                sizes="(min-width: 1024px) 30vw, 50vw"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
 
-  <!-- Call to Action -->
-  <section class="py-24 bg-surface-container-low">
-    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
-      <div class="max-w-3xl mx-auto">
-        <h2 class="font-headline-lg text-headline-lg text-on-background mb-8">
-          Klaar om de volgende stap te zetten?
+  <!-- The guide -->
+  <Section tone="white" labelledby="gids-titel">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <h2 id="gids-titel" class="text-h2 font-display text-ink mb-5">
+          U staat er niet alleen voor
         </h2>
-        <p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
-          Of u nu een ouder bent die balans zoekt, een school die expertise nodig heeft of een
-          vereniging die wil excelleren: wij staan voor u klaar.
+        <p class="text-body-lg text-ink-soft">
+          U ziet dat een kind meer in zich heeft, maar niet hoe u dat naar boven haalt. Daarin bent
+          u niet de enige. Wij kijken met u naar wat er achter het gedrag zit, en wat helpt.
         </p>
-        <div
-          class="inline-flex flex-col sm:flex-row gap-6 p-2 bg-white rounded-2xl shadow-xl border border-outline-variant"
-        >
-          <a
-            class="bg-secondary text-on-secondary px-10 py-5 rounded-xl font-body-md font-bold hover:scale-[1.02] transition-transform text-center"
-            href="/contact/">Plan een kennismaking</a
-          >
-        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <GuideCard
+          name="[AANVULLEN: naam van de begeleider]"
+          role="[AANVULLEN: rol en opleiding]"
+          background="[AANVULLEN: achtergrond en ervaring met hoogbegaafde en sensitieve kinderen, alleen met bron]"
+          ctaHref="/over-ons/"
+          ctaLabel="Meer over ons"
+          ctaVariant="secondary"
+        />
       </div>
     </div>
-  </section>
+  </Section>
+
+  <!-- The plan -->
+  <Section tone="tint" labelledby="plan-titel">
+    <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
+    <Steps steps={steps} />
+    <div class="mt-12">
+      <Button href="/contact/">Plan een kennismakingsgesprek</Button>
+    </div>
+  </Section>
+
+  <Section tone="white" width="narrow" labelledby="faq-titel">
+    <h2 id="faq-titel" class="text-h2 font-display text-ink mb-8">Veelgestelde vragen</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <CtaPanel
+    title="Begin met een gesprek"
+    text="Vertel ons wat er speelt bij uw kind, uw klas of uw club. U hoort binnen [AANVULLEN: reactietermijn] van ons."
+    primary={{ href: '/contact/', label: 'Plan een kennismakingsgesprek' }}
+  />
 </BaseLayout>
