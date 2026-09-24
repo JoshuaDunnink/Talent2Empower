@@ -324,12 +324,16 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
   CTA panel. The transitional CTA (checklist) is wired in M-06.*
 
 ### M-04 Voor scholen rewrite
-- [ ] Effort: M · Depends on: M-01 · Files: `src/pages/voor-scholen.astro`
+- [x] Effort: M · Depends on: M-01 · Files: `src/pages/voor-scholen.astro`
 - Explain CoFun in plain language in the first screen; soften the "controle/regie herpakken"
   tone (draft H1: "Hoogbegaafde leerlingen echt laten groeien – ook in een drukke klas"); merge
   the two step plans into one; move the Challenger insight (bezig houden vs laten groeien;
   executieve functies) to the top; FAQ (po/vo, tijdsinvestering team, kosten en bekostiging,
   bewijs voor claims). Remove jargon caps ("SIGNALEERVAARDIGHEDEN").
+- *Done 2026-09-24: new H1, CoFun explained in the hero lead and in its own section, the Teach
+  insight ("Bezighouden is nog geen groeien") right after the hero, the professionalisation
+  skills explained in plain Dutch, one merged three-step plan, success + stakes band, guide
+  card with the evidence slot, 12-question FAQ, CTA panel.*
 
 ### M-05 Voor sportverenigingen rewrite
 - [ ] Effort: M · Depends on: M-01, O-07 · Files: `src/pages/voor-sportverenigingen.astro`

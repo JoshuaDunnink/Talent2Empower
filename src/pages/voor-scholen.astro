@@ -1,286 +1,277 @@
 ---
-import Icon from '../components/Icon.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
+// Voor scholen: StoryBrand service-page template (docs/BRANDSCRIPT.md → Scholen), ticket M-04.
 import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import CtaPanel from '../components/CtaPanel.astro';
+import Faq from '../components/Faq.astro';
+import GuideCard from '../components/GuideCard.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
 import scholenKlaslokaal from '../assets/photos/scholen-klaslokaal.jpg';
 import scholenLokaalWit from '../assets/photos/scholen-lokaal-wit.jpg';
+
+const directCta = {
+  href: '/contact/?voor=scholen',
+  label: 'Plan een adviesgesprek voor uw school',
+};
+
+const steps = [
+  {
+    title: 'Adviesgesprek',
+    text: 'U plant een adviesgesprek. We bespreken welke leerlingen u ziet en wat u nu al doet.',
+  },
+  {
+    title: 'Analyse en plan',
+    text: 'We kijken samen naar wat er al staat en waar leerlingen nog buiten beeld blijven. U krijgt een plan dat bij uw school past.',
+  },
+  {
+    title: 'Invoeren en borgen',
+    text: 'Uw team werkt met CoFun en krijgt training. In vaste intervisiemomenten bespreekt het team situaties uit de eigen klas, zodat de aanpak blijft staan.',
+  },
+];
+
+const skills = [
+  {
+    title: 'Signaleren',
+    text: 'Op tijd herkennen dat een leerling hoogbegaafd kan zijn of vastloopt.',
+  },
+  {
+    title: 'Compacten en verrijken',
+    text: 'De leerstof inkorten die een leerling al beheerst, en de gewonnen tijd vullen met uitdagender werk.',
+  },
+  {
+    title: 'Feedback geven',
+    text: 'Feedback die snelle denkers helpt doorzetten als het moeilijk wordt.',
+  },
+];
+
+const successes = [
+  'Hoogbegaafde leerlingen groeien, in plaats van dat ze beziggehouden worden.',
+  'Uw team herkent eerder welke leerling vastloopt.',
+  'Leerkrachten weten wat werkt in hun eigen klas, ook als die vol is.',
+  'U werkt met materialen die u morgen in de klas gebruikt.',
+];
+
+const faq = [
+  {
+    question: 'Wat is CoFun precies?',
+    answer:
+      'CoFun is ons programma voor scholen, gericht op de executieve en cognitieve functies die bij snelle denkers vaak achterblijven. Wij begeleiden uw team bij het inpassen in het dagelijkse rooster. [AANVULLEN: wat leerlingen concreet doen, hoe vaak en hoe lang]',
+  },
+  {
+    question: 'Is het voor het primair onderwijs, het voortgezet onderwijs of beide?',
+    answer: '[AANVULLEN: po, vo of beide]',
+  },
+  {
+    question: 'Hoeveel tijd kost het ons team?',
+    answer: '[AANVULLEN: tijdsinvestering per leerkracht en per IB’er]',
+  },
+  {
+    question: 'Wat kost het, en hoe bekostigen scholen dit?',
+    answer: '[AANVULLEN: prijs of prijsfactoren, en mogelijke bekostiging]',
+  },
+  {
+    question: 'Waarop is de aanpak gebaseerd?',
+    answer: '[AANVULLEN: onderbouwing van CoFun met bron]',
+  },
+  {
+    question: 'We hebben al een plusklas of beleid. Past dit daarbij?',
+    answer:
+      'We beginnen met een analyse van wat er al staat en waar leerlingen nog buiten beeld blijven. Daarop bouwen we voort.',
+  },
+  {
+    question: 'Is het een eenmalige training?',
+    answer:
+      'Nee. Na de training volgt doorlopende intervisie: vaste momenten waarop uw team situaties uit de eigen klas bespreekt. Zo blijft de aanpak staan. [AANVULLEN: hoe vaak en hoe lang]',
+  },
+  {
+    question: 'Wat leren leerkrachten in de professionalisering?',
+    answer:
+      'Uw team leert signaleren, compacten en verrijken, en feedback geven, in trainingen en workshops die direct toepasbaar zijn. U krijgt materialen die u morgen in de klas gebruikt. [AANVULLEN: welke materialen]',
+  },
+  {
+    question: 'Wie begeleidt ons team?',
+    answer: '[AANVULLEN: naam, opleiding en onderwijservaring]',
+  },
+  {
+    question: 'Welke scholen werken al met CoFun?',
+    answer: '[AANVULLEN: alleen met naam en toestemming van de school]',
+  },
+  {
+    question: 'Vindt de begeleiding op school of online plaats?',
+    answer: '[AANVULLEN: op school, online of beide]',
+  },
+  {
+    question: 'Hoe verloopt het adviesgesprek?',
+    answer:
+      'Het gesprek is vrijblijvend. We bespreken welke leerlingen u ziet en wat u al doet. [AANVULLEN: kosten, duur en vorm: op school of online]',
+  },
+];
 ---
 
 <BaseLayout
   title="Hoogbegaafde leerlingen laten groeien"
-  description="Ondersteuning voor scholen die hoogbegaafde leerlingen willen laten groeien zonder de grip op het klasproces te verliezen, met het programma CoFun."
+  description="Voor scholen die hoogbegaafde leerlingen echt willen laten groeien, ook in een drukke klas: het programma CoFun en training voor uw team."
 >
-  <!-- Hero Section -->
-  <section class="relative min-h-[80vh] flex items-center overflow-hidden py-16">
-    <div class="absolute inset-0 z-0">
-      <Image
-        src={scholenKlaslokaal}
-        alt=""
-        class="w-full h-full object-cover opacity-90"
-        widths={[640, 960, 1280, 1600, 1920]}
-        sizes="100vw"
-        loading="eager"
-        fetchpriority="high"
-      />
-      <div
-        class="absolute inset-0 bg-gradient-to-r from-surface-bright via-surface-bright/80 to-transparent"
-      >
+  <PageHero
+    title="Hoogbegaafde leerlingen echt laten groeien – ook in een drukke klas"
+    lead="Met CoFun, ons programma voor scholen, werkt uw team aan de executieve functies van snelle denkers: plannen, beginnen en volhouden."
+    image={scholenKlaslokaal}
+    imageAlt="Leeg klaslokaal met houten tafels en zonlicht door de ramen"
+    primary={directCta}
+    secondary={{ href: '#cofun', label: 'Wat is CoFun?' }}
+  />
+
+  <!-- The Teach insight first (Challenger), with the internal problem -->
+  <Section tone="white" labelledby="inzicht-titel">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h2 id="inzicht-titel" class="text-h2 font-display text-ink mb-6">
+          Bezighouden is nog geen groeien
+        </h2>
+        <div class="space-y-5 text-body-lg text-ink-soft">
+          <p>
+            Extra werk houdt een hoogbegaafde leerling bezig, maar dat is nog geen groei. Juist bij
+            snelle denkers blijven de executieve functies vaak achter: plannen, beginnen, en
+            volhouden als het moeilijk wordt.
+          </p>
+          <p>
+            Groei begint dus niet bij meer stof, maar bij het oefenen van die vaardigheden.
+            [AANVULLEN: laten toetsen door de begeleiders]
+          </p>
+        </div>
       </div>
-    </div>
-    <div
-      class="relative z-10 w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
-    >
-      <div class="max-w-2xl">
-        <span
-          class="inline-block font-label-sm text-label-sm bg-primary-container text-on-primary-container px-3 py-1 rounded mb-6"
-          >VOOR ONDERWIJSPROFESSIONALS</span
-        >
-        <h1
-          class="font-headline-lg text-headline-lg-mobile md:text-display-lg md:leading-[1.1] text-on-background mb-6"
-        >
-          Krijg de regie terug over de groei van <span class="text-primary italic"
-            >hoogbegaafde</span
-          > leerlingen.
-        </h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-lg">
-          Structurele ondersteuning en cognitieve ontwikkeling voor scholen die streven naar
-          maximale talentontplooiing zonder de grip op het klasproces te verliezen.
+      <aside class="rounded-2xl bg-surface-tint p-6 md:p-8 lg:col-span-5 lg:self-start">
+        <h3 class="text-h3 font-display text-primary mb-4">
+          Een volle klas en één leerling die vastloopt
+        </h3>
+        <p class="text-body text-ink-soft">
+          Dat kent elke leerkracht. U wilt die leerling verder helpen, maar weet niet wat werkt
+          naast alles wat al op uw bord ligt. U hebt geen extra taak nodig, maar een aanpak die in
+          uw rooster past.
         </p>
-        <div class="flex flex-wrap gap-4">
-          <a
-            href="/contact/?voor=scholen"
-            class="bg-secondary text-on-secondary px-8 py-4 rounded-lg font-body-md font-bold shadow-lg hover:shadow-xl transition-all"
-          >
-            Maak een afspraak
-          </a>
-          <a
-            href="#cofun"
-            class="border-2 border-primary text-primary px-8 py-4 rounded-lg font-body-md font-bold hover:bg-primary/5 transition-all"
-          >
-            Ontdek CoFun Programma
-          </a>
-        </div>
+      </aside>
+    </div>
+  </Section>
+
+  <!-- What the school gets: CoFun + professionalisation -->
+  <Section id="cofun" tone="canvas" labelledby="cofun-titel">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16 lg:items-center">
+      <div class="lg:col-span-6">
+        <h2 id="cofun-titel" class="text-h2 font-display text-ink mb-6">Wat is CoFun?</h2>
+        <p class="text-body-lg text-ink-soft mb-5">
+          CoFun is ons programma voor scholen. Het richt zich op de executieve functies (plannen,
+          beginnen, volhouden) en de cognitieve functies van snelle denkers, zoals aandacht,
+          geheugen en redeneren.
+        </p>
+        <p class="text-body-lg text-ink-soft">
+          Wij begeleiden uw team bij het inpassen in het dagelijkse rooster. [AANVULLEN: wat
+          leerlingen concreet doen, hoe vaak en hoe lang]
+        </p>
       </div>
-    </div>
-  </section>
-  <!-- Value Proposition / Bento Grid -->
-  <section id="cofun" class="py-24 bg-surface">
-    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-      <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-        <div class="max-w-xl">
-          <h2 class="font-headline-lg text-headline-lg text-on-background mb-4">
-            Controle door Inzicht &amp; Structuur
-          </h2>
-          <p class="font-body-md text-body-md text-on-surface-variant">
-            Wij bieden scholen de tools om meer- en hoogbegaafde leerlingen niet alleen te 'bezig te
-            houden', maar ze daadwerkelijk te laten groeien middels wetenschappelijke kaders.
-          </p>
-        </div>
-        <div class="font-label-md text-label-md text-primary flex items-center gap-2">
-          <Icon name="analytics" filled />
-          WETENSCHAPPELIJK ONDERBOUWD
-        </div>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-        <!-- Feature 1: CoFun -->
-        <div
-          class="md:col-span-8 bg-surface-container-low p-10 rounded-xl bento-card border border-outline-variant flex flex-col justify-between"
-        >
-          <div>
-            <div class="w-12 h-12 bg-primary flex items-center justify-center rounded-lg mb-6">
-              <Icon name="psychology" class="text-white" />
-            </div>
-            <h3 class="font-headline-md text-headline-md mb-4 text-on-background">
-              CoFun: Focus op Cognitieve Functies
-            </h3>
-            <p class="font-body-md text-body-md text-on-surface-variant max-w-lg">
-              Ons paradepaardje. Een gestructureerd programma dat zich richt op de executieve en
-              cognitieve functies die vaak onderontwikkeld blijven bij snelle denkers.
-            </p>
-          </div>
-          <div
-            class="mt-8 pt-8 border-t border-outline-variant/30 grid grid-cols-2 md:grid-cols-3 gap-6"
-          >
-            <div>
-              <div class="font-label-md text-primary mb-1">STAP 01</div>
-              <div class="font-body-md font-bold">Diagnostiek</div>
-            </div>
-            <div>
-              <div class="font-label-md text-primary mb-1">STAP 02</div>
-              <div class="font-body-md font-bold">Interventie</div>
-            </div>
-            <div>
-              <div class="font-label-md text-primary mb-1">STAP 03</div>
-              <div class="font-body-md font-bold">Monitoring</div>
-            </div>
-          </div>
-        </div>
-        <!-- Feature 2: Professionalization -->
-        <div
-          class="md:col-span-4 bg-on-background text-surface-bright p-10 rounded-xl bento-card flex flex-col justify-between"
-        >
-          <div>
-            <div class="w-12 h-12 bg-secondary flex items-center justify-center rounded-lg mb-6">
-              <Icon name="school" class="text-white" />
-            </div>
-            <h3 class="font-headline-md text-headline-md mb-4 leading-tight">
-              Professionalisering van Leerkrachten
-            </h3>
-            <p class="font-body-md text-body-md text-surface-variant">
-              Trainingen en workshops die direct toepasbaar zijn in de drukke dagelijkse praktijk.
-            </p>
-          </div>
-          <ul class="space-y-3 mt-8">
-            <li class="flex items-center gap-3 font-label-sm">
-              <Icon name="check_circle" class="text-primary text-sm" />
-              SIGNALEERVAARDIGHEDEN
-            </li>
-            <li class="flex items-center gap-3 font-label-sm">
-              <Icon name="check_circle" class="text-primary text-sm" />
-              COMPACTEN &amp; VERRIJKEN
-            </li>
-            <li class="flex items-center gap-3 font-label-sm">
-              <Icon name="check_circle" class="text-primary text-sm" />
-              FEEDBACK-MECHANISMEN
-            </li>
-          </ul>
-        </div>
-        <!-- Feature 3: Practical Tools -->
-        <div
-          class="md:col-span-4 bg-surface-container-high p-8 rounded-xl bento-card border border-outline-variant"
-        >
-          <Icon name="construction" class="text-primary mb-4" style="font-size: 32px;" />
-          <h3 class="font-headline-md text-headline-md mb-3">Praktische Tools</h3>
-          <p class="font-body-md text-body-md text-on-surface-variant">
-            Geen vage rapporten, maar tastbare materialen die morgen in de klas kunnen worden
-            ingezet.
-          </p>
-        </div>
-        <!-- Feature 4: Scientific Basis -->
-        <div
-          class="md:col-span-8 relative overflow-hidden bg-white p-8 rounded-xl bento-card border border-outline-variant flex items-center"
-        >
-          <div class="relative z-10 md:w-3/5">
-            <h3 class="font-headline-md text-headline-md mb-3">Wetenschappelijk Fundament</h3>
-            <p class="font-body-md text-body-md text-on-surface-variant">
-              Onze methodiek rust op de pijlers van cognitieve psychologie en moderne
-              neurobiologische inzichten over het hoogbegaafde brein.
-            </p>
-          </div>
-          <div
-            class="absolute right-0 top-0 h-full w-1/3 bg-primary/10 flex items-center justify-center"
-          >
-            <Icon name="science" class="text-primary" style="font-size: 80px; opacity: 0.2;" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- Content Section: The Program -->
-  <section class="py-24 bg-on-background text-surface-bright relative overflow-hidden">
-    <div
-      class="absolute top-0 right-0 w-96 h-96 bg-primary/20 blur-[100px] rounded-full -mr-48 -mt-48"
-    >
-    </div>
-    <div
-      class="absolute bottom-0 left-0 w-96 h-96 bg-secondary/10 blur-[100px] rounded-full -ml-48 -mb-48"
-    >
-    </div>
-    <div
-      class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center"
-    >
-      <div class="relative">
+      <div class="lg:col-span-6">
         <Image
           src={scholenLokaalWit}
           alt="Leeg klaslokaal met witte tafels en stoelen"
-          class="rounded-2xl shadow-2xl"
           widths={[480, 800, 1200]}
-          sizes="(min-width: 768px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          class="aspect-[3/2] w-full rounded-3xl object-cover"
         />
       </div>
-      <div>
-        <h2 class="font-headline-lg text-headline-lg mb-8 leading-tight">
-          Gestructureerde steun waar het telt.
-        </h2>
-        <div class="space-y-10">
-          <div class="flex gap-6">
-            <div
-              class="flex-shrink-0 w-12 h-12 rounded-full border border-primary-fixed-dim flex items-center justify-center font-label-md text-primary-fixed-dim"
-            >
-              01
-            </div>
-            <div>
-              <h3 class="font-headline-md text-headline-md text-body-lg mb-2">
-                Analyse van de huidige aanpak
-              </h3>
-              <p class="text-surface-variant font-body-md">
-                We kijken samen naar wat er al staat en waar de blinde vlekken zitten in de
-                signalering en begeleiding.
-              </p>
-            </div>
-          </div>
-          <div class="flex gap-6">
-            <div
-              class="flex-shrink-0 w-12 h-12 rounded-full border border-primary-fixed-dim flex items-center justify-center font-label-md text-primary-fixed-dim"
-            >
-              02
-            </div>
-            <div>
-              <h3 class="font-headline-md text-headline-md text-body-lg mb-2">
-                Implementatie van CoFun
-              </h3>
-              <p class="text-surface-variant font-body-md">
-                Onze specialisten begeleiden het team bij het inbedden van het programma in het
-                dagelijkse rooster.
-              </p>
-            </div>
-          </div>
-          <div class="flex gap-6">
-            <div
-              class="flex-shrink-0 w-12 h-12 rounded-full border border-primary-fixed-dim flex items-center justify-center font-label-md text-primary-fixed-dim"
-            >
-              03
-            </div>
-            <div>
-              <h3 class="font-headline-md text-headline-md text-body-lg mb-2">Duurzame Borging</h3>
-              <p class="text-surface-variant font-body-md">
-                Geen eenmalige training, maar doorlopende intervisie.
-              </p>
-            </div>
-          </div>
-        </div>
+    </div>
+
+    <div class="mt-16">
+      <h3 class="text-h3 font-display text-ink mb-2">Professionalisering van leerkrachten</h3>
+      <p class="text-body text-ink-soft mb-8 max-w-[65ch]">
+        Trainingen en workshops die direct toepasbaar zijn in de drukke dagelijkse praktijk. Geen
+        rapport voor in de la, maar materialen die u morgen in de klas gebruikt.
+      </p>
+      <ul class="grid gap-6 md:grid-cols-3">
+        {
+          skills.map((skill) => (
+            <li class="rounded-2xl border border-line bg-surface p-6">
+              <p class="text-h4 font-display text-ink mb-2">{skill.title}</p>
+              <p class="text-body text-ink-soft">{skill.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+
+  <!-- The plan (one plan instead of two) -->
+  <Section tone="white" labelledby="plan-titel">
+    <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo gaat het in drie stappen</h2>
+    <Steps steps={steps} />
+    <p class="text-small text-ink-muted mt-8">
+      [AANVULLEN: klopt dit verloop, en hoe lang duurt elke stap?]
+    </p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+      <Button href={directCta.href}>{directCta.label}</Button>
+      <p class="text-small text-ink-muted">
+        Vrijblijvend. U hoort binnen [AANVULLEN: reactietermijn] van ons.
+      </p>
+    </div>
+  </Section>
+
+  <!-- Success and stakes: the page's one deep band -->
+  <Section tone="dark" labelledby="succes-titel">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h2 id="succes-titel" class="text-h2 font-display mb-8">Wat het uw school oplevert</h2>
+        <ul class="space-y-4">
+          {
+            successes.map((success) => (
+              <li class="flex gap-4 text-body-lg">
+                <Icon name="check_circle" class="mt-1 text-[24px] text-primary-on-dark" />
+                {success}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="lg:col-span-5 lg:self-end">
+        <p class="text-body-lg text-on-dark-soft border-l-2 border-primary-on-dark pl-6">
+          Een leerling die alleen beziggehouden wordt, raakt uitgekeken. Onderpresteren wordt dan
+          een patroon, en uw team blijft zoeken naar wat werkt. [AANVULLEN: laten toetsen door de
+          begeleiders]
+        </p>
       </div>
     </div>
-  </section>
-  <!-- CTA Section -->
-  <section class="py-24 bg-surface px-margin-mobile md:px-margin-desktop">
-    <div
-      class="max-w-container-max mx-auto bg-primary text-white rounded-3xl p-12 md:p-20 relative overflow-hidden"
-    >
-      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
-        <div class="max-w-xl text-center md:text-left">
-          <h2 class="font-headline-lg text-headline-lg mb-6">
-            Klaar om de regie in de klas te herpakken?
-          </h2>
-          <p class="text-lg opacity-90 mb-0">
-            Neem vandaag nog contact op voor een vrijblijvend adviesgesprek over de mogelijkheden
-            voor uw school.
-          </p>
-        </div>
-        <div class="flex flex-col gap-4 w-full md:w-auto">
-          <a
-            href="/contact/?voor=scholen"
-            class="bg-white/10 backdrop-blur-sm border border-white/20 px-10 py-5 rounded-xl font-bold hover:bg-white/20 transition-all text-center"
-          >
-            Praat met een Expert
-          </a>
-        </div>
+  </Section>
+
+  <!-- The guide -->
+  <Section tone="canvas" labelledby="gids-titel">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5">
+        <h2 id="gids-titel" class="text-h2 font-display text-ink mb-5">Wie uw team begeleidt</h2>
+        <p class="text-body-lg text-ink-soft">
+          CoFun is gebaseerd op [AANVULLEN: onderbouwing met bron: onderzoek, auteur, jaar].
+        </p>
       </div>
-      <!-- Abstract graphic element -->
-      <div
-        class="absolute -right-20 -bottom-20 w-80 h-80 bg-primary-container rounded-full opacity-20 blur-3xl"
-      >
+      <div class="lg:col-span-7">
+        <GuideCard
+          name="[AANVULLEN: naam van de begeleider]"
+          role="[AANVULLEN: onderwijsachtergrond]"
+          background="[AANVULLEN: ervaring met scholen en hoogbegaafde leerlingen, en een school die met CoFun werkt, met toestemming]"
+          ctaHref={directCta.href}
+          ctaLabel={directCta.label}
+        />
       </div>
     </div>
-  </section>
+  </Section>
+
+  <Section tone="white" width="narrow" labelledby="faq-titel">
+    <h2 id="faq-titel" class="text-h2 font-display text-ink mb-8">Vragen van scholen</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <CtaPanel
+    title="Elke leerling laten groeien, ook de snelle denker"
+    text="Plan een vrijblijvend adviesgesprek. We bespreken welke leerlingen u ziet en wat u al doet."
+    primary={directCta}
+  />
 </BaseLayout>
