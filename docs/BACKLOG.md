@@ -109,7 +109,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   constant while scrolling; axe reports no header issues.
 
 ### R-04 Real contact details, legal pages, footer
-- [ ] Priority: highest · Effort: M · Needs owner: O-02, O-03 · Files:
+- [x] Priority: highest · Effort: M · Needs owner: O-02, O-03 · Files:
   `src/components/Footer.astro`, `src/pages/index.astro:189`,
   `src/pages/voor-sportverenigingen.astro:185`, new `src/pages/privacy.astro`,
   `src/pages/voorwaarden.astro`
@@ -119,6 +119,10 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   the footer links pointing at them. Make the e-mail address a `mailto:` link that wraps
   (`break-all`).
 - Done when: no `href="#"` in the build; privacy page exists and is linked from the form.
+- *Done 2026-09-24: phone links and social icons removed, e-mail is a wrapping `mailto:`,
+  `/privacy` and `/voorwaarden` exist as marked drafts with `[AANVULLEN]` (O-02/O-03 still
+  open). Footer headings became `<p>` and the copyright line lost `opacity-60` (both axe
+  findings from F-02) because the new pages would otherwise inherit them.*
 
 ### R-05 Remove unverified claims and testimonial
 - [ ] Priority: highest · Effort: S · Needs owner: O-01 · Files: `index.astro:102-125`,
