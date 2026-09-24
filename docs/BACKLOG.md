@@ -513,8 +513,13 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
   `[AANVULLEN]`; `.htaccess` now serves `.mp4` and `.vtt` with the right type.*
 
 ### G-04 Launch communication
-- [ ] Effort: S · Depends on: Sprint 3 live · Skill: `linkedin-post-leverager`
+- [x] Effort: S · Depends on: Sprint 3 live · Skill: `linkedin-post-leverager`
 - Two or three LinkedIn posts announcing the new site and the first article.
+- *Done 2026-09-24 with `linkedin-post-leverager` (SHARE, PEP, 4R): three posts (site launch,
+  the onderpresteren article, the parents' checklist), each as a company-page and a founder
+  version, in `docs/linkedin/LINKEDIN-POSTS.md`. Post only after the site is live without
+  placeholders, the article is published (with the articles it links to), and the checklist
+  has been checked by the begeleiders.*
 
 ### G-05 Performance check
 - [ ] Effort: S · Depends on: Sprint 2 and 4 live
