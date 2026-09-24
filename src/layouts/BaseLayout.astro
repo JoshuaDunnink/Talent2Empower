@@ -4,17 +4,44 @@ import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
 interface Props {
+  /** Page title without the brand; the layout appends " | Talent2Empower" once. */
   title: string;
   description?: string;
   /** Keep this page out of search results (e.g. thank-you pages). */
   noindex?: boolean;
+  /** Share image, absolute path from the site root (1200x630). */
+  image?: string;
+  /** Extra JSON-LD objects for this page (for example FAQPage). */
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
   title,
-  description = 'Talent2Empower - Ondersteuning voor ouders, scholen en sportverenigingen.',
+  description = 'Begeleiding voor hoogbegaafde en sensitieve kinderen, en programma’s voor hun ouders, scholen en sportverenigingen.',
   noindex = false,
+  image = '/og-default.png',
+  jsonLd = [],
 } = Astro.props;
+
+const siteName = 'Talent2Empower';
+const fullTitle = `${title} | ${siteName}`;
+// Pages are built as folders (/voor-ouders/index.html), so the canonical URL ends in a slash.
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: siteName,
+  url: new URL('/', Astro.site).href,
+  email: 'info@talent2empower.nl',
+  description:
+    'Begeleiding voor hoogbegaafde en sensitieve kinderen, en programma’s voor hun ouders, scholen en sportverenigingen.',
+  areaServed: 'NL',
+};
+// Escape '<' so no string in the data can close the script element.
+const structuredData = JSON.stringify([organization, ...jsonLd]).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -22,15 +49,32 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="generator" content={Astro.generator} />
-    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
     <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
       rel="stylesheet"
     />
-    <title>{title} | Talent2Empower</title>
+    <script type="application/ld+json" set:html={structuredData} />
   </head>
   <body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
     <a href="#main-content" class="skip-link">Naar de inhoud</a>

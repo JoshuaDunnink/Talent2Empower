@@ -32,3 +32,6 @@
 </IfModule>
 
 Options -Indexes
+
+# House-style 404 page built from src/pages/404.astro
+ErrorDocument 404 /404.html

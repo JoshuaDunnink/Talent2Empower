@@ -192,7 +192,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
 ## Sprint 2: technical foundation
 
 ### F-01 SEO basics
-- [ ] Effort: M · Files: `astro.config.mjs`, `src/layouts/BaseLayout.astro`, `public/robots.txt`,
+- [x] Effort: M · Files: `astro.config.mjs`, `src/layouts/BaseLayout.astro`, `public/robots.txt`,
   all pages
 - Add `@astrojs/sitemap`; `robots.txt` pointing at the sitemap; `<link rel="canonical">`;
   Open Graph and Twitter tags with a default share image (`public/og-default.png`, 1200×630);
@@ -205,6 +205,12 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
 - Add a `404.astro` in the house style.
 - Done when: `dist/sitemap-index.xml` exists, every page has canonical + OG, a social share
   preview shows title and image.
+- *Done 2026-09-24: `@astrojs/sitemap` (thank-you pages excluded), `robots.txt`, canonical
+  (not on noindex pages), OG/Twitter tags with `public/og-default.png` (1200×630, rendered
+  from brand colours and the site's own line), `Organization` JSON-LD with a `jsonLd` prop for
+  page schema (FAQPage follows with the FAQ component), titles ≤ 60 and descriptions ≤ 155,
+  `404.astro` + `ErrorDocument` in `.htaccess`. Internal links now end in `/` so Apache does
+  not redirect every click. No `LocalBusiness`: there is no confirmed address (O-02).*
 
 ### F-02 Accessibility fixes
 - [ ] Effort: M · Files: all pages, `Footer.astro`, `global.css`

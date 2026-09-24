@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -14,6 +15,12 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  integrations: [
+    sitemap({
+      // Thank-you pages are noindex and have no place in the sitemap.
+      filter: (page) => !page.includes('/bedankt/'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

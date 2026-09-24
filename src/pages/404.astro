@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const destinations = [
+  { href: '/voor-ouders/', label: 'Voor ouders' },
+  { href: '/voor-scholen/', label: 'Voor scholen' },
+  { href: '/voor-sportverenigingen/', label: 'Voor sportverenigingen' },
+  { href: '/contact/', label: 'Contact' },
+];
+---
+
+<BaseLayout
+  title="Pagina niet gevonden"
+  description="Deze pagina bestaat niet (meer). Kies hieronder waar u naartoe wilt."
+  noindex
+>
+  <section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-bright">
+    <div class="max-w-2xl mx-auto">
+      <p class="text-primary font-bold mb-4">Foutcode 404</p>
+      <h1 class="font-headline-md text-3xl md:text-5xl font-bold text-on-background mb-6">
+        Deze pagina bestaat niet (meer)
+      </h1>
+      <p class="text-body-lg text-on-surface-variant mb-10">
+        Misschien is de link verouderd of zit er een typefout in het adres. Kies hieronder waar u
+        naartoe wilt, of ga terug naar de homepage.
+      </p>
+      <ul class="grid sm:grid-cols-2 gap-4 mb-10">
+        {
+          destinations.map((item) => (
+            <li>
+              <a
+                class="block p-5 rounded-xl border border-outline-variant bg-white font-bold text-primary hover:border-primary transition-colors"
+                href={item.href}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        class="inline-flex items-center justify-center px-8 py-4 rounded-lg bg-secondary text-on-secondary font-bold hover:bg-secondary-container transition-colors"
+        href="/">Naar de homepage</a
+      >
+    </div>
+  </section>
+</BaseLayout>
