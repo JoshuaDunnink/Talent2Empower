@@ -30,7 +30,7 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-headline-lg);
+    font-family: var(--font-display);
     /* Long Dutch compounds ("talentontwikkeling") must never run off a phone screen */
     overflow-wrap: break-word;
     hyphens: auto;
@@ -39,48 +39,6 @@
 }
 
 /* ── Component helpers (intentionally unlayered so they reliably apply) ──── */
-/* Home + scholen hero: left-to-right gradient so text stays legible on the left */
-.hero-gradient {
-  background: linear-gradient(
-    to right,
-    rgba(19, 33, 29, 0.75) 0%,
-    rgba(19, 33, 29, 0.3) 60%,
-    rgba(19, 33, 29, 0) 100%
-  );
-}
-
-/* Sportverenigingen hero: top-to-bottom dark overlay for the full-bleed athlete image */
-.hero-gradient-sports {
-  background: linear-gradient(rgba(19, 33, 29, 0.6), rgba(19, 33, 29, 0.88));
-}
-
-.kinetic-energy-gradient {
-  background: linear-gradient(135deg, rgba(0, 107, 91, 0.05) 0%, rgba(163, 56, 0, 0.05) 100%);
-}
-
-/* Bento card hover lift */
-.bento-card {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.bento-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -10px rgba(0, 107, 91, 0.12);
-}
-
-.ambient-shadow {
-  box-shadow: 0 20px 40px rgba(0, 107, 91, 0.06);
-}
-
-/* Small card hover lift */
-.card-hover {
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-.card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px rgba(0, 107, 91, 0.1);
-}
 
 /* Long-form legal text (privacy, voorwaarden) */
 .legal {

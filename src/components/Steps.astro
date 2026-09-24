@@ -23,14 +23,14 @@ const cols = steps.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-col
       <li class="flex flex-col gap-3">
         <span
           class:list={[
-            'inline-flex h-10 w-10 items-center justify-center rounded-full font-headline-md text-lg font-bold',
+            'inline-flex h-10 w-10 items-center justify-center rounded-full font-display text-lg font-bold',
             onDark ? 'bg-white text-primary-strong' : 'bg-primary text-white',
           ]}
           aria-hidden="true"
         >
           {index + 1}
         </span>
-        <Heading class:list={['text-h3 font-headline-md', onDark ? 'text-white' : 'text-ink']}>
+        <Heading class:list={['text-h3 font-display', onDark ? 'text-white' : 'text-ink']}>
           {step.title}
         </Heading>
         <p class:list={['text-body max-w-[42ch]', onDark ? 'text-white/85' : 'text-ink-soft']}>

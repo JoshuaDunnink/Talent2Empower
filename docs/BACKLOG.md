@@ -422,10 +422,14 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
   page has moved.*
 
 ### D-03 Typography and colour pass
-- [ ] Effort: M · Depends on: D-01, F-03
+- [x] Effort: M · Depends on: D-01, F-03
 - Remove the mono/caps eyebrow pattern, Title Case and faux italic/bold; one H1 scale
   (≈56/36px); stats and step numbers readable; at most one dark band per page in deep teal;
   contrast re-checked.
+- *Done 2026-09-24: with every page rebuilt (M-02..M-08) the legacy token aliases, font
+  aliases and Stitch helper classes are deleted. No mono, no uppercase labels, no Title Case,
+  one H1 token, at most one deep-teal band per page (checked per page), axe 0 violations.
+  Order note: done before M-09, since M-09 only touches copy.*
 
 ### D-04 Motion and interaction
 - [ ] Effort: S · Depends on: D-02

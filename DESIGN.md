@@ -194,10 +194,10 @@ Don't:
   hover lifts, blur blobs, scroll reveal, fake stats, testimonials without consent, stock
   photos of children, logos of organisations that are not clients.
 
-## 11. Legacy aliases
+## 11. Token hygiene
 
-`theme.css` still maps the old Stitch/Material token names (`surface-container-low`,
-`on-surface-variant`, `primary-fixed`, `headline-md`, …) onto this palette and scale so the
-pages render correctly while they are being moved to the components. Ticket D-02 moves the
-pages to the semantic names above and deletes the alias block. New code uses only the names
-in sections 2–4.
+The Stitch/Material token names (`surface-container-low`, `on-surface-variant`,
+`primary-fixed`, `headline-md`, …) and the old helper classes (`bento-card`, `card-hover`,
+`hero-gradient`) were removed in D-03. Only the names in sections 2–4 exist; a class that
+refers to anything else does nothing, so check the build when you copy markup from an old
+branch.
