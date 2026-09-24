@@ -360,10 +360,13 @@ Use the skills: `storybrand-adviseur` (templates), `copy-coach-assistent` and
   content from the owner (O-05, O-07); `contact.php` takes a new `DOWNLOADS` entry for each.*
 
 ### M-07 Over ons rewrite
-- [ ] Effort: M · Depends on: O-06 · Files: `src/pages/over-ons.astro`
+- [x] Effort: M · Depends on: O-06 · Files: `src/pages/over-ons.astro`
 - "Over ons" template: why Talent2Empower exists, who the begeleiders are (name, photo,
   training), empathy, values (rewritten as promises to the reader), a CTA. Replace the
   illustration.
+- *Done 2026-09-24 as far as O-06 allows: "over ons" template (empathy, why we exist, the
+  people, promises, process, CTA); the founding story and the begeleiders are `[AANVULLEN]`.
+  The three values became promises to the reader; the illustration is gone.*
 
 ### M-08 Contact page copy
 - [ ] Effort: S · Depends on: R-01, O-02 · Files: `src/pages/contact.astro`
