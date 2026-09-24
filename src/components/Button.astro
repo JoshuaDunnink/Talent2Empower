@@ -39,7 +39,7 @@ const variants = {
     'min-h-12 rounded-lg px-6 py-3 border-2 border-primary text-primary hover:bg-primary-wash text-base md:text-[17px]',
   'on-dark':
     'min-h-12 rounded-lg px-6 py-3 bg-white text-primary-strong hover:bg-primary-wash text-base md:text-[17px]',
-  link: 'text-primary underline decoration-2 underline-offset-4 decoration-primary/30 hover:decoration-primary',
+  link: 'min-h-11 text-primary underline decoration-2 underline-offset-4 decoration-primary/30 hover:decoration-primary',
 };
 const classes = [base, variants[variant], block && 'w-full', className];
 const trailingIcon = icon ?? (variant === 'link' ? 'arrow_forward' : undefined);

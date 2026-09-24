@@ -27,7 +27,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <p class="text-label text-primary-on-dark">E-mail</p>
                 <p class="text-body-lg font-semibold">
                   <a
-                    class="break-all underline underline-offset-4"
+                    class="inline-block break-all py-1 underline underline-offset-4"
                     href="mailto:info@talent2empower.nl">info@talent2empower.nl</a
                   >
                 </p>
@@ -45,7 +45,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </ul>
 
           <h2 class="text-h3 font-display mt-12 mb-5">Wat gebeurt er na uw bericht?</h2>
-          <ol class="space-y-4 text-body text-on-dark-soft">
+          <ol role="list" class="space-y-4 text-body text-on-dark-soft">
             <li class="flex gap-3">
               <span class="font-display font-bold text-primary-on-dark" aria-hidden="true">1</span>
               We lezen uw bericht en kijken wat er speelt.
@@ -68,7 +68,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           class="min-w-0 rounded-3xl border border-line bg-surface p-6 shadow-soft sm:p-10 lg:col-span-7 lg:p-12"
         >
           <form id="formulier" class="space-y-8" method="post" action="/contact.php" data-form>
-            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+            <p class="form-status" role="status" aria-live="polite" tabindex="-1" data-form-status>
+            </p>
 
             <div class="grid sm:grid-cols-2 gap-8">
               <div class="space-y-2 min-w-0">
@@ -138,7 +139,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 class="form-field"
                 id="bericht"
                 name="bericht"
-                placeholder="Wat speelt er bij uw kind, uw klas of uw club?"
+                placeholder="Bijvoorbeeld: mijn dochter van 9 verveelt zich in de klas en wil niet meer naar school."
                 rows="5"
                 maxlength="5000"
                 required
@@ -152,7 +153,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
 
             <div class="space-y-2">
-              <div class="flex items-start gap-3">
+              <label
+                class="flex min-h-11 cursor-pointer items-start gap-3 text-body text-ink-soft"
+                for="toestemming"
+              >
                 <input
                   class="form-check"
                   id="toestemming"
@@ -163,11 +167,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   aria-describedby="toestemming-fout"
                   data-message="Geef toestemming om uw bericht te kunnen versturen."
                 />
-                <label class="text-body text-ink-soft" for="toestemming">
+                <span>
                   Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in de{' '}
-                  <a class="text-primary underline" href="/privacy/">privacyverklaring</a>.
-                </label>
-              </div>
+                  <a class="text-primary underline" href="/privacy/" target="_blank" rel="noopener"
+                    >privacyverklaring (opent in een nieuw tabblad)</a
+                  >.
+                </span>
+              </label>
               <p class="form-error" id="toestemming-fout"></p>
             </div>
 

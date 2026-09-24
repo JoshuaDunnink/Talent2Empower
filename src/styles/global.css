@@ -19,6 +19,17 @@
   body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* A word longer than the line ("beroepsaansprakelijkheidsverzekering") wraps instead of
+       overflowing on a phone. */
+    overflow-wrap: break-word;
+  }
+
+  a,
+  button,
+  summary,
+  label {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Sensible default heading font so any heading without an explicit
@@ -73,6 +84,14 @@
 .legal a {
   color: var(--color-primary);
   text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal a:hover {
+  text-decoration-thickness: 2px;
+}
+.legal p,
+.legal li {
+  hyphens: auto;
 }
 .legal-meta {
   color: var(--color-ink-muted);

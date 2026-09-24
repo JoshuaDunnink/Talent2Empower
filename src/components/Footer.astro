@@ -10,21 +10,21 @@ const navigation = [
   { href: '/contact/', label: 'Contact' },
 ];
 const linkClass =
-  'text-on-dark-soft underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white';
+  'inline-block py-2 text-on-dark-soft underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white';
 ---
 
 <footer class="bg-primary-strong text-white">
   <div class="mx-auto max-w-container-max px-margin-mobile py-16 md:px-margin-desktop md:py-20">
     <div class="grid gap-12 md:grid-cols-12">
       <div class="md:col-span-5">
-        <p class="font-display text-h3 font-bold mb-4">Talent2Empower</p>
+        <p class="font-display text-h3 font-bold mb-4" translate="no">Talent2Empower</p>
         <p class="text-body text-on-dark-soft max-w-[40ch]">
           Begeleiding voor hoogbegaafde en sensitieve kinderen – thuis, in de klas en op de club.
         </p>
       </div>
       <nav class="md:col-span-3" aria-label="Voettekst">
         <p class="text-label text-primary-on-dark mb-4">Navigatie</p>
-        <ul class="space-y-3">
+        <ul class="space-y-1">
           {
             navigation.map((item) => (
               <li>
@@ -38,7 +38,7 @@ const linkClass =
       </nav>
       <div class="md:col-span-4">
         <p class="text-label text-primary-on-dark mb-4">Contact</p>
-        <ul class="space-y-3">
+        <ul class="space-y-1">
           <li class="flex items-center gap-3">
             <Icon name="mail" class="text-[20px] text-primary-on-dark" />
             <a class:list={[linkClass, 'break-all']} href="mailto:info@talent2empower.nl"

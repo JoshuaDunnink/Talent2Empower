@@ -454,12 +454,22 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
 - [ ] Effort: M · Needs owner: O-08 · Depends on: R-06
 - Replace the interim neutral images with the real photos; add the guide card with a real
   begeleider on every audience page; a real photo of who answers on `/contact`.
+- *Open 2026-09-24: needs real photos (O-06/O-08). The guide card and image slots are ready;
+  the copy gate also suggests adults in real situations per audience (a parent with a coach,
+  teachers together, a trainer at a club) instead of empty rooms.*
 
 ### D-06 Design review
-- [ ] Effort: S · Depends on: D-02..D-05
+- [x] Effort: S · Depends on: D-02..D-05
 - Run `web-design-guidelines` on `src/` and `redesign-existing-projects`' checklist on the
   build; screenshots at 360/390/768/1440; fix findings; update `DESIGN.md` with anything
   learned.
+- *Done 2026-09-24: `web-design-guidelines` review of `src/` (review agent, rules fetched from
+  vercel-labs) plus the redesign checklist; screenshots at 360/390/768/1440. Fixed: header nav
+  overflowed between 768 and ~850px (desktop nav now from `lg`), menu toggle after the nav in
+  the DOM, sub-44px targets, consent hit area, form pending state and draft restore, status
+  focus, list semantics, body-text overflow of long compounds, FAQ anchors, theme-color, file
+  size on the PDF link. Learnings in `DESIGN.md` §7. Left for later: a metric-matched font
+  fallback against the small layout shift when Epilogue loads (G-05).*
 
 ---
 

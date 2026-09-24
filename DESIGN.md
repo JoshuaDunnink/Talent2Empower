@@ -149,6 +149,20 @@ Dial 3: nothing moves on its own.
 - axe (WCAG 2.1 AA + best practice) must report 0 violations on every page, at 390 and
   1440px.
 
+### Learned in the design review (D-06)
+
+- The desktop nav needs about 850px: it shows from `lg` (1024px); below that the menu button
+  opens the panel. The button sits before the nav in the DOM so Tab goes into the open menu.
+- Every tap target is at least 44px high, text links included (`Button variant="link"`,
+  footer links, breadcrumbs, the wordmark).
+- A checkbox and its text form one `<label>`; links inside a form label open in a new tab
+  and say so, so a half-filled form is never lost.
+- Forms show a pending state on submit, keep what was typed after a server-side rejection
+  (session storage) and move focus to the status message.
+- Headings never hyphenate automatically; long-form text (legal pages, articles) does, and the
+  body breaks words that are longer than the line.
+- Ordered lists without markers get `role="list"` (Safari drops the list semantics).
+
 ## 8. Imagery
 
 - Real photography first: begeleiders, real sessions, real classrooms and clubs, with consent

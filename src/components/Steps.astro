@@ -17,7 +17,7 @@ const Heading = `h${headingLevel}` as 'h3' | 'h4';
 const cols = steps.length === 4 ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3';
 ---
 
-<ol class:list={['grid gap-8 md:gap-10', cols]}>
+<ol role="list" class:list={['grid gap-8 md:gap-10', cols]}>
   {
     steps.map((step, index) => (
       <li class="flex flex-col gap-3">

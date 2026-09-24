@@ -53,7 +53,8 @@ const contents = [
             Vul uw naam en e-mailadres in. Op de volgende pagina downloadt u de checklist direct.
           </p>
           <form id="formulier" class="space-y-6" method="post" action="/contact.php" data-form>
-            <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+            <p class="form-status" role="status" aria-live="polite" tabindex="-1" data-form-status>
+            </p>
             <input type="hidden" name="download" value="checklist-ouders" />
 
             <div class="space-y-2">
@@ -92,7 +93,10 @@ const contents = [
             </div>
 
             <div class="space-y-2">
-              <div class="flex items-start gap-3">
+              <label
+                class="flex min-h-11 cursor-pointer items-start gap-3 text-body text-ink-soft"
+                for="toestemming"
+              >
                 <input
                   class="form-check"
                   id="toestemming"
@@ -103,11 +107,13 @@ const contents = [
                   aria-describedby="toestemming-fout"
                   data-message="Geef toestemming om de checklist te ontvangen."
                 />
-                <label class="text-body text-ink-soft" for="toestemming">
+                <span>
                   Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in de{' '}
-                  <a class="text-primary underline" href="/privacy/">privacyverklaring</a>.
-                </label>
-              </div>
+                  <a class="text-primary underline" href="/privacy/" target="_blank" rel="noopener"
+                    >privacyverklaring (opent in een nieuw tabblad)</a
+                  >.
+                </span>
+              </label>
               <p class="form-error" id="toestemming-fout"></p>
             </div>
 

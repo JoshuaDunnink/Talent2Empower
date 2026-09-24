@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+
 const currentPath = Astro.url.pathname.replace(/\/$/, '');
 
 const navItems = [
@@ -11,15 +12,39 @@ const navItems = [
 const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-canvas/95 backdrop-blur-md border-b border-line">
+<header class="fixed top-0 left-0 right-0 z-50 bg-canvas border-b border-line">
   <div
     class="relative flex justify-between items-center gap-4 w-full h-header px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
   >
-    <a class="font-display text-xl sm:text-2xl font-bold text-primary shrink-0" href="/"
-      >Talent2Empower</a
+    <a
+      class="order-1 inline-flex min-h-11 items-center font-display text-xl sm:text-2xl font-bold text-primary shrink-0"
+      href="/"
+      translate="no">Talent2Empower</a
     >
 
-    <nav id="nav-menu" class="nav-menu" aria-label="Hoofdmenu" data-nav>
+    <!-- The menu button comes before the nav in the DOM, so Tab moves from the button into the
+         opened menu. On desktop the nav is placed in the middle with `order`. -->
+    <div class="order-3 flex items-center gap-2 sm:gap-4">
+      <a
+        href="/contact/"
+        class="max-[359px]:hidden inline-flex min-h-11 items-center rounded-lg border-2 border-primary px-4 sm:px-5 font-semibold text-primary transition-colors duration-150 hover:bg-primary-wash"
+      >
+        Contact
+      </a>
+      <button
+        id="menu-toggle"
+        class="lg:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-lg text-primary transition-colors duration-150 hover:bg-primary-wash"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="menu-icon-open"><Icon name="menu" class="text-[28px]" /></span>
+        <span class="menu-icon-close"><Icon name="close" class="text-[28px]" /></span>
+      </button>
+    </div>
+
+    <nav id="nav-menu" class="nav-menu order-2" aria-label="Hoofdmenu" data-nav>
       <ul class="nav-list">
         {
           navItems.map((item) => (
@@ -34,7 +59,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
             </li>
           ))
         }
-        <li class="md:hidden">
+        <li class="lg:hidden">
           <a
             href="/contact/"
             class:list={['nav-link', isCurrent('/contact/') && 'is-current']}
@@ -45,26 +70,6 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
         </li>
       </ul>
     </nav>
-
-    <div class="flex items-center gap-2 sm:gap-4">
-      <a
-        href="/contact/"
-        class="max-[359px]:hidden inline-flex min-h-11 items-center rounded-lg border-2 border-primary px-4 sm:px-5 font-semibold text-primary transition-colors duration-150 hover:bg-primary-wash"
-      >
-        Contact
-      </a>
-      <button
-        id="menu-toggle"
-        class="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-lg text-primary"
-        type="button"
-        aria-label="Menu"
-        aria-expanded="false"
-        aria-controls="nav-menu"
-      >
-        <span class="menu-icon-open"><Icon name="menu" class="text-[28px]" /></span>
-        <span class="menu-icon-close"><Icon name="close" class="text-[28px]" /></span>
-      </button>
-    </div>
   </div>
 </header>
 
@@ -94,7 +99,7 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
       if (isOpen() && !menu.contains(target) && !toggle.contains(target)) setOpen(false);
     });
     // Leaving the mobile breakpoint resets the menu so it never stays open behind the desktop nav.
-    window.matchMedia('(min-width: 768px)').addEventListener('change', () => setOpen(false));
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', () => setOpen(false));
   }
 </script>
 
@@ -102,20 +107,23 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
   .nav-list {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.75rem;
   }
   .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     color: var(--color-ink-soft);
     transition: color 150ms ease;
   }
   .nav-link:hover {
     color: var(--color-primary);
   }
+  /* An inset line instead of a border, so the active item stays on the same baseline */
   .nav-link.is-current {
     color: var(--color-primary);
     font-weight: 700;
-    border-bottom: 2px solid var(--color-primary);
-    padding-bottom: 0.25rem;
+    box-shadow: inset 0 -2px 0 var(--color-primary);
   }
   .menu-icon-close,
   [aria-expanded='true'] .menu-icon-open {
@@ -125,8 +133,8 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
     display: inline;
   }
 
-  /* Below md the nav is a disclosure panel under the header */
-  @media (max-width: 767.98px) {
+  /* Below lg the nav is a disclosure panel under the header */
+  @media (max-width: 1023.98px) {
     .nav-menu {
       display: none;
       position: absolute;
@@ -147,14 +155,13 @@ const isCurrent = (href: string) => currentPath === href.replace(/\/$/, '');
       gap: 0;
     }
     .nav-link {
-      display: block;
-      padding: 0.875rem 0;
+      display: flex;
+      padding: 0.625rem 0;
       font-size: 1.125rem;
       border-bottom: 1px solid var(--color-line-soft);
     }
     .nav-link.is-current {
-      border-bottom: 1px solid var(--color-line-soft);
-      padding-bottom: 0.875rem;
+      box-shadow: none;
     }
   }
 </style>
