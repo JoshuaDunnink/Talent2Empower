@@ -29,6 +29,8 @@ What the design must do, in order:
 
 One brand colour in roles, one action colour, one neutral family tinted towards teal. No neon,
 no violet, no lavender, no dark mode. Contrast values are against white unless noted.
+The table shows the default (begeleiding) theme; watersport and fotografie swap the `primary`
+family for their own accent (section 12), while header and footer keep the brand teal.
 
 | Role             | Token                           | Hex       | Contrast              | Use                                                                       |
 | ---------------- | ------------------------------- | --------- | --------------------- | ------------------------------------------------------------------------- |
@@ -167,8 +169,12 @@ Dial 3: nothing moves on its own.
 
 - Real photography first: begeleiders, real sessions, real classrooms and clubs, with consent
   (D-05). Until then: licensed stock without children, logos or text (`src/assets/LICENSES.md`).
-- Self-hosted through `astro:assets` (`<Image>`): WebP, `srcset`, width/height; hero images
-  eager with `fetchpriority="high"`, everything else lazy.
+- Self-hosted through `astro:assets` (`<Image>`, `<Picture>` or `Img`): AVIF/WebP, `srcset`,
+  width/height; hero images eager with `fetchpriority="high"`, everything else lazy.
+- Portfolio photos (turnfotografie) come from the photo pipeline (`npm run photos`): 640 to
+  2400px in AVIF and WebP with a watermark, alt text from `src/data/fotografie-alt.json`.
+  A photo in which a minor is recognisable is published only with written consent of a
+  parent, and never in a hero or on the home page.
 - No AI-generated people, no baked-in text, no third-party logos, no hover-only colour effects.
 - Photos get `rounded-2xl` or `rounded-3xl`; no overlaid pills, badges or captions.
 
@@ -176,21 +182,23 @@ Dial 3: nothing moves on its own.
 
 All in `src/components/`. Pages compose these; they do not restyle them.
 
-| Component   | What it is                                                  | Key rules                                                                                                                                                                                                         |
-| ----------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Button`    | `<a>` with `href`, else `<button>`                          | Variants `primary` (orange, direct CTA only), `secondary` (2px teal outline), `on-dark` (white fill on the deep band), `link` (underlined text + arrow). 48px min height, 12×24 padding, 8px radius, 16–17px/600. |
-| `Section`   | `<section>` + container + rhythm                            | Tones `canvas`, `white`, `tint`, `dark` (max one per page); `width="narrow"` for text; `compact` for a band under the hero.                                                                                       |
-| `PageHero`  | Split hero: text left (7/12), photo right (5/12)            | Max four text elements: optional eyebrow, H1, lead, CTAs (one direct + one secondary). Photo 4:5 on desktop, 4:3 on phones, below the text.                                                                       |
-| `Eyebrow`   | Sentence-case label                                         | Teal (`primary-on-dark` on dark); at most one per three sections.                                                                                                                                                 |
-| `Card`      | Rounded 16px box                                            | Tones `white` (hairline), `tint`, `teal`; `raised` adds `shadow-soft`. Use only when the box groups something to compare or click.                                                                                |
-| `Steps`     | Ordered plan, 3 or 4 steps                                  | Meaningful labels ("Kennismaken", "Plan op maat", "Begeleiding"), never "Stap 01"; numbers in 40px circles.                                                                                                       |
-| `Faq`       | `details`/`summary` rows                                    | Question 18/600 ink, teal chevron, 1px `line` rules; emits FAQPage JSON-LD for answered items only (no `[AANVULLEN]` in structured data).                                                                         |
-| `GuideCard` | The guide as a person                                       | Portrait (round, 112px), name, role, background, direct CTA; neutral avatar placeholder until O-06.                                                                                                               |
-| `CtaPanel`  | Closing CTA                                                 | Wash panel, 24px radius; direct CTA (orange) plus optional transitional CTA (secondary).                                                                                                                          |
-| `Icon`      | Inline SVG, Material Symbols outlined                       | Build-time only, `aria-hidden`, sized by `text-*` (default 24px).                                                                                                                                                 |
-| Form fields | `.form-field`, `.form-label`, `.form-error` in `global.css` | Label above, error below, 56px high, 1px `line-strong` border, 2px teal on focus, errors in `error` with `aria-invalid`.                                                                                          |
-| `Header`    | Fixed, 72px                                                 | Wordmark, nav, Contact button; disclosure menu below `md`.                                                                                                                                                        |
-| `Footer`    | Deep teal                                                   | Three columns: about, navigation, contact; legal links; no social icons until real profiles exist.                                                                                                                |
+| Component   | What it is                                                  | Key rules                                                                                                                                                                                                                                         |
+| ----------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`    | `<a>` with `href`, else `<button>`                          | Variants `primary` (orange, direct CTA only), `secondary` (2px teal outline), `on-dark` (white fill on the deep band), `link` (underlined text + arrow). 48px min height, 12×24 padding, 8px radius, 16–17px/600.                                 |
+| `Section`   | `<section>` + container + rhythm                            | Tones `canvas`, `white`, `tint`, `dark` (max one per page); `width="narrow"` for text; `compact` for a band under the hero.                                                                                                                       |
+| `PageHero`  | Hero in three variants (section 12)                         | `split` (text 7/12, photo 5/12), `fullbleed` (photo behind, scrim in the theme colour, white text) or `gallery` (text 5/12, mosaic of up to three photos). Max four text elements: optional eyebrow, H1, lead, CTAs (one direct + one secondary). |
+| `Eyebrow`   | Sentence-case label                                         | Teal (`primary-on-dark` on dark); at most one per three sections.                                                                                                                                                                                 |
+| `Card`      | Rounded 16px box                                            | Tones `white` (hairline), `tint`, `teal`; `raised` adds `shadow-soft`. Use only when the box groups something to compare or click.                                                                                                                |
+| `Steps`     | Ordered plan, 3 or 4 steps                                  | Meaningful labels ("Kennismaken", "Plan op maat", "Begeleiding"), never "Stap 01"; numbers in 40px circles.                                                                                                                                       |
+| `Faq`       | `details`/`summary` rows                                    | Question 18/600 ink, teal chevron, 1px `line` rules; emits FAQPage JSON-LD for answered items only (no `[AANVULLEN]` in structured data).                                                                                                         |
+| `GuideCard` | The guide as a person                                       | Portrait (round, 112px), name, role, background, direct CTA; neutral avatar placeholder until O-06.                                                                                                                                               |
+| `CtaPanel`  | Closing CTA                                                 | Wash panel, 24px radius; direct CTA (orange) plus optional transitional CTA (secondary).                                                                                                                                                          |
+| `Icon`      | Inline SVG, Material Symbols outlined                       | Build-time only, `aria-hidden`, sized by `text-*` (default 24px).                                                                                                                                                                                 |
+| `Img`       | One image tag for imported and public images                | Imported: `<Picture>` with AVIF + WebP. Public (photo pipeline): `<img>` with the pipeline's AVIF/WebP srcsets. `class` styles the `<picture>` (the grid item), `imgClass` the image.                                                             |
+| `PhotoGrid` | Portfolio grid with lightbox                                | Links to the full photo (works without JS); with JS a native `<dialog>` with previous/next, arrow keys and Escape; focus returns to the photo. No autoplay carousels.                                                                             |
+| Form fields | `.form-field`, `.form-label`, `.form-error` in `global.css` | Label above, error below, 56px high, 1px `line-strong` border, 2px teal on focus, errors in `error` with `aria-invalid`.                                                                                                                          |
+| `Header`    | Fixed, 72px, brand colours                                  | Wordmark, one menu item per offering from `src/data/offerings.ts` (Begeleiding opens a submenu with its audiences), Over ons, Contact button; disclosure menu below `lg`. Escape closes the submenu first, then the menu.                         |
+| `Footer`    | Deep brand teal                                             | Brand and e-mail, Begeleiding with its audiences, the other offerings, Talent2Empower (over ons, kennisbank, contact); legal links; no social icons until real profiles exist.                                                                    |
 
 ## 10. Do and don't
 
@@ -215,3 +223,45 @@ The Stitch/Material token names (`surface-container-low`, `on-surface-variant`,
 `hero-gradient`) were removed in D-03. Only the names in sections 2–4 exist; a class that
 refers to anything else does nothing, so check the build when you copy markup from an old
 branch.
+
+## 12. Offerings and themes
+
+Talent2Empower is the umbrella for three offerings: begeleiding (hoogbegaafde en sensitieve
+kinderen, with their ouders, scholen and sportverenigingen), watersport (windsurf- en
+wingfoillessen) and turnfotografie. One site, one design system; each offering gets its own
+accent colour and hero variant, nothing else.
+
+**What stays the same everywhere:** type, spacing, radii, components, neutrals, the orange
+action colour, and the brand colours of the header and footer (`brand`, `brand-strong`,
+`brand-on-dark`, `brand-wash`). They make it one site.
+
+**What changes per offering:** only the `primary` family (`primary`, `primary-strong`,
+`primary-wash`, `primary-wash-strong`, `primary-on-dark`, `surface-tint`), set by
+`[data-theme]` in `src/styles/theme.css`. Pages set it on `<html>` through the `theme` prop of
+`BaseLayout`; the hub cards on the home page set it on the card.
+
+| Theme                   | Offering                 | `primary`          | Contrast               | `primary-strong`         | Hero variant | Why                                                             |
+| ----------------------- | ------------------------ | ------------------ | ---------------------- | ------------------------ | ------------ | --------------------------------------------------------------- |
+| `begeleiding` (default) | Begeleiding, CoFun, home | `#006b5b` teal     | 6.45:1, 5.6:1 on wash  | `#005144`                | `split`      | Calm and people-first; the photo supports the message.          |
+| `watersport`            | Watersport               | `#0b5c86` sea blue | 7.3:1, 6.3:1 on wash   | `#073f5e` (white 11.2:1) | `fullbleed`  | Movement and outdoors; the photo is the message.                |
+| `fotografie`            | Turnfotografie           | `#32373d` graphite | 12.0:1, 10.5:1 on wash | `#1b1f23` (white 16.6:1) | `gallery`    | Neutral, so the photos carry the colour; the work is the proof. |
+
+Rules:
+
+- **One theme per page.** Mixed accents only on the home hub, one per card.
+- **The offering data is the single source.** `src/data/offerings.ts` feeds the menu, footer,
+  home hub, contact subjects and each page's direct CTA; `src/data/offering-images.ts` holds
+  the representative photo per offering.
+- **One direct CTA per offering:** "Plan een kennismakingsgesprek" (begeleiding),
+  "Boek uw eerste les" (watersport), "Plan een fotoshoot" (fotografie). Each links to
+  `/contact/?voor=<subject>`, so the form opens with the right subject.
+- **Hero photos show no recognisable children.** A full-bleed hero needs a sharp photo of at
+  least 1920px wide with room for the text on the left; the scrim keeps the text readable.
+- **No second style per offering.** The dark "Vibrant Kinetic" pages on the live branch
+  (glass panels, neon, uppercase labels, reveal on scroll) were rebuilt on this system in
+  H-02 to H-04.
+
+Adding an offering: add it to `offerings.ts`, add a `[data-theme]` block in `theme.css`
+(check `primary` on white and on wash for at least 4.5:1, and white on `primary-strong`), add
+its photo to `offering-images.ts`, add the subject to the contact form and to `AUDIENCES` in
+`public/contact.php`, and pick a hero variant from the table above.

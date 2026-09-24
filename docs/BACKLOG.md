@@ -25,7 +25,8 @@ D-03/D-04 before M-09 (they don't touch copy). D-05 is open (needs real photos).
 
 O-00 → F-04 → R-04 → R-01 → R-02 → R-03 → R-05 → R-07 → R-06 → F-01 → F-02 → F-03 → F-05 →
 D-01 → D-02 → M-01 → M-02 → M-03 → M-04 → M-05 → M-06 → M-07 → M-08 → D-03 → D-04 → M-09 →
-D-06 → G-01 → G-02 → G-03 → G-04 → G-05. The overall result is in
+D-06 → G-01 → G-02 → G-03 → G-04 → G-05 → H-00 → H-01 → H-02 → H-03 → H-04 → H-05 → H-06. The
+overall result is in
 [`RAPPORT-2026-09-24.md`](RAPPORT-2026-09-24.md).
 
 ---
@@ -534,6 +535,53 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
 
 ---
 
+## Sprint 6: one umbrella, three offerings
+
+The live site runs from branch `new_additions`, which added watersport, turnfotografie and a
+CoFun page in a separate style. These tickets merge it and bring all offerings under
+Talent2Empower as one site with one design system (`DESIGN.md` section 12).
+
+### H-00 Merge the live branch
+
+- [x] Merge `origin/new_additions`; on conflicts the redesigned files win, the new pages,
+      photo pipeline and WinSCP deploy script are kept.
+- [x] `scripts/deploy.mjs` requires a pinned host key (`FTP_HOSTKEY`) instead of accepting any.
+
+### H-01 Multi-offering frame
+
+- [x] `src/data/offerings.ts` as the single source for menu, footer, hub and contact subjects.
+- [x] Theme tokens per offering (`[data-theme]`); header and footer keep the brand colours.
+- [x] Home becomes a hub; the former home moves to `/begeleiding/`.
+- [x] `PageHero` variants `split`, `fullbleed`, `gallery`; `Img` for imported and public images.
+- [x] Contact form and `contact.php` accept watersport and fotografie.
+
+### H-02 Watersport page
+
+- [x] Rebuild `/watersport/` in the watersport theme, full-bleed hero, CTA "Boek uw eerste les".
+- [x] Unconfirmed claims from the live page become `[AANVULLEN]` (O-11, O-13).
+- [ ] Replace the 512px AI images with sharp photos (O-15).
+
+### H-03 Turnfotografie page and photo pipeline
+
+- [x] Rebuild `/turn-fotografie/` in the fotografie theme, gallery hero, portfolio grid with
+      lightbox, packages, plan and FAQ.
+- [x] `build-photos.mjs`: several widths in AVIF and WebP, alt texts from a sidecar file.
+- [ ] Rerun `npm run photos` with the Drive originals to regenerate the images (owner; needs
+      the rclone remote).
+- [ ] Written parental consent for photos with recognisable children (O-12).
+
+### H-04 CoFun page
+
+- [x] Rebuild `/cofun/` as a product page for schools, linking to `/voor-scholen/` and cofun.nl.
+
+### H-05 Cleanup
+
+- [x] Remove unused AI illustrations, the one-shot image script and the portfolio thumbnails.
+
+### H-06 Documentation
+
+- [x] `DESIGN.md` section 12 "Offerings and themes"; owner input O-11 to O-15; report.
+
 ## Ticket index
 
 | ID | Title | Sprint | Effort | Needs owner |
@@ -570,3 +618,10 @@ StoryBrand sections, the brand colours and the Astro/Tailwind stack stay; no dar
 | G-03 | Video scripts | 5 | M | – |
 | G-04 | Launch communication | 5 | S | – |
 | G-05 | Performance check | 5 | S | – |
+| H-00 | Merge the live branch | 6 | M | – |
+| H-01 | Multi-offering frame | 6 | L | – |
+| H-02 | Watersport page | 6 | M | O-11, O-13, O-15 |
+| H-03 | Turnfotografie page and photo pipeline | 6 | M | O-11, O-12, O-14 |
+| H-04 | CoFun page | 6 | S | O-05 |
+| H-05 | Cleanup | 6 | S | – |
+| H-06 | Documentation | 6 | S | – |

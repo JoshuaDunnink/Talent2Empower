@@ -1,8 +1,9 @@
 # Talent2Empower website
 
-Dutch marketing site for Talent2Empower (begeleiding voor hoogbegaafde en sensitieve kinderen;
-programma's voor scholen en sportverenigingen). Astro 5 + Tailwind 4, static output, deployed
-by SFTP to Strato (`make deploy`, owner only).
+Dutch marketing site for Talent2Empower, the umbrella for three offerings: begeleiding voor
+hoogbegaafde en sensitieve kinderen (with programma's voor scholen en sportverenigingen),
+windsurf- en wingfoillessen, and turnfotografie (see `DESIGN.md` section 12). Astro + Tailwind 4,
+static output, deployed to Strato by the owner only (`make deploy` or `npm run release`).
 
 ## Where to start
 
@@ -27,7 +28,8 @@ npm run lint      # prettier --check
 npm run format    # prettier --write
 ```
 
-Never run `make deploy`, `./deploy.sh` or anything that uploads to Strato. Never commit `.env`.
+Never run `make deploy`, `./deploy.sh`, `npm run deploy`, `npm run release` or anything that
+uploads to Strato. Never commit `.env`.
 
 ## Rules for every change
 
@@ -69,8 +71,10 @@ needed]` in the copy and list it in the PR description.
 ## Layout
 
 ```
-src/pages/        one .astro per page (index, over-ons, voor-ouders, voor-scholen,
-                  voor-sportverenigingen, contact)
+src/pages/        one .astro per page (index = hub, begeleiding, voor-ouders, voor-scholen,
+                  voor-sportverenigingen, cofun, watersport, turn-fotografie, over-ons, contact, …)
+src/data/         offerings.ts (menu, footer, hub, contact subjects), offering-images.ts,
+                  fotografie-manifest.json + fotografie-alt.json (photo pipeline)
 src/components/   Header, Footer and shared components
 src/layouts/      BaseLayout (head, header, main, footer)
 src/styles/       global.css (imports theme.css), theme.css (Tailwind @theme tokens)
