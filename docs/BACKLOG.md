@@ -101,7 +101,7 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   or audit exist yet). Link crawl of `dist/`: 0 broken links. Labels are rewritten in M-02..M-05.*
 
 ### R-03 Mobile navigation and header
-- [ ] Priority: highest · Effort: M · Files: `src/components/Header.astro`,
+- [x] Priority: highest · Effort: M · Files: `src/components/Header.astro`,
   `src/styles/global.css`
 - Implement the menu: `<button id="menu-toggle" aria-label="Menu" aria-expanded="false"
   aria-controls="nav-menu">`, a `<nav id="nav-menu">` that is visible below `md`, closes on
@@ -116,6 +116,10 @@ Not code. Answers go into `docs/OWNER-INPUT.md` (create it) so later tickets can
   `BaseLayout.astro`.
 - Done when: on a 360px viewport all pages are reachable through the menu; header height is
   constant while scrolling; axe reports no header issues.
+- *Done 2026-09-24: tested at 360/390/1440 with Playwright: menu opens, closes on Escape
+  (focus back on the toggle), on link click and outside click; all five destinations reachable;
+  header 72px + 1px border while scrolling; skip link is the first tab stop; axe on the header:
+  0 violations. The voor-ouders hero was a second `<header>` element and is now a `<section>`.*
 
 ### R-04 Real contact details, legal pages, footer
 - [x] Priority: highest · Effort: M · Needs owner: O-02, O-03 · Files:

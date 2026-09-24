@@ -33,8 +33,9 @@ const {
     <title>{title} | Talent2Empower</title>
   </head>
   <body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+    <a href="#main-content" class="skip-link">Naar de inhoud</a>
     <Header />
-    <main id="main-content">
+    <main id="main-content" class="pt-header" tabindex="-1">
       <slot />
     </main>
     <Footer />

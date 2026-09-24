@@ -7,85 +7,159 @@ const navItems = [
   { href: '/voor-scholen', label: 'Scholen' },
   { href: '/voor-sportverenigingen', label: 'Sportverenigingen' },
 ];
+const isCurrent = (href: string) => currentPath === href;
 ---
 
 <header
-  class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-md transition-all duration-300 border-b border-outline-variant/10"
+  class="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-md border-b border-outline-variant/40"
 >
   <div
-    class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto"
+    class="relative flex justify-between items-center gap-4 w-full h-header px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto"
   >
-    <a class="font-headline-md text-2xl font-bold text-primary" href="/">Talent2Empower</a>
-    <nav class="hidden md:flex items-center gap-8">
-      {
-        navItems.map((item) => (
+    <a class="font-headline-md text-xl sm:text-2xl font-bold text-primary shrink-0" href="/"
+      >Talent2Empower</a
+    >
+
+    <nav id="nav-menu" class="nav-menu" aria-label="Hoofdmenu" data-nav>
+      <ul class="nav-list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={['nav-link', isCurrent(item.href) && 'is-current']}
+                aria-current={isCurrent(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li class="md:hidden">
           <a
-            href={item.href || '/'}
-            class:list={[
-              'font-body text-base transition-all',
-              currentPath === item.href
-                ? 'text-primary font-bold border-b-2 border-primary pb-1'
-                : 'text-on-surface-variant hover:text-primary',
-            ]}
+            href="/contact"
+            class:list={['nav-link', isCurrent('/contact') && 'is-current']}
+            aria-current={isCurrent('/contact') ? 'page' : undefined}
           >
-            {item.label}
+            Contact
           </a>
-        ))
-      }
+        </li>
+      </ul>
     </nav>
-    <div class="flex items-center gap-4">
+
+    <div class="flex items-center gap-2 sm:gap-4">
       <a
         href="/contact"
-        class="bg-secondary text-on-secondary px-6 py-2.5 rounded-lg font-body font-bold hover:bg-secondary-container transition-all active:opacity-80"
+        class="max-[359px]:hidden bg-secondary text-on-secondary px-5 sm:px-6 py-2.5 rounded-lg font-body font-bold hover:bg-secondary-container transition-colors active:opacity-80"
       >
         Contact
       </a>
-      <button class="md:hidden text-primary" id="mobile-menu-button">
-        <span class="material-symbols-outlined text-[32px]">menu</span>
+      <button
+        id="menu-toggle"
+        class="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-lg text-primary"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="material-symbols-outlined text-[28px] menu-icon-open" aria-hidden="true"
+          >menu</span
+        >
+        <span class="material-symbols-outlined text-[28px] menu-icon-close" aria-hidden="true"
+          >close</span
+        >
       </button>
     </div>
   </div>
 </header>
 
 <script>
-  const header = document.querySelector('header');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      header?.classList.add('shadow-lg', 'py-3');
-      header?.classList.remove('py-4');
-    } else {
-      header?.classList.remove('shadow-lg', 'py-3');
-      header?.classList.add('py-4');
-    }
-  });
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('nav-menu');
+
+  if (toggle && menu) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.toggleAttribute('data-open', open);
+    };
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    menu.addEventListener('click', (event) => {
+      if ((event.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node;
+      if (isOpen() && !menu.contains(target) && !toggle.contains(target)) setOpen(false);
+    });
+    // Leaving the mobile breakpoint resets the menu so it never stays open behind the desktop nav.
+    window.matchMedia('(min-width: 768px)').addEventListener('change', () => setOpen(false));
+  }
 </script>
 
 <style>
-  @media (max-width: 768px) {
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav-link {
+    color: var(--color-on-surface-variant);
+    transition: color 150ms ease;
+  }
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+  .nav-link.is-current {
+    color: var(--color-primary);
+    font-weight: 700;
+    border-bottom: 2px solid var(--color-primary);
+    padding-bottom: 0.25rem;
+  }
+  .menu-icon-close,
+  [aria-expanded='true'] .menu-icon-open {
+    display: none;
+  }
+  [aria-expanded='true'] .menu-icon-close {
+    display: inline;
+  }
+
+  /* Below md the nav is a disclosure panel under the header */
+  @media (max-width: 767.98px) {
     .nav-menu {
+      display: none;
       position: absolute;
       top: 100%;
       left: 0;
       right: 0;
-      flex-direction: column;
-      background-color: var(--color-surface-container-lowest);
+      background: var(--color-surface-container-lowest);
       border-bottom: 1px solid var(--color-outline-variant);
-      padding: var(--space-4);
-      gap: var(--space-4);
-      display: none;
+      box-shadow: 0 12px 24px rgba(0, 107, 91, 0.08);
+      padding: 0.5rem var(--spacing-margin-mobile) 1rem;
     }
-
-    .nav-menu.active {
-      display: flex;
+    .nav-menu[data-open] {
+      display: block;
+    }
+    .nav-list {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .nav-link {
+      display: block;
+      padding: 0.875rem 0;
+      font-size: 1.125rem;
+      border-bottom: 1px solid var(--color-outline-variant);
+    }
+    .nav-link.is-current {
+      border-bottom: 1px solid var(--color-outline-variant);
+      padding-bottom: 0.875rem;
     }
   }
 </style>
-
-<script>
-  const menuToggle = document.getElementById('menu-toggle');
-  const navMenu = document.getElementById('nav-menu');
-
-  menuToggle?.addEventListener('click', () => {
-    navMenu?.classList.toggle('active');
-  });
-</script>
