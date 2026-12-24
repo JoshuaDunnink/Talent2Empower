@@ -9,7 +9,7 @@ export interface Partner {
   url: string;
   /** The domain as shown in the link text. */
   domain: string;
-  /** Our own page about this partner, when there is one: cards and footer link there first. */
+  /** Our own page about this partner, when there is one: cards link there. The footer links to `url`. */
   page?: string;
   summary: string;
   audiences: PartnerAudience[];
@@ -26,10 +26,9 @@ export const partners: Partner[] = [
   },
   {
     name: 'CoFun',
-    url: 'https://www.cofun.nl',
+    url: 'https://cofun.nl',
     domain: 'cofun.nl',
-    // cofun.nl has an expired certificate since 7 September 2026 (checked 24 December 2026), so
-    // a direct link opens on a browser warning. /cofun/ explains the lespakket and links on.
+    // Explains the lespakket and links on to cofun.nl.
     page: '/cofun/',
     summary:
       'Lespakket voor het basisonderwijs dat spelenderwijs de cognitieve en executieve functies van leerlingen versterkt.',

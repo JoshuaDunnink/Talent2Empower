@@ -606,8 +606,8 @@ Talent2Empower as one site with one design system (`DESIGN.md` section 12).
 - [x] Upload folder corrected to `/talent2empower/`.
 - [x] Dynamic-IQ, De Interactie and CoFun named together on home, /voor-scholen/ and /over-ons/
       (`Network`) and in the footer of every page.
-- [ ] CoFun renews the certificate of cofun.nl (expired 7 September 2026). Until then our links go
-      to /cofun/ first (`page` in `src/data/partners.ts`).
+- [x] CoFun renewed the certificate of cofun.nl (checked 24 December 2026), so the footer links
+      to https://cofun.nl. The partner cards still go to /cofun/, which explains the lespakket.
 - [ ] Owner checks the default numbers and approves both legal pages (`OWNER-INPUT.md`).
 - [ ] The three draft articles still describe coaching; rewrite before publishing.
 

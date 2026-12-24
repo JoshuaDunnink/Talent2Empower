@@ -18,7 +18,7 @@ const general = [
 ];
 const network = [
   { name: dynamicIq.name, href: dynamicIq.site },
-  ...partners.map(({ name, url, page }) => ({ name, href: page ?? url })),
+  ...partners.map(({ name, url }) => ({ name, href: url })),
 ];
 const linkClass =
   'inline-block py-2 text-on-dark-soft underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white';
