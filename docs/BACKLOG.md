@@ -599,7 +599,8 @@ Talent2Empower as one site with one design system (`DESIGN.md` section 12).
 ### I-01 Dynamic-IQ handles sign-ups, facts filled in, motion
 
 - [x] Begeleiding pages show the work and send visitors to dynamic-iq.nl; facts in one file.
-- [x] Contact form for watersport and fotografie only.
+- [x] Contact by e-mail links for watersport and fotografie only; checklist is a direct download
+      (the hosting runs no PHP).
 - [x] All `[AANVULLEN]` gone from the published pages and the checklist pdf.
 - [x] Home film, scroll reveal, hero settle; all off under reduced motion.
 - [x] Upload folder corrected to `/talent2empower/`.

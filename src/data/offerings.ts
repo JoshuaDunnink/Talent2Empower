@@ -52,7 +52,7 @@ export const offerings: Offering[] = [
     href: '/watersport/',
     summary: 'Windsurf- en wingfoillessen, voor beginners en voor wie verder wil.',
     icon: 'waves',
-    cta: { href: '/contact/?voor=watersport', label: 'Vraag een les aan' },
+    cta: { href: '/contact/', label: 'Vraag een les aan' },
     contactValue: 'watersport',
   },
   {
@@ -62,7 +62,7 @@ export const offerings: Offering[] = [
     summary:
       'Turnfotografie voor sporters en verenigingen: de sprong, de draai en de landing, vastgelegd.',
     icon: 'photo_camera',
-    cta: { href: '/contact/?voor=fotografie', label: 'Plan een fotoshoot' },
+    cta: { href: '/contact/', label: 'Plan een fotoshoot' },
     contactValue: 'fotografie',
   },
 ];

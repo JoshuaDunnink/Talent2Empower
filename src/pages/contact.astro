@@ -5,6 +5,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 // Only watersport and fotografie are handled here; begeleiding goes to Dynamic-IQ (I-01).
 import { questionCta, signUpCta } from '../data/dynamic-iq';
 import { replyHint } from '../data/guide';
+
+// E-mail instead of a form: the hosting package serves static files only and refuses PHP
+// (checked 24 December 2026). The handler for a package with PHP is kept in server/.
+const mail = (subject: string, questions: string[]) =>
+  `mailto:info@talent2empower.nl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    [
+      'Beste Tifène,',
+      '',
+      ...questions.flatMap((question) => [question, '']),
+      'Met vriendelijke groet,',
+      '',
+    ].join('\r\n')
+  )}`;
+const topics = [
+  {
+    title: 'Een les op het water',
+    text: 'Vertel of het om windsurfen of wingfoilen gaat, met hoeveel mensen u komt en welke ervaring u hebt.',
+    label: 'Mail over een les',
+    href: mail('Vraag over een watersportles', [
+      'Windsurfen of wingfoilen:',
+      'Aantal personen en leeftijd:',
+      'Ervaring:',
+      'Wanneer het ongeveer uitkomt:',
+    ]),
+  },
+  {
+    title: 'Een fotoshoot',
+    text: 'Vertel om welke sporter, club of wedstrijd het gaat, en waar en wanneer.',
+    label: 'Mail over een fotoshoot',
+    href: mail('Vraag over een fotoshoot', [
+      'Voor een sporter, club of wedstrijd:',
+      'Plaats:',
+      'Datum:',
+      'Wat u graag vastgelegd ziet:',
+    ]),
+  },
+];
 ---
 
 <BaseLayout
@@ -63,11 +100,29 @@ import { replyHint } from '../data/guide';
           </ol>
         </div>
 
-        <!-- Contact Form -->
+        <!-- E-mail per topic, begeleiding to Dynamic-IQ -->
         <div
           class="min-w-0 rounded-3xl border border-line bg-surface p-6 shadow-soft sm:p-10 lg:col-span-7 lg:p-12"
         >
-          <div class="mb-10 rounded-2xl bg-primary-wash p-5 sm:p-6">
+          <h2 class="text-h2 font-display text-ink mb-3">Stuur een e-mail</h2>
+          <p class="text-body-lg text-ink-soft mb-10 max-w-[52ch]">
+            De knop opent uw e-mailprogramma, met de vragen er al in. Gebeurt er niets? Mail dan
+            zelf naar info@talent2empower.nl.
+          </p>
+          <div class="space-y-10">
+            {
+              topics.map((topic) => (
+                <div>
+                  <h3 class="text-h3 font-display text-ink mb-2">{topic.title}</h3>
+                  <p class="text-body text-ink-soft mb-5 max-w-[52ch]">{topic.text}</p>
+                  <Button href={topic.href} icon="mail">
+                    {topic.label}
+                  </Button>
+                </div>
+              ))
+            }
+          </div>
+          <div class="mt-12 rounded-2xl bg-primary-wash p-5 sm:p-6">
             <h2 class="text-h4 font-display text-ink mb-1">Gaat het om uw kind, school of club?</h2>
             <p class="text-body text-ink-soft">
               Vragen en aanmeldingen voor begeleiding lopen via Dynamic-IQ.
@@ -77,123 +132,6 @@ import { replyHint } from '../data/guide';
               <Button href={questionCta.href} variant="link">{questionCta.label}</Button>
             </div>
           </div>
-          <form id="formulier" class="space-y-8" method="post" action="/contact.php" data-form>
-            <p class="form-status" role="status" aria-live="polite" tabindex="-1" data-form-status>
-            </p>
-
-            <div class="grid sm:grid-cols-2 gap-8">
-              <div class="space-y-2 min-w-0">
-                <label class="form-label" for="naam">Naam</label>
-                <input
-                  class="form-field"
-                  id="naam"
-                  name="naam"
-                  type="text"
-                  autocomplete="name"
-                  maxlength="100"
-                  required
-                  aria-describedby="naam-fout"
-                  data-message="Vul uw naam in."
-                />
-                <p class="form-error" id="naam-fout"></p>
-              </div>
-              <div class="space-y-2 min-w-0">
-                <label class="form-label" for="email">E-mailadres</label>
-                <input
-                  class="form-field"
-                  id="email"
-                  name="email"
-                  type="email"
-                  autocomplete="email"
-                  inputmode="email"
-                  spellcheck="false"
-                  placeholder="naam@voorbeeld.nl"
-                  maxlength="200"
-                  required
-                  aria-describedby="email-fout"
-                  data-message="Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."
-                />
-                <p class="form-error" id="email-fout"></p>
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              <label class="form-label" for="voor">Waar gaat uw vraag over?</label>
-              <div class="relative">
-                <select
-                  class="form-field appearance-none pr-12"
-                  id="voor"
-                  name="voor"
-                  required
-                  aria-describedby="voor-fout"
-                  data-message="Kies waar uw vraag over gaat."
-                >
-                  <option value="">Kies een optie</option>
-                  <option value="watersport">Watersportlessen</option>
-                  <option value="fotografie">Een fotoshoot</option>
-                </select>
-                <div
-                  class="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-primary"
-                >
-                  <Icon name="expand_more" />
-                </div>
-              </div>
-              <p class="form-error" id="voor-fout"></p>
-            </div>
-
-            <div class="space-y-2">
-              <label class="form-label" for="bericht">Uw bericht</label>
-              <textarea
-                class="form-field"
-                id="bericht"
-                name="bericht"
-                placeholder="Bijvoorbeeld: ik wil graag leren windsurfen en heb nog geen ervaring."
-                rows="5"
-                maxlength="5000"
-                required
-                aria-describedby="bericht-hint bericht-fout"
-                data-message="Schrijf kort wat u zoekt."></textarea>
-              <p class="text-small text-ink-muted" id="bericht-hint">
-                Handig om te weten: wat u wilt, met hoeveel mensen en wanneer het u ongeveer
-                uitkomt.
-              </p>
-              <p class="form-error" id="bericht-fout"></p>
-            </div>
-
-            <div class="space-y-2">
-              <label
-                class="flex min-h-11 cursor-pointer items-start gap-3 text-body text-ink-soft"
-                for="toestemming"
-              >
-                <input
-                  class="form-check"
-                  id="toestemming"
-                  name="toestemming"
-                  type="checkbox"
-                  value="ja"
-                  required
-                  aria-describedby="toestemming-fout"
-                  data-message="Geef toestemming om uw bericht te kunnen versturen."
-                />
-                <span>
-                  Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in de{' '}
-                  <a class="text-primary underline" href="/privacy/" target="_blank" rel="noopener"
-                    >privacyverklaring (opent in een nieuw tabblad)</a
-                  >.
-                </span>
-              </label>
-              <p class="form-error" id="toestemming-fout"></p>
-            </div>
-
-            <!-- Spam traps: a field people never see, and the time the form was opened. -->
-            <div class="form-trap" aria-hidden="true">
-              <label for="website">Laat dit veld leeg</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-            <input type="hidden" name="t" value="" data-started />
-
-            <Button type="submit" block>Bericht versturen</Button>
-          </form>
           <p class="mt-8 text-small text-ink-muted">
             We gebruiken uw gegevens alleen om uw vraag te beantwoorden. Lees hoe we daarmee omgaan
             in de <a class="text-primary underline" href="/privacy/">privacyverklaring</a>.
@@ -203,7 +141,3 @@ import { replyHint } from '../data/guide';
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  import '../scripts/forms';
-</script>

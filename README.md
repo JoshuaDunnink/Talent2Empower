@@ -96,28 +96,18 @@ vingerafdruk controleert en toevoegt.
 ### Met een SFTP-programma
 
 1. Verbind met `5019631714.ssh.w2.strato.hosting` via SFTP en controleer de vingerafdruk.
-2. Upload de inhoud van `dist/` naar `/talent2empower/`, inclusief `.htaccess`.
+2. Upload de inhoud van `dist/` naar `/talent2empower/`.
 
-`public/.htaccess` dwingt HTTPS af, zet beveiligingsheaders (HSTS, `nosniff`,
-`Referrer-Policy`) en laat de gehashte bestanden in `/_assets/` een jaar cachen.
+De hosting levert alleen statische bestanden: `.htaccess` wordt genegeerd en PHP geeft 403
+(gecontroleerd op 24 december 2026). HTTPS afdwingen stelt u in het Strato-klantenpaneel in.
 
 ---
 
-## Contactformulier
+## Contact
 
-Het formulier op `/contact` post naar `public/contact.php` (komt mee in `dist/`). Het script
-controleert de velden, weert spam met een verborgen veld en een minimale invultijd, verstuurt
-het bericht met PHP `mail()` naar `info@talent2empower.nl` en stuurt de bezoeker door naar
-`/contact/bedankt/`. Er wordt niets op de server opgeslagen.
-
-Na elke deploy met een formulierwijziging:
-
-1. Verstuur een testbericht via de live site en controleer dat het in de inbox aankomt (ook
-   de map ongewenste e-mail).
-2. Komt er niets aan, controleer dan in het Strato-klantenpaneel of PHP-mail aan staat. Is
-   `mail()` uitgeschakeld, vervang dan de `mail()`-aanroep door verzending via de SMTP-server
-   van Strato (bijvoorbeeld met PHPMailer), met de inloggegevens buiten de webroot en nooit
-   in git.
+`/contact/` gebruikt e-maillinks met een ingevuld onderwerp, omdat de hosting geen PHP uitvoert.
+Komt er een pakket met PHP, dan staan het formulierscript en de Apache-instellingen klaar in
+`server/`; het formulier zelf staat in de git-historie (commit 7310b79).
 
 ---
 
@@ -129,8 +119,7 @@ De checklist voor ouders (`/checklist-ouders/`) is een pdf in
 bijvoorbeeld met Playwright (`page.pdf({ format: 'A4', printBackground: true })`) of door de
 html in Chrome te openen en als pdf af te drukken (marges: geen, achtergrondafbeeldingen: aan).
 
-Het formulier op de landingspagina post naar `contact.php` met `download=checklist-ouders`; een
-nieuwe leadmagneet krijgt een regel in `DOWNLOADS` in `public/contact.php`.
+De landingspagina linkt rechtstreeks naar de pdf.
 
 ---
 

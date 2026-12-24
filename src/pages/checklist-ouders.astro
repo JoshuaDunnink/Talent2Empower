@@ -1,10 +1,13 @@
 ---
-// Lead magnet for parents (transitional CTA), ticket M-06. The form posts to contact.php with
-// download=checklist-ouders; the thank-you page holds the PDF.
+// Lead magnet for parents (transitional CTA), ticket M-06. Direct download: no form, because the
+// hosting package runs no PHP, and no personal details needed.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import Icon from '../components/Icon.astro';
+import { signUpCta } from '../data/dynamic-iq';
+
+const pdf = '/downloads/checklist-signalen-hoogbegaafd-kind.pdf';
 
 const contents = [
   'Signalen op school, thuis en in hoe uw kind zich voelt, om af te vinken',
@@ -48,93 +51,22 @@ const contents = [
 
       <div class="lg:col-span-6">
         <div class="rounded-3xl border border-line bg-surface p-6 shadow-soft sm:p-10">
-          <h2 class="text-h3 font-display text-ink mb-2">Ontvang de checklist</h2>
+          <h2 class="text-h3 font-display text-ink mb-2">Download de checklist</h2>
           <p class="text-body text-ink-soft mb-8">
-            Vul uw naam en e-mailadres in. Op de volgende pagina downloadt u de checklist direct.
+            U hoeft geen gegevens in te vullen. Neem er rustig de tijd voor: vink aan wat u herkent,
+            en schrijf op wanneer en waar u het ziet.
           </p>
-          <form id="formulier" class="space-y-6" method="post" action="/contact.php" data-form>
-            <p class="form-status" role="status" aria-live="polite" tabindex="-1" data-form-status>
-            </p>
-            <input type="hidden" name="download" value="checklist-ouders" />
+          <Button href={pdf} download icon="download">Download de checklist</Button>
+          <p class="text-small text-ink-muted mt-3">Pdf, 4 pagina’s, 130 kB.</p>
 
-            <div class="space-y-2">
-              <label class="form-label" for="naam">Naam</label>
-              <input
-                class="form-field"
-                id="naam"
-                name="naam"
-                type="text"
-                autocomplete="name"
-                maxlength="100"
-                required
-                aria-describedby="naam-fout"
-                data-message="Vul uw naam in."
-              />
-              <p class="form-error" id="naam-fout"></p>
-            </div>
-
-            <div class="space-y-2">
-              <label class="form-label" for="email">E-mailadres</label>
-              <input
-                class="form-field"
-                id="email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                inputmode="email"
-                spellcheck="false"
-                placeholder="naam@voorbeeld.nl"
-                maxlength="200"
-                required
-                aria-describedby="email-fout"
-                data-message="Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl."
-              />
-              <p class="form-error" id="email-fout"></p>
-            </div>
-
-            <div class="space-y-2">
-              <label
-                class="flex min-h-11 cursor-pointer items-start gap-3 text-body text-ink-soft"
-                for="toestemming"
-              >
-                <input
-                  class="form-check"
-                  id="toestemming"
-                  name="toestemming"
-                  type="checkbox"
-                  value="ja"
-                  required
-                  aria-describedby="toestemming-fout"
-                  data-message="Geef toestemming om de checklist te ontvangen."
-                />
-                <span>
-                  Ik ga akkoord met de verwerking van mijn gegevens zoals beschreven in de{' '}
-                  <a class="text-primary underline" href="/privacy/" target="_blank" rel="noopener"
-                    >privacyverklaring (opent in een nieuw tabblad)</a
-                  >.
-                </span>
-              </label>
-              <p class="form-error" id="toestemming-fout"></p>
-            </div>
-
-            <div class="form-trap" aria-hidden="true">
-              <label for="website">Laat dit veld leeg</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-            </div>
-            <input type="hidden" name="t" value="" data-started />
-
-            <Button type="submit" block>Download de checklist</Button>
-          </form>
-          <p class="mt-6 text-small text-ink-muted">
-            We gebruiken uw gegevens alleen om u de checklist te geven en, als u dat wilt, uw vragen
-            te beantwoorden. U ontvangt geen nieuwsbrief zonder dat u daarom vraagt.
+          <h2 class="text-h3 font-display text-ink mt-10 mb-2">Wilt u bespreken wat u ziet?</h2>
+          <p class="text-body text-ink-soft mb-6">
+            Bij Dynamic-IQ in Zeewolde maakt u vrijblijvend kennis. Samen kijkt u of een peergroep
+            bij uw kind past.
           </p>
+          <Button href={signUpCta.href} variant="secondary">{signUpCta.label}</Button>
         </div>
       </div>
     </div>
   </section>
 </BaseLayout>
-
-<script>
-  import '../scripts/forms';
-</script>

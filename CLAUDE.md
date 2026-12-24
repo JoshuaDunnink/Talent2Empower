@@ -78,7 +78,7 @@ src/data/         offerings.ts (menu, footer, hub, contact subjects), offering-i
 src/components/   Header, Footer and shared components
 src/layouts/      BaseLayout (head, header, main, footer)
 src/styles/       global.css (imports theme.css), theme.css (Tailwind @theme tokens)
-public/           favicon; later robots.txt, .htaccess, contact.php
+public/           favicon; robots.txt, media, downloads
 docs/             plan, backlog, audit, owner input
 docs/stitch-prototypes/   Google Stitch prototypes the site was exported
                   from; reference only, see ticket F-04
