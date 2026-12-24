@@ -2,11 +2,14 @@
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+// Only watersport and fotografie are handled here; begeleiding goes to Dynamic-IQ (I-01).
+import { questionCta, signUpCta } from '../data/dynamic-iq';
+import { replyHint } from '../data/guide';
 ---
 
 <BaseLayout
   title="Contact"
-  description="Vragen over begeleiding, watersportlessen of een fotoshoot? Vertel ons waar u naar zoekt. Wij nemen contact met u op."
+  description="Een windsurf- of wingfoilles of een fotoshoot? Stuur een bericht. Aanmelden voor een peergroep gaat via dynamic-iq.nl."
 >
   <section class="bg-surface-tint py-12 md:py-20">
     <div class="mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
@@ -15,10 +18,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div
           class="min-w-0 rounded-3xl bg-primary-strong p-6 text-white sm:p-10 lg:col-span-5 lg:p-12"
         >
-          <h1 class="text-display font-display mb-5">Zet de eerste stap</h1>
+          <h1 class="text-display font-display mb-5">Een les of een fotoshoot?</h1>
           <p class="text-body-lg text-on-dark-soft mb-10">
-            Vertel ons waar u naar zoekt: begeleiding voor uw kind, uw klas of uw club, een les op
-            het water of een fotoshoot. U hoort binnen [AANVULLEN: reactietermijn] van ons.
+            Vertel wat u zoekt, dan neemt Tifène contact met u op. {replyHint}
           </p>
           <ul class="space-y-6">
             <li class="flex items-start gap-4">
@@ -37,8 +39,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <Icon name="location_on" class="mt-1 text-[24px] text-primary-on-dark" />
               <div class="min-w-0">
                 <p class="text-label text-primary-on-dark">Werkgebied</p>
-                <p class="text-body-lg font-semibold break-words">
-                  [AANVULLEN: werkgebied en locaties]
+                <p class="text-body-lg font-semibold">
+                  Zeewolde en omgeving, verder weg in overleg
                 </p>
               </div>
             </li>
@@ -48,16 +50,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <ol role="list" class="space-y-4 text-body text-on-dark-soft">
             <li class="flex gap-3">
               <span class="font-display font-bold text-primary-on-dark" aria-hidden="true">1</span>
-              We lezen uw bericht en kijken wat er speelt.
+              Tifène leest uw bericht.
             </li>
             <li class="flex gap-3">
               <span class="font-display font-bold text-primary-on-dark" aria-hidden="true">2</span>
-              We nemen contact met u op en plannen een vrijblijvend eerste gesprek. [AANVULLEN: kosten,
-              duur en vorm: telefonisch, online of op locatie]
+              U hoort wat er mogelijk is, en we bespreken datum, plek en prijs.
             </li>
             <li class="flex gap-3">
               <span class="font-display font-bold text-primary-on-dark" aria-hidden="true">3</span>
-              Samen kijken we wat u nodig hebt. U beslist daarna of u verder wilt.
+              U beslist daarna of u verder wilt.
             </li>
           </ol>
         </div>
@@ -66,6 +67,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <div
           class="min-w-0 rounded-3xl border border-line bg-surface p-6 shadow-soft sm:p-10 lg:col-span-7 lg:p-12"
         >
+          <div class="mb-10 rounded-2xl bg-primary-wash p-5 sm:p-6">
+            <h2 class="text-h4 font-display text-ink mb-1">Gaat het om uw kind, school of club?</h2>
+            <p class="text-body text-ink-soft">
+              Vragen en aanmeldingen voor begeleiding lopen via Dynamic-IQ.
+            </p>
+            <div class="flex flex-wrap gap-x-6">
+              <Button href={signUpCta.href} variant="link">{signUpCta.label}</Button>
+              <Button href={questionCta.href} variant="link">{questionCta.label}</Button>
+            </div>
+          </div>
           <form id="formulier" class="space-y-8" method="post" action="/contact.php" data-form>
             <p class="form-status" role="status" aria-live="polite" tabindex="-1" data-form-status>
             </p>
@@ -118,12 +129,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   data-message="Kies waar uw vraag over gaat."
                 >
                   <option value="">Kies een optie</option>
-                  <option value="ouders">Mijn kind (ik ben ouder)</option>
-                  <option value="scholen">Onze school</option>
-                  <option value="sport">Onze sportvereniging</option>
                   <option value="watersport">Watersportlessen</option>
                   <option value="fotografie">Een fotoshoot</option>
-                  <option value="anders">Iets anders</option>
                 </select>
                 <div
                   class="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none text-primary"
@@ -140,15 +147,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 class="form-field"
                 id="bericht"
                 name="bericht"
-                placeholder="Bijvoorbeeld: mijn dochter van 9 verveelt zich in de klas en wil niet meer naar school."
+                placeholder="Bijvoorbeeld: ik wil graag leren windsurfen en heb nog geen ervaring."
                 rows="5"
                 maxlength="5000"
                 required
                 aria-describedby="bericht-hint bericht-fout"
-                data-message="Schrijf kort wat er speelt."></textarea>
+                data-message="Schrijf kort wat u zoekt."></textarea>
               <p class="text-small text-ink-muted" id="bericht-hint">
-                Deel alleen wat wij nodig hebben om uw vraag te begrijpen. Medische gegevens en
-                testrapporten bespreken we in een gesprek, niet via dit formulier.
+                Handig om te weten: wat u wilt, met hoeveel mensen en wanneer het u ongeveer
+                uitkomt.
               </p>
               <p class="form-error" id="bericht-fout"></p>
             </div>

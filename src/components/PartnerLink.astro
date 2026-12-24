@@ -1,0 +1,16 @@
+---
+// Link to a partner: our own page about them when there is one, otherwise their website in a
+// new window.
+import Button from './Button.astro';
+import type { Partner } from '../data/partners';
+
+interface Props {
+  partner: Partner;
+}
+
+const { partner } = Astro.props;
+---
+
+<Button href={partner.page ?? partner.url} variant="link">
+  {partner.page ? `Meer over ${partner.name}` : `Naar ${partner.domain}`}
+</Button>

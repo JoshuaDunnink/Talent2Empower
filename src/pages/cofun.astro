@@ -10,11 +10,9 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import houtenPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
+import { questionCta } from '../data/dynamic-iq';
 
-const directCta = {
-  href: '/contact/?voor=scholen',
-  label: 'Plan een adviesgesprek voor uw school',
-};
+const directCta = questionCta;
 
 const pillars = [
   {
@@ -30,7 +28,7 @@ const pillars = [
   {
     title: 'Groei van binnenuit',
     icon: 'trending_up',
-    text: 'CoFun versterkt de basisfuncties onder het leren, zodat de groei van binnenuit komt.',
+    text: 'CoFun richt zich op de basisfuncties onder het leren, zoals aandacht en geheugen.',
   },
 ];
 
@@ -38,20 +36,17 @@ const faq = [
   {
     question: 'Voor welke leerlingen is CoFun?',
     answer:
-      'Voor hoogbegaafde leerlingen die vastlopen: snelle denkers bij wie plannen, beginnen of volhouden achterblijft. [AANVULLEN: ook voor andere leerlingen of hele groepen?]',
-  },
-  {
-    question: 'Waarop is CoFun gebaseerd?',
-    answer: '[AANVULLEN: onderbouwing van CoFun met bron]',
+      'CoFun is gemaakt voor het basisonderwijs. Wij kijken er vooral naar voor snelle denkers bij wie plannen, beginnen of volhouden achterblijft.',
   },
   {
     question: 'Hoeveel lestijd kost CoFun?',
-    answer: '[AANVULLEN: hoe vaak en hoe lang leerlingen met CoFun werken]',
+    answer:
+      'Dat hangt af van hoe uw school het inzet. Op cofun.nl leest u hoe het lespakket is opgebouwd.',
   },
   {
     question: 'Hoe begint mijn school met CoFun?',
     answer:
-      'Met een vrijblijvend adviesgesprek. Daarna kijken we samen wat er al staat, maken we een plan en begeleiden we uw team bij het invoeren. Het hele traject staat op de pagina voor scholen.',
+      'Het lespakket zelf vraagt u aan bij CoFun. Wilt u eerst bespreken of het past bij uw leerlingen, stel uw vraag dan via Dynamic-IQ.',
   },
 ];
 ---
@@ -59,12 +54,12 @@ const faq = [
 <BaseLayout
   theme="begeleiding"
   title="CoFun: spelend beter leren"
-  description="CoFun is een lespakket voor het basisonderwijs dat spelend de executieve functies van leerlingen ontwikkelt. Talent2Empower helpt uw team ermee werken."
+  description="CoFun is een lespakket voor het basisonderwijs dat spelend werkt aan de executieve functies van leerlingen. Talent2Empower denkt met uw school mee."
 >
   <PageHero
     eyebrow="CoFun voor scholen"
     title="Spelend beter leren met CoFun"
-    lead="CoFun is een lespakket voor het basisonderwijs dat de executieve functies van leerlingen ontwikkelt, door de cognitieve functies eronder te oefenen. Talent2Empower helpt uw team ermee werken."
+    lead="Een lespakket voor het basisonderwijs dat werkt aan plannen, beginnen en volhouden. Wij denken mee of het bij uw school past."
     image={houtenPuzzel}
     imageAlt="Houten bouwblokken op een donkere tafel"
     imageShape="landscape"
@@ -84,7 +79,7 @@ const faq = [
           </p>
           <p>
             Die vaardigheden rusten op cognitieve functies, zoals aandacht, geheugen en redeneren.
-            CoFun begint daar, zodat een leerling niet alleen bezig is, maar echt groeit.
+            CoFun begint daar.
           </p>
         </div>
       </div>
@@ -118,9 +113,6 @@ const faq = [
         ))
       }
     </ul>
-    <p class="text-small text-ink-muted mt-8">
-      [AANVULLEN: wat leerlingen concreet doen in een CoFun-les, laten toetsen door de begeleiders]
-    </p>
   </Section>
 
   <!-- CoFun at school: hand over to the school page and the product site -->
@@ -129,9 +121,8 @@ const faq = [
       <div class="lg:col-span-7">
         <h2 id="school-titel" class="text-h2 font-display text-ink mb-5">CoFun op uw school</h2>
         <p class="text-body-lg text-ink-soft mb-8 max-w-[56ch]">
-          Talent2Empower werkt samen met CoFun. Wij helpen uw team om CoFun in het dagelijkse
-          rooster in te passen, met training en intervisie, zodat de aanpak blijft staan. Hoe dat
-          traject verloopt, leest u op de pagina voor scholen.
+          Talent2Empower werkt samen met CoFun. We kijken met uw team of het lespakket past bij uw
+          leerlingen en uw rooster. Meer daarover leest u op de pagina voor scholen.
         </p>
         <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button href="/voor-scholen/" variant="secondary">Bekijk de aanpak voor scholen</Button>
@@ -163,7 +154,7 @@ const faq = [
 
   <CtaPanel
     title="CoFun op uw school?"
-    text="Plan een vrijblijvend adviesgesprek. We bespreken welke leerlingen u ziet en wat u al doet."
+    text="Vertel via Dynamic-IQ welke leerlingen u ziet en wat u al doet. Dan kijken we samen of CoFun past."
     primary={directCta}
   />
 </BaseLayout>

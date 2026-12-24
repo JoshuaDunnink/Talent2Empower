@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Button from '../../components/Button.astro';
 import Section from '../../components/Section.astro';
 import Steps from '../../components/Steps.astro';
+import { replyHint } from '../../data/guide';
 ---
 
 <BaseLayout
@@ -13,23 +14,22 @@ import Steps from '../../components/Steps.astro';
   <Section tone="tint" width="narrow">
     <h1 class="text-display font-display text-ink mb-5">Bedankt voor uw bericht</h1>
     <p class="text-body-lg text-ink-soft mb-12">
-      Uw bericht is bij ons binnen. We lezen het zorgvuldig. U hoort binnen [AANVULLEN:
-      reactietermijn] van ons, via het e-mailadres dat u hebt ingevuld.
+      Uw bericht is verstuurd. {replyHint} Dat gaat via het e-mailadres dat u hebt ingevuld.
     </p>
     <h2 class="text-h2 font-display text-ink mb-8">Wat gebeurt er nu?</h2>
     <Steps
       steps={[
         {
           title: 'We lezen uw bericht',
-          text: 'We kijken wat er bij uw kind, uw klas of uw club speelt.',
+          text: 'Tifène kijkt wat u zoekt en wat er mogelijk is.',
         },
         {
           title: 'We nemen contact op',
-          text: 'We plannen samen een eerste gesprek, op een moment dat het u uitkomt.',
+          text: 'U krijgt antwoord per e-mail, of we spreken een moment af om te bellen.',
         },
         {
-          title: 'Kennismaken',
-          text: 'In dat gesprek ontdekken we wat nodig is. [AANVULLEN: duur, kosten en vorm van het kennismakingsgesprek]',
+          title: 'Afspraken maken',
+          text: 'We bespreken datum, plek en prijs. Daarna beslist u.',
         },
       ]}
     />

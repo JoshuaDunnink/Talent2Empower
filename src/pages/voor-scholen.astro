@@ -8,30 +8,28 @@ import Faq from '../components/Faq.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import PartnerList from '../components/PartnerList.astro';
+import Network from '../components/Network.astro';
 import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import scholenKlaslokaal from '../assets/photos/scholen-klaslokaal.jpg';
 import scholenLokaalWit from '../assets/photos/scholen-lokaal-wit.jpg';
-import { partnersFor } from '../data/partners';
+import { dynamicIq, questionCta } from '../data/dynamic-iq';
+import { begeleidingGuide } from '../data/guide';
 
-const directCta = {
-  href: '/contact/?voor=scholen',
-  label: 'Plan een adviesgesprek voor uw school',
-};
+const directCta = questionCta;
 
 const steps = [
   {
-    title: 'Adviesgesprek',
-    text: 'U plant een adviesgesprek. We bespreken welke leerlingen u ziet en wat u nu al doet.',
+    title: 'Vraag stellen',
+    text: 'Via Dynamic-IQ vertelt u welke leerlingen u ziet en wat u nu al doet.',
   },
   {
-    title: 'Analyse en plan',
-    text: 'We kijken samen naar wat er al staat en waar leerlingen nog buiten beeld blijven. U krijgt een plan dat bij uw school past.',
+    title: 'Samen kijken',
+    text: 'We bespreken wat er al staat en waar leerlingen nog buiten beeld blijven. Daarna beslist u of u verder wilt.',
   },
   {
-    title: 'Invoeren en vasthouden',
-    text: 'Uw team werkt met CoFun en krijgt training. In intervisie – vaste momenten waarop collega’s situaties uit hun eigen klas bespreken – blijft de aanpak staan, ook als de begeleiding stopt.',
+    title: 'Afspraken maken',
+    text: 'We leggen vast wat we doen, met wie en wanneer. Vorm, tijd en prijs stemmen we af op uw school.',
   },
 ];
 
@@ -51,80 +49,61 @@ const skills = [
 ];
 
 const successes = [
-  'Hoogbegaafde leerlingen groeien, in plaats van dat ze alleen extra werk krijgen.',
+  'Hoogbegaafde leerlingen krijgen werk waarvan ze leren, niet alleen extra werk.',
   'Uw team herkent eerder welke leerling vastloopt.',
-  'Leerkrachten weten wat werkt in hun eigen klas, ook als die vol is.',
-  'U werkt met materialen die u morgen in de klas gebruikt.',
+  'Leerkrachten weten beter wat ze in hun eigen klas kunnen proberen.',
 ];
 
 const faq = [
   {
     question: 'Wat is CoFun precies?',
     answer:
-      'CoFun is een lespakket voor het basisonderwijs, gericht op de executieve en cognitieve functies die bij snelle denkers vaak achterblijven. Wij helpen uw team om CoFun in het dagelijkse rooster in te passen. [AANVULLEN: wat leerlingen concreet doen, hoe vaak en hoe lang]',
+      'CoFun is een lespakket van onze partner CoFun, voor het basisonderwijs. Het richt zich op de executieve en cognitieve functies van leerlingen, zoals plannen, volhouden, aandacht en redeneren.',
   },
   {
-    question: 'Is het voor het primair onderwijs, het voortgezet onderwijs of beide?',
-    answer: '[AANVULLEN: po, vo of beide]',
+    question: 'Kan een leerling naar een peergroep?',
+    answer: `Ja. De peergroepen van Dynamic-IQ zijn op vrijdagmiddag in Zeewolde, voor kinderen van ${dynamicIq.ages}. Ouders melden hun kind zelf aan via dynamic-iq.nl.`,
   },
   {
-    question: 'Hoeveel tijd kost het ons team?',
-    answer: '[AANVULLEN: tijdsinvestering per leerkracht en per IB’er]',
+    question: 'Krijgt de school een verslag?',
+    answer:
+      'Ouders kunnen kiezen voor een reeks met een uitgebreid verslag, met handvatten voor thuis en school. Zij beslissen zelf of ze het met u delen.',
   },
   {
-    question: 'Wat kost het, en hoe bekostigen scholen dit?',
-    answer: '[AANVULLEN: prijs of prijsfactoren, en mogelijke bekostiging]',
-  },
-  {
-    question: 'Waarop is de aanpak gebaseerd?',
-    answer: '[AANVULLEN: onderbouwing van CoFun met bron]',
+    question: 'Wat kost het, en is er bekostiging?',
+    answer:
+      'De prijzen van de peergroepen staan op dynamic-iq.nl. Soms loopt de bekostiging via een arrangement van het samenwerkingsverband; dat verschilt per regio. De prijs van ondersteuning voor uw team bepalen we in overleg.',
   },
   {
     question: 'We hebben al een plusklas of beleid. Past dit daarbij?',
     answer:
-      'We beginnen met een analyse van wat er al staat en waar leerlingen nog buiten beeld blijven. Daarop bouwen we voort.',
+      'We beginnen bij wat er al staat, en kijken waar leerlingen nog buiten beeld blijven. Daarop bouwen we voort.',
   },
   {
-    question: 'Is het een eenmalige training?',
+    question: 'Hoeveel tijd kost het ons team?',
     answer:
-      'Nee. Na de training volgt doorlopende intervisie: vaste momenten waarop uw team situaties uit de eigen klas bespreekt. Zo blijft de aanpak staan. [AANVULLEN: hoe vaak en hoe lang]',
+      'Dat hangt af van uw vraag. We spreken vooraf af hoeveel tijd u hebt en wat daarin past.',
   },
   {
-    question: 'Wat leren leerkrachten in de professionalisering?',
+    question: 'Met wie krijgen we te maken?',
     answer:
-      'Uw team leert signaleren, compacten en verrijken, en feedback geven, in trainingen en workshops die direct toepasbaar zijn. U krijgt materialen die u morgen in de klas gebruikt. [AANVULLEN: welke materialen]',
+      'Met Tifène van Zanten. Tifène begeleidt ook de peergroepen bij Dynamic-IQ in Zeewolde.',
   },
   {
-    question: 'Wie begeleidt ons team?',
-    answer: '[AANVULLEN: naam, opleiding en onderwijservaring]',
-  },
-  {
-    question: 'Welke scholen werken al met CoFun?',
-    answer: '[AANVULLEN: alleen met naam en toestemming van de school]',
-  },
-  {
-    question: 'Vindt de begeleiding op school of online plaats?',
-    answer: '[AANVULLEN: op school, online of beide]',
-  },
-  {
-    question: 'Hoe ziet u of het werkt?',
-    answer: '[AANVULLEN: hoe school en team de groei van leerlingen volgen]',
-  },
-  {
-    question: 'Hoe verloopt het adviesgesprek?',
+    question: 'Hoe stel ik een vraag?',
     answer:
-      'Het gesprek is vrijblijvend. We bespreken welke leerlingen u ziet en wat u al doet. [AANVULLEN: kosten, duur en vorm: op school of online]',
+      'Via dynamic-iq.nl. Daar vindt u het e-mailadres en de locatie. Een vraag stellen is vrijblijvend.',
   },
 ];
 ---
 
 <BaseLayout
   title="Hoogbegaafde leerlingen laten groeien"
-  description="Met het lespakket CoFun en training voor uw team groeien hoogbegaafde leerlingen, ook in een drukke klas."
+  description="Hoogbegaafde leerlingen in een volle klas: wat hebben ze nodig? Over executieve functies, het lespakket CoFun en peergroepen in Zeewolde."
 >
   <PageHero
-    title="Hoogbegaafde leerlingen echt laten groeien – ook in een drukke klas"
-    lead="Met CoFun, een lespakket voor het basisonderwijs, werkt uw team aan de executieve functies van snelle denkers: plannen, beginnen en volhouden."
+    title="Wat hoogbegaafde leerlingen nodig hebben in een volle klas"
+    lead="We denken met uw team mee over snelle denkers die vastlopen op plannen, beginnen en volhouden."
     image={scholenKlaslokaal}
     imageAlt="Leeg klaslokaal met houten tafels en zonlicht door de ramen"
     primary={directCta}
@@ -145,8 +124,8 @@ const faq = [
             volhouden als het moeilijk wordt.
           </p>
           <p>
-            Groei begint dus niet bij meer stof, maar bij het oefenen van die vaardigheden.
-            [AANVULLEN: laten toetsen door de begeleiders]
+            Meer stof alleen helpt dan weinig. Een leerling oefent die vaardigheden pas met werk dat
+            echt om denken vraagt.
           </p>
         </div>
       </div>
@@ -173,10 +152,10 @@ const faq = [
           de executieve functies (plannen, beginnen, volhouden) en de cognitieve functies van snelle
           denkers, zoals aandacht, geheugen en redeneren.
         </p>
-        <p class="text-body-lg text-ink-soft">
-          Wij helpen uw team om CoFun in het dagelijkse rooster in te passen. [AANVULLEN: wat
-          leerlingen concreet doen, hoe vaak en hoe lang]
+        <p class="text-body-lg text-ink-soft mb-4">
+          Overweegt u CoFun, dan kijken we samen hoe het in uw rooster past.
         </p>
+        <Button href="/cofun/" variant="link">Meer over CoFun</Button>
       </div>
       <div class="lg:col-span-6">
         <Image
@@ -190,12 +169,9 @@ const faq = [
     </div>
 
     <div class="mt-16">
-      <h3 class="text-h3 font-display text-ink mb-2">
-        Professionalisering: uw team leert wat werkt in de klas
-      </h3>
+      <h3 class="text-h3 font-display text-ink mb-2">Waar we met uw team aan werken</h3>
       <p class="text-body text-ink-soft mb-8 max-w-[65ch]">
-        Uw team volgt trainingen en workshops, en past het geleerde direct toe in de drukke klas.
-        Geen rapport voor in de la, maar materialen die u morgen in de klas gebruikt.
+        We gaan uit van situaties uit uw eigen klas. Drie onderwerpen komen vaak terug.
       </p>
       <ul class="grid gap-6 md:grid-cols-3">
         {
@@ -214,14 +190,8 @@ const faq = [
   <Section tone="white" labelledby="plan-titel">
     <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
-    <p class="text-small text-ink-muted mt-8">
-      [AANVULLEN: klopt dit verloop, en hoe lang duurt elke stap?]
-    </p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+    <div class="mt-12">
       <Button href={directCta.href}>{directCta.label}</Button>
-      <p class="text-small text-ink-muted">
-        Vrijblijvend. U hoort binnen [AANVULLEN: reactietermijn] van ons.
-      </p>
     </div>
   </Section>
 
@@ -229,7 +199,7 @@ const faq = [
   <Section tone="dark" labelledby="succes-titel">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
-        <h2 id="succes-titel" class="text-h2 font-display mb-8">Wat het uw school oplevert</h2>
+        <h2 id="succes-titel" class="text-h2 font-display mb-8">Waar we naar toe werken</h2>
         <ul class="space-y-4">
           {
             successes.map((success) => (
@@ -243,9 +213,8 @@ const faq = [
       </div>
       <div class="lg:col-span-5 lg:self-end">
         <p class="text-body-lg text-on-dark-soft border-l-2 border-primary-on-dark pl-6">
-          Een leerling die alleen extra werk krijgt, raakt uitgekeken. Onderpresteren wordt dan een
-          patroon, en uw team blijft zoeken naar wat werkt. [AANVULLEN: laten toetsen door de
-          begeleiders]
+          Een leerling die alleen extra werk krijgt, kan uitgekeken raken. Onderpresteren wordt dan
+          makkelijk een patroon.
         </p>
       </div>
     </div>
@@ -255,31 +224,25 @@ const faq = [
   <Section tone="canvas" labelledby="gids-titel">
     <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-5">
-        <h2 id="gids-titel" class="text-h2 font-display text-ink mb-5">Wie uw team begeleidt</h2>
+        <h2 id="gids-titel" class="text-h2 font-display text-ink mb-5">Met wie u praat</h2>
         <p class="text-body-lg text-ink-soft">
-          CoFun is gebaseerd op [AANVULLEN: onderbouwing met bron: onderzoek, auteur, jaar].
+          U wilt een leerling verder helpen, naast alles wat al op uw bord ligt. We luisteren eerst
+          naar wat er in uw klas gebeurt.
         </p>
       </div>
       <div class="lg:col-span-7">
         <GuideCard
-          name="[AANVULLEN: naam van de begeleider]"
-          role="[AANVULLEN: onderwijsachtergrond]"
-          background="[AANVULLEN: ervaring met scholen en hoogbegaafde leerlingen, en een school die met CoFun werkt, met toestemming]"
-          ctaHref={directCta.href}
-          ctaLabel={directCta.label}
+          {...begeleidingGuide}
+          ctaHref="/over-ons/"
+          ctaLabel="Meer over ons"
+          ctaVariant="secondary"
         />
       </div>
     </div>
   </Section>
 
-  <!-- Partners (src/data/partners.ts) -->
-  <Section tone="tint" labelledby="partners-titel">
-    <div class="mb-10 max-w-[60ch]">
-      <h2 id="partners-titel" class="text-h2 font-display text-ink mb-5">Samen met partners</h2>
-      <p class="text-body-lg text-ink-soft">Talent2Empower werkt samen met deze organisaties.</p>
-    </div>
-    <PartnerList partners={partnersFor('scholen')} />
-  </Section>
+  <!-- Dynamic-IQ and the partners (src/data/partners.ts) -->
+  <Network tone="tint" />
 
   <Section tone="white" width="narrow" labelledby="faq-titel">
     <h2 id="faq-titel" class="text-h2 font-display text-ink mb-8">Vragen van scholen</h2>
@@ -287,8 +250,8 @@ const faq = [
   </Section>
 
   <CtaPanel
-    title="Elke leerling laten groeien, ook de snelle denker"
-    text="Plan een vrijblijvend adviesgesprek. We bespreken welke leerlingen u ziet en wat u al doet."
+    title="Hebt u een leerling voor ogen?"
+    text="Vertel via Dynamic-IQ wat u ziet en wat u al doet. Dan kijken we samen wat past."
     primary={directCta}
   />
 </BaseLayout>

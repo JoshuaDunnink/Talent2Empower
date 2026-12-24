@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import CtaPanel from '../components/CtaPanel.astro';
+import DynamicIq from '../components/DynamicIq.astro';
 import Faq from '../components/Faq.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
@@ -14,6 +15,8 @@ import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import homeGesprek from '../assets/photos/home-gesprek.jpg';
 import homeTweeStoelen from '../assets/photos/home-twee-stoelen.jpg';
+import { dynamicIq, questionCta, signUpCta } from '../data/dynamic-iq';
+import { begeleidingGuide } from '../data/guide';
 import { partners } from '../data/partners';
 
 const audiences = [
@@ -21,38 +24,38 @@ const audiences = [
     href: '/voor-scholen/',
     title: 'Voor scholen',
     problem: 'Hoogbegaafde leerlingen krijgen extra werk, maar ze groeien niet.',
-    help: 'Met het lespakket CoFun en training leert uw team wat werkt, ook in een volle klas.',
+    help: 'We denken met uw team mee, en laten zien hoe het lespakket CoFun daarbij past.',
   },
   {
     href: '/voor-sportverenigingen/',
     title: 'Voor sportverenigingen',
     problem: 'Talentvolle en sensitieve kinderen haken af, en u weet niet waarom.',
-    help: 'Met coach-de-coach begeleiden wij uw eigen trainers, zodat zij deze kinderen begrijpen en begeleiden.',
+    help: 'Met coach-de-coach kijken we samen met uw trainers wat deze kinderen nodig hebben.',
   },
 ];
 
 const services = [
   {
-    title: 'Individuele coaching',
-    text: 'Begeleiding op maat voor uw kind, gericht op executieve functies (plannen, beginnen, volhouden), faalangst of motivatie.',
+    title: 'Peergroepen',
+    text: 'Uw kind ontmoet kinderen die net zo denken, en oefent met samenwerken, doorzetten en fouten maken.',
     href: '/voor-ouders/',
     link: 'Voor ouders',
   },
   {
-    title: 'Peergroepen',
-    text: 'Uw kind ontmoet kinderen die net zo denken, en oefent sociale vaardigheden in een veilige omgeving.',
-    href: '/voor-ouders/',
-    link: 'Voor ouders',
+    title: 'Terugkoppeling en verslag',
+    text: 'Bij een reeks kiest u zelf of u een korte terugkoppeling of een uitgebreid verslag wilt, bijvoorbeeld voor het gesprek met school.',
+    href: '/voor-ouders/#kosten',
+    link: 'Bekijk de mogelijkheden',
   },
   {
     title: 'CoFun voor scholen',
-    text: 'Het lespakket CoFun, voor de executieve en cognitieve functies (zoals aandacht, geheugen en redeneren) van snelle denkers. Uw team krijgt training en begeleiding.',
-    href: '/voor-scholen/',
-    link: 'Voor scholen',
+    text: 'Het lespakket CoFun, voor de executieve en cognitieve functies (zoals plannen, aandacht en redeneren) van leerlingen.',
+    href: '/cofun/',
+    link: 'Over CoFun',
   },
   {
     title: 'Coach-de-coach',
-    text: 'Wij begeleiden de trainers van uw vereniging, zodat zij talentvolle en sensitieve kinderen met vertrouwen begeleiden.',
+    text: 'Samen met de trainers van uw vereniging kijken we wat talentvolle en sensitieve kinderen nodig hebben.',
     href: '/voor-sportverenigingen/',
     link: 'Voor sportverenigingen',
   },
@@ -60,16 +63,16 @@ const services = [
 
 const steps = [
   {
+    title: 'Aanmelden',
+    text: 'U vult op dynamic-iq.nl het formulier in en vertelt kort wie uw kind is.',
+  },
+  {
     title: 'Kennismaken',
-    text: 'U plant een eerste gesprek en vertelt wat er speelt. Wij luisteren en stellen vragen.',
+    text: 'In een gesprek van 30 tot 60 minuten in Zeewolde kijken we samen of een peergroep past, en welke.',
   },
   {
-    title: 'Plan op maat',
-    text: 'Samen ontdekken we wat het kind nodig heeft: thuis, in de klas of op de club.',
-  },
-  {
-    title: 'Begeleiding',
-    text: 'Uw kind, uw team of uw trainers gaan aan de slag, met ons ernaast.',
+    title: 'Meedoen',
+    text: 'Past het, dan doet uw kind mee op vrijdagmiddag, een uur per week.',
   },
 ];
 
@@ -81,16 +84,21 @@ const faq = [
   },
   {
     question: 'Wat kost begeleiding?',
-    answer: 'Dat hangt af van wat er nodig is. [AANVULLEN: tarieven of prijsfactoren per aanbod]',
+    answer: `Een reeks van zes bijeenkomsten in een peergroep kost vanaf ${dynamicIq.priceFrom}. De actuele prijzen staan op dynamic-iq.nl. Vragen van scholen en verenigingen bespreken we in overleg.`,
   },
   {
-    question: 'Is het kennismakingsgesprek vrijblijvend?',
+    question: 'Is de kennismaking vrijblijvend?',
     answer:
-      'Ja. U vertelt wat er speelt, wij stellen vragen, en daarna beslist u of u verder wilt. [AANVULLEN: kosten, duur en vorm van het gesprek: telefonisch, online of op locatie]',
+      'Ja. U vertelt wat er speelt, wij stellen vragen, en daarna beslist u of u verder wilt. Het gesprek duurt 30 tot 60 minuten en is op locatie in Zeewolde.',
+  },
+  {
+    question: 'Waarom meld ik mijn kind aan bij Dynamic-IQ?',
+    answer:
+      'Bij Dynamic-IQ vinden de peergroepen plaats. Tifène van Zanten begeleidt daar de groepen. Via dynamic-iq.nl komt uw aanmelding meteen op de goede plek.',
   },
   {
     question: 'Waar vindt de begeleiding plaats?',
-    answer: '[AANVULLEN: locatie(s), werkgebied en of begeleiding online kan]',
+    answer: `De peergroepen zijn bij Dynamic-IQ, ${dynamicIq.location}. Parkeren kan gratis voor de deur.`,
   },
 ];
 ---
@@ -102,10 +110,10 @@ const faq = [
 >
   <PageHero
     title="Begeleiding voor hoogbegaafde en sensitieve kinderen"
-    lead="Wij helpen ouders, scholen en sportverenigingen zien wat een kind nodig heeft, zodat het weer met plezier leert en speelt."
+    lead="In een peergroep ontmoet uw kind kinderen die net zo denken. Met ouders, scholen en clubs kijken we wat een kind nodig heeft."
     image={homeGesprek}
     imageShape="landscape"
-    primary={{ href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' }}
+    primary={signUpCta}
     secondary={{ href: '#doelgroepen', label: 'Kies uw situatie' }}
   />
 
@@ -115,8 +123,8 @@ const faq = [
       Waar loopt het kind vast?
     </h2>
     <p class="text-body-lg text-ink-soft mb-12 max-w-[52ch]">
-      Elke omgeving vraagt iets anders. Het doel is steeds hetzelfde: een kind dat weer met plezier
-      leert, speelt en presteert.
+      Elke omgeving vraagt iets anders. Waar we naar toe werken, is steeds hetzelfde: een kind dat
+      met plezier leert en speelt.
     </p>
     <div class="grid gap-6 lg:grid-cols-12">
       <article
@@ -135,8 +143,8 @@ const faq = [
             Uw kind presteert onder zijn kunnen of trekt zich terug, en u weet niet hoe u het helpt.
           </p>
           <p class="text-body text-ink-soft">
-            Met individuele coaching of een peergroep – een groep kinderen die net zo denken en
-            voelen – komt er weer rust in huis.
+            In een peergroep, een groep kinderen die net zo denken en voelen, hoeft het zich niet
+            aan te passen om erbij te horen.
           </p>
           <div class="mt-auto pt-2">
             <Button href="/voor-ouders/" variant="link">Voor ouders</Button>
@@ -182,8 +190,8 @@ const faq = [
       Elk kind verdient het om begrepen en gezien te worden.
     </p>
     <p class="text-body-lg text-ink-soft">
-      Hoe langer een kind zich niet begrepen voelt, hoe verder het zich terugtrekt: thuis, op school
-      en op de club. [AANVULLEN: laten toetsen door de begeleiders]
+      Een kind dat zich niet begrepen voelt, past zich aan of trekt zich terug: thuis, op school en
+      op de club.
     </p>
   </Section>
 
@@ -225,9 +233,7 @@ const faq = [
       </div>
       <div class="lg:col-span-7">
         <GuideCard
-          name="[AANVULLEN: naam van de begeleider]"
-          role="[AANVULLEN: rol en opleiding]"
-          background="[AANVULLEN: achtergrond en ervaring met hoogbegaafde en sensitieve kinderen, alleen met bron]"
+          {...begeleidingGuide}
           ctaHref="/over-ons/"
           ctaLabel="Meer over ons"
           ctaVariant="secondary"
@@ -236,41 +242,38 @@ const faq = [
     </div>
   </Section>
 
+  <DynamicIq tone="tint" />
+
   <!-- Partners (src/data/partners.ts) -->
   <Section tone="canvas" labelledby="partners-titel">
     <div class="mb-10 max-w-[60ch]">
       <h2 id="partners-titel" class="text-h2 font-display text-ink mb-5">Samen met partners</h2>
       <p class="text-body-lg text-ink-soft">
-        Voor begeleiding werkt Talent2Empower samen met deze organisaties uit het werkveld van
-        hoogbegaafdheid.
+        Naast Dynamic-IQ werkt Talent2Empower samen met deze organisaties.
       </p>
     </div>
     <PartnerList partners={partners} />
-    <p class="text-small text-ink-muted mt-8">
-      [AANVULLEN: wat de samenwerking per partner inhoudt, bijvoorbeeld doorverwijzen of samen
-      begeleiden]
-    </p>
   </Section>
 
   <!-- The plan -->
-  <Section tone="tint" labelledby="plan-titel">
+  <Section tone="white" labelledby="plan-titel">
     <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
     <div class="mt-12">
-      <Button href="/contact/?voor=ouders">Plan een kennismakingsgesprek</Button>
+      <Button href={signUpCta.href}>{signUpCta.label}</Button>
     </div>
   </Section>
 
-  <Section tone="white" width="narrow" labelledby="faq-titel">
+  <Section tone="canvas" width="narrow" labelledby="faq-titel">
     <h2 id="faq-titel" class="text-h2 font-display text-ink mb-8">Veelgestelde vragen</h2>
     <Faq items={faq} />
   </Section>
 
   <CtaPanel
-    title="Begin met een gesprek"
-    text="Vertel ons wat er speelt bij uw kind, uw klas of uw club. U hoort binnen [AANVULLEN: reactietermijn] van ons."
-    primary={{ href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' }}
-    secondary={{ href: '/checklist-ouders/', label: 'Download de checklist' }}
+    title="Begin met een kennismaking"
+    text="Aanmelden gaat via dynamic-iq.nl. Hebt u eerst een vraag, dan stelt u die daar ook."
+    primary={signUpCta}
+    secondary={questionCta}
     otherAudiences
   />
 </BaseLayout>

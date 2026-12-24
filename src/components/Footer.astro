@@ -1,15 +1,24 @@
 ---
 // Site footer in the umbrella brand colours. Columns come from src/data/offerings.ts.
 import Icon from './Icon.astro';
+import { dynamicIq } from '../data/dynamic-iq';
 import { offerings } from '../data/offerings';
+import { partners } from '../data/partners';
+import { getArticles } from '../lib/articles';
 
 const currentYear = new Date().getFullYear();
 const begeleiding = offerings.find((o) => o.children);
 const otherOfferings = offerings.filter((o) => !o.children);
+const hasArticles = (await getArticles()).length > 0;
 const general = [
   { href: '/over-ons/', label: 'Over ons' },
-  { href: '/kennisbank/', label: 'Kennisbank' },
+  // Only once there is something to read.
+  ...(hasArticles ? [{ href: '/kennisbank/', label: 'Kennisbank' }] : []),
   { href: '/contact/', label: 'Contact' },
+];
+const network = [
+  { name: dynamicIq.name, href: dynamicIq.site },
+  ...partners.map(({ name, url, page }) => ({ name, href: page ?? url })),
 ];
 const linkClass =
   'inline-block py-2 text-on-dark-soft underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white';
@@ -18,10 +27,10 @@ const linkClass =
 <footer class="bg-brand-strong text-white">
   <div class="mx-auto max-w-container-max px-margin-mobile py-16 md:px-margin-desktop md:py-20">
     <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-      <div class="lg:col-span-4">
+      <div class="lg:col-span-3">
         <p class="font-display text-h3 font-bold mb-4" translate="no">Talent2Empower</p>
         <p class="text-body text-on-dark-soft max-w-[38ch] mb-6">
-          Talent zien en laten groeien: begeleiding voor hoogbegaafde en sensitieve kinderen,
+          Talent zien en laten groeien: peergroepen voor hoogbegaafde en sensitieve kinderen,
           watersportlessen en turnfotografie.
         </p>
         <p class="flex items-center gap-3">
@@ -66,7 +75,7 @@ const linkClass =
           }
         </ul>
       </nav>
-      <nav class="lg:col-span-3" aria-label="Voettekst Talent2Empower">
+      <nav class="lg:col-span-2" aria-label="Voettekst Talent2Empower">
         <p class="text-label text-brand-on-dark mb-3" translate="no">Talent2Empower</p>
         <ul class="space-y-1">
           {
@@ -80,11 +89,36 @@ const linkClass =
           }
         </ul>
       </nav>
+      <nav class="lg:col-span-2" aria-label="Voettekst partners">
+        <p class="text-label text-brand-on-dark mb-3">Samen met</p>
+        <ul class="space-y-1">
+          {
+            network.map(({ name, href }) => {
+              const external = href.startsWith('http');
+              return (
+                <li>
+                  <a
+                    class={linkClass}
+                    href={href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener' : undefined}
+                  >
+                    <span translate="no">{name}</span>
+                    {external && <span class="sr-only"> (opent in een nieuw venster)</span>}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
     </div>
     <div
       class="mt-12 flex flex-col gap-4 border-t border-white/15 pt-8 text-small md:flex-row md:items-center md:justify-between"
     >
-      <p class="text-on-dark-soft">© {currentYear} Talent2Empower. Alle rechten voorbehouden.</p>
+      <p class="text-on-dark-soft">
+        © {currentYear} Talent2Empower, Muiderweg 57, Zeewolde. KvK 96595272.
+      </p>
       <div class="flex gap-6">
         <a class={linkClass} href="/privacy/">Privacyverklaring</a>
         <a class={linkClass} href="/voorwaarden/">Algemene voorwaarden</a>

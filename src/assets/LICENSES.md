@@ -35,6 +35,12 @@ The four watersport photos (ticket H-07, owner decision O-15) show adults only. 
 downloaded on 24 September 2026 at 2000px width (the Makkum photo at 1200px, portrait). The
 wing in `watersport-wingfoil-grijze-zee.jpg` carries a small printed size and brand mark.
 
+## Portrait and film
+
+`photos/tifene.jpg`: portrait of Tifène van Zanten, supplied by the owner (also on dynamic-iq.nl).
+`photos/hero-film-still.jpg` and `public/media/hero-film*.mp4`: made from `ouders-houten-puzzel.jpg`,
+`watersport-windsurf-meer-zonsondergang.jpg` and our own `kopie-van-dsc-0568.webp`.
+
 ## Portfolio photos (`public/fotografie/`)
 
 Own work of Talent2Empower, processed by `scripts/build-photos.mjs`. Photos in which a minor is

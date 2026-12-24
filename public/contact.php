@@ -3,7 +3,8 @@
  * Form handler for talent2empower.nl (Strato, PHP 8).
  *
  * Handles two kinds of posts:
- *  - the contact form on /contact/ (name, e-mail, audience, message, consent);
+ *  - the contact form on /contact/ (name, e-mail, subject, message, consent), for watersport and
+ *    fotografie only: begeleiding is handled by Dynamic-IQ;
  *  - download requests for a lead magnet (name, e-mail, consent), identified by the hidden
  *    field "download" and listed in DOWNLOADS below.
  * Both are validated, sent as plain-text e-mail with PHP mail() and redirected to their
@@ -23,12 +24,8 @@ const THANKS_URL = '/contact/bedankt/';
 const MIN_SECONDS = 3;
 
 const AUDIENCES = [
-    'ouders' => 'Ouder',
-    'scholen' => 'School',
-    'sport' => 'Sportvereniging',
     'watersport' => 'Watersportlessen',
     'fotografie' => 'Fotoshoot',
-    'anders' => 'Anders',
 ];
 
 // Lead magnets: form page, thank-you page (with the download link) and title for the mail.

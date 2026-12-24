@@ -8,8 +8,11 @@ import Faq from '../components/Faq.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import Img from '../components/Img.astro';
-import PageHero from '../components/PageHero.astro';
+import HomeHero from '../components/HomeHero.astro';
+import Network from '../components/Network.astro';
 import Section from '../components/Section.astro';
+import { dynamicIq, signUpCta } from '../data/dynamic-iq';
+import { guide } from '../data/guide';
 import { offeringById, offerings } from '../data/offerings';
 import { offeringImages } from '../data/offering-images';
 
@@ -20,20 +23,21 @@ const faq = [
   {
     question: 'Wat doet Talent2Empower?',
     answer:
-      'Talent2Empower begeleidt hoogbegaafde en sensitieve kinderen en werkt met hun ouders, scholen en sportverenigingen. Daarnaast geeft Talent2Empower windsurf- en wingfoillessen en maakt het turnfoto’s voor sporters en verenigingen.',
+      'Drie dingen: peergroepen voor hoogbegaafde en sensitieve kinderen, windsurf- en wingfoillessen, en turnfotografie. De peergroepen zijn bij Dynamic-IQ in Zeewolde.',
   },
   {
     question: 'Kan ik meerdere diensten combineren?',
-    answer: '[AANVULLEN: of en hoe begeleiding, lessen en fotografie te combineren zijn]',
+    answer:
+      'Ze staan los van elkaar. Voor een les op het water of een fotoshoot neemt u rechtstreeks contact op, voor de peergroepen meldt u uw kind aan bij Dynamic-IQ.',
   },
   {
     question: 'Waar is Talent2Empower actief?',
-    answer: '[AANVULLEN: werkgebied en locaties per dienst]',
+    answer: `Vooral in en rond Zeewolde. De peergroepen zijn op ${dynamicIq.location}. De plek voor een les of fotoshoot spreken we samen af.`,
   },
   {
     question: 'Hoe neem ik contact op?',
     answer:
-      'Via het contactformulier of per e-mail via info@talent2empower.nl. Kies in het formulier waar uw vraag over gaat, dan weten we meteen waarmee we u kunnen helpen.',
+      'Voor watersport en fotografie gebruikt u het contactformulier of mailt u naar info@talent2empower.nl. Voor de peergroepen gaat u naar dynamic-iq.nl.',
   },
 ];
 ---
@@ -42,21 +46,17 @@ const faq = [
   title="Begeleiding, watersport en turnfotografie"
   description="Talent2Empower begeleidt hoogbegaafde en sensitieve kinderen, geeft windsurf- en wingfoillessen en maakt turnfoto’s voor sporters en verenigingen."
 >
-  <PageHero
-    variant="gallery"
+  <HomeHero
     title="Talent zien en laten groeien"
-    lead="Talent2Empower begeleidt hoogbegaafde en sensitieve kinderen, geeft windsurf- en wingfoillessen en fotografeert turnsport."
-    gallery={[offeringImages.begeleiding, offeringImages.watersport, offeringImages.fotografie]}
-    primary={{ href: '/contact/', label: 'Neem contact op' }}
-    secondary={{ href: '#aanbod', label: 'Bekijk het aanbod' }}
+    lead="Peergroepen voor hoogbegaafde en sensitieve kinderen, lessen op het water en turnfotografie. Vanuit Zeewolde."
+    primary={{ href: '#aanbod', label: 'Bekijk het aanbod' }}
+    secondary={{ href: '/over-ons/', label: 'Over Tifène' }}
   />
 
   <!-- The offerings, each card in its own accent -->
   <Section id="aanbod" tone="white" labelledby="aanbod-titel">
     <h2 id="aanbod-titel" class="text-h2 font-display text-ink mb-4">Wat Talent2Empower doet</h2>
-    <p class="text-body-lg text-ink-soft mb-12 max-w-[52ch]">
-      Drie manieren om talent te laten groeien. Kies waar u naar zoekt.
-    </p>
+    <p class="text-body-lg text-ink-soft mb-12 max-w-[52ch]">Kies waar u naar zoekt.</p>
 
     <div class="grid gap-6">
       <article
@@ -76,8 +76,8 @@ const faq = [
           </p>
           <h3 class="text-h2 font-display text-ink">Voor hoogbegaafde en sensitieve kinderen</h3>
           <p class="text-body-lg text-ink-soft max-w-[55ch]">
-            Coaching en peergroepen voor kinderen die vastlopen, en programma’s voor hun ouders,
-            scholen en sportverenigingen.
+            In een peergroep ontmoet uw kind kinderen die net zo denken. Elke vrijdagmiddag bij
+            Dynamic-IQ in Zeewolde, voor kinderen van {dynamicIq.ages}.
           </p>
           <ul class="grid gap-x-8 sm:grid-cols-2">
             {
@@ -90,6 +90,9 @@ const faq = [
               ))
             }
           </ul>
+          <div class="pt-2">
+            <Button href={signUpCta.href}>{signUpCta.label}</Button>
+          </div>
         </div>
       </article>
 
@@ -133,8 +136,8 @@ const faq = [
     <h2 id="waarom-titel" class="text-h2 font-display text-ink mb-6">Waarom Talent2Empower</h2>
     <p class="text-body-lg text-ink-soft">
       Talent groeit als iemand het ziet. Dat is de rode draad in alles wat Talent2Empower doet: in
-      de begeleiding van een kind dat vastloopt, in een les op het water waar u leert vallen en
-      opstaan, en in een foto die het moment vastlegt waarop een sprong lukt.
+      de begeleiding van een kind dat anders denkt, in een les op het water en in een foto van een
+      sprong die lukt.
     </p>
     <p class="mt-10 border-l-4 border-primary pl-6 font-display text-h3 text-primary text-balance">
       Elk kind verdient het om begrepen en gezien te worden.
@@ -149,15 +152,15 @@ const faq = [
           Wie achter Talent2Empower staat
         </h2>
         <p class="text-body-lg text-ink-soft">
-          [AANVULLEN: wie Talent2Empower is, en hoe begeleiding, watersport en fotografie bij elkaar
-          komen]
+          Tifène van Zanten begeleidt peergroepen, regelt de lessen op het water en maakt
+          turnfoto’s. Voor watersport en fotografie hebt u rechtstreeks contact.
         </p>
       </div>
       <div class="lg:col-span-7">
         <GuideCard
-          name="[AANVULLEN: naam]"
-          role="[AANVULLEN: rollen: begeleider, instructeur, fotograaf]"
-          background="[AANVULLEN: opleiding, certificering en ervaring per vak, alleen met bron]"
+          {...guide}
+          role="Talent2Empower"
+          background="In Zeewolde begeleidt Tifène op vrijdagmiddag de peergroepen van Dynamic-IQ, samen met Claudia Benmesahel-Kruidbos."
           ctaHref="/over-ons/"
           ctaLabel="Meer over ons"
           ctaVariant="secondary"
@@ -166,14 +169,16 @@ const faq = [
     </div>
   </Section>
 
+  <Network />
+
   <Section tone="canvas" width="narrow" labelledby="faq-titel">
     <h2 id="faq-titel" class="text-h2 font-display text-ink mb-8">Veelgestelde vragen</h2>
     <Faq items={faq} />
   </Section>
 
   <CtaPanel
-    title="Begin met een gesprek"
-    text="Vertel waar u naar zoekt: begeleiding, een les op het water of een fotoshoot. U hoort binnen [AANVULLEN: reactietermijn] van ons."
+    title="Waar kunnen we u mee helpen?"
+    text="Voor een les op het water of een fotoshoot stuurt u ons een bericht. Voor de peergroepen meldt u uw kind aan bij Dynamic-IQ."
     primary={{ href: '/contact/', label: 'Neem contact op' }}
     links={offerings.map((offering) => ({
       intro: `${offering.label}:`,

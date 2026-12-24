@@ -14,7 +14,7 @@ editorial canvas, sentence-case eyebrows, FAQ rows, tight display tracking) and 
 ## 1. Design read
 
 Redesign that preserves the brand, for a Dutch trust service around children, with a calm,
-human, expert language. Dials: variance 4, motion 3, density 4. Trust and accessibility beat
+human, expert language. Dials: variance 4, motion 4, density 4. Trust and accessibility beat
 novelty: quiet constraints win over aesthetics.
 
 What the design must do, in order:
@@ -130,13 +130,19 @@ rgba(0,81,68,.08)`), for the guide card, raised cards and the mobile menu. Every
 
 ## 6. Motion
 
-Dial 3: nothing moves on its own.
+Dial 4: calm movement that guides the eye (owner request, December 2026).
+
+- **Home film** (`HomeHero`, source `motion/`): 15 s, silent, one per site. Starts after page load,
+  rests out of view, has a pause button. The still is its first frame.
+- **Scroll reveal** (`src/scripts/reveal.ts`): headings, cards and steps below the fold rise 20px,
+  once. Nothing already on screen moves, and without JavaScript nothing is hidden.
+- **Hero settle:** the full-bleed photo eases from 106% to 100%, once.
 
 - Transitions of 150–200ms, `ease-out`, on `color`, `background-color`, `border-color`,
   `box-shadow` and `transform` only, on hover, active and focus-visible. Never
   `transition-all`.
 - Press feedback: `translate-y-px` on buttons.
-- No scroll reveal, no parallax, no bouncing cues, no hover lifts on cards.
+- No parallax, no bouncing cues, no hover lifts on cards.
 - Everything is disabled under `prefers-reduced-motion: reduce` (global rule in
   `global.css`); smooth scrolling only under `no-preference`.
 

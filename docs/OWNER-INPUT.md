@@ -29,6 +29,42 @@ O-tickets stay open until the owner replaces a default with a real answer.
 | O-15 | Watersport photos | The live images are 512px AI renders. **Default:** licensed stock photos of adults (no children, no readable logos) until real lesson photos exist; recorded in `src/assets/LICENSES.md`. | Photos to be chosen by the owner. |
 | O-16 | Partners for begeleiding | **Confirmed by the owner (24 September 2026):** Talent2Empower works with De Interactie (deinteractie.nl), CoFun (cofun.nl) and Dynamic-IQ (dynamic-iq.nl). Shown as text cards with a one-line description taken from each partner's own site (`src/data/partners.ts`). **Open:** what each partnership involves (referral, joint guidance, CoFun implementation); whether the peergroepen on /voor-ouders/ are the Dynamic-IQ peergroepen; how Dynamic-IQ writes its name; permission to show partner logos. **Note:** cofun.nl has an expired TLS certificate (24 September 2026), so visitors get a browser warning when they follow the link. | Partnerships yes; details no. |
 
+## Update 24 December 2026
+
+This section wins where it differs from the table above.
+
+**Confirmed by the owner**
+
+| Fact | Value |
+| --- | --- |
+| Person | Tifène van Zanten, with the portrait that is also on dynamic-iq.nl |
+| Address and KvK | Muiderweg 57, Zeewolde; 96595272 |
+| Form messages | info@talent2empower.nl |
+| Prices for watersport and fotografie | In overleg |
+| Testimonials | None |
+| Begeleiding | Dynamic-IQ is where it really takes place. This site shows the work and sends people to dynamic-iq.nl to sign up |
+| Personal contact | Only for watersport and turnfotografie |
+| Numbers | Default numbers are fine, as long as they promise nothing |
+| Session photos of Dynamic-IQ | Stay on dynamic-iq.nl only; never use them on this site (the portrait of Tifène is the exception) |
+
+**Taken from dynamic-iq.nl (24 December 2026), kept in `src/data/dynamic-iq.ts`:** groups, ages,
+times, location, prices, the shape of a session, the kennismaking of 30 to 60 minutes, funding
+routes. Dynamic-IQ offers peergroepen only, so individuele coaching is no longer offered here.
+
+**Default numbers, chosen by the web team, not yet checked by the owner**
+
+| Where | Default |
+| --- | --- |
+| Watersport | From about 8 years; 1 to 4 people; about 2 hours; May to September; around Zeewolde; swimming diplomas A and B as a guideline |
+| Fotografie | Delivery in about 2 to 3 weeks; Zeewolde and surroundings; "ongeveer" 90 minutes and 15 photos |
+| Sportverenigingen | Youth members of 4 to 18 |
+| Reply time | "Meestal binnen enkele werkdagen" |
+| Voorwaarden (concept) | Proposal valid 14 days; payment within 14 days; free cancellation until 48 hours before |
+| Privacy (concept) | Messages 12 months; lesson and shoot data 2 years; invoices 7 years |
+
+**Still open:** approval of the two legal pages, O-12 (parental consent for recognisable minors),
+certification of the instructor (not mentioned on the site).
+
 ## How to update this file
 
 Replace a row's decision with the real answer, set "Confirmed fact?" to **Yes** with the date,

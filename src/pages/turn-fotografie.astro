@@ -1,17 +1,20 @@
 ---
 // Turnfotografie, in the fotografie accent (DESIGN.md → Offerings and themes). Gallery hero and
 // a portfolio from the photo pipeline; packages from the live page (new_additions), rewritten in
-// u-form; prices and unconfirmed details are [AANVULLEN]. Ticket H-03.
+// u-form; prices in overleg (owner, 24 December 2026), other numbers are default indications
+// (docs/OWNER-INPUT.md, O-14). Tickets H-03, I-01.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import CtaPanel from '../components/CtaPanel.astro';
 import Faq from '../components/Faq.astro';
+import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import photos from '../data/fotografie-manifest.json';
+import { guide } from '../data/guide';
 import { offeringById } from '../data/offerings';
 import { offeringImages } from '../data/offering-images';
 
@@ -28,21 +31,29 @@ const packages = [
       'Online bestelsysteem voor ouders',
       'Marketingmateriaal voor de club',
     ],
-    price: '[AANVULLEN: prijs of prijsfactoren]',
+    price: 'Prijs in overleg',
   },
   {
     title: 'Atleet Focus',
     icon: 'person',
     text: 'Een persoonlijke sessie van één op één, die de vorm en vooruitgang van één turnster of turner vastlegt.',
-    includes: ['Shoot van 90 minuten', '15 bewerkte foto’s in hoge resolutie', 'Social-mediakit'],
-    price: '[AANVULLEN: prijs]',
+    includes: [
+      'Shoot van ongeveer 90 minuten',
+      'Ongeveer 15 bewerkte foto’s in hoge resolutie',
+      'Uitsneden voor sociale media',
+    ],
+    price: 'Prijs in overleg',
   },
   {
     title: 'Wedstrijdverslaglegging',
     icon: 'emoji_events',
     text: 'Actiefoto’s tijdens toernooien en kampioenschappen, van de aanloop tot de landing.',
-    includes: ['[AANVULLEN: wat de vereniging of sporter ontvangt]'],
-    price: '[AANVULLEN: prijs of prijsfactoren]',
+    includes: [
+      'Foto’s van de onderdelen die we afspreken',
+      'Een selectie bewerkte foto’s, digitaal geleverd',
+      'Gebruik door de club in overleg',
+    ],
+    price: 'Prijs in overleg',
   },
 ];
 
@@ -61,32 +72,35 @@ const steps = [
   },
   {
     title: 'Levering',
-    text: 'U ontvangt de bewerkte foto’s [AANVULLEN: hoe en binnen welke termijn].',
+    text: 'U ontvangt de bewerkte foto’s digitaal. Reken op ongeveer twee tot drie weken.',
   },
 ];
 
 const faq = [
   {
     question: 'Wat kost een fotoshoot?',
-    answer: '[AANVULLEN: prijzen per pakket, of waar de prijs van afhangt]',
+    answer:
+      'De prijs bepalen we in overleg. Die hangt af van de duur, het aantal sporters, het aantal foto’s en de reisafstand. U krijgt vooraf een voorstel, zodat u weet waar u aan toe bent.',
   },
   {
     question: 'Hoe gaat u om met foto’s van kinderen?',
     answer:
-      '[AANVULLEN: hoe u toestemming van ouders vraagt en vastlegt, en wie de foto’s te zien krijgt]',
+      'Van kinderen hebben we toestemming van een ouder of verzorger nodig. Bij een clubdag of wedstrijd spreken we vooraf met de vereniging af hoe zij die toestemming regelt, en wie de foto’s te zien krijgt. Wilt u dat een foto van uw kind van deze website verdwijnt, laat het ons dan weten.',
   },
   {
     question: 'Mag ik de foto’s op sociale media delen?',
-    answer: '[AANVULLEN: gebruiksrechten voor sporters, ouders en verenigingen]',
+    answer:
+      'Voor eigen gebruik kan dat meestal. Staan er andere kinderen op, vraag dan eerst hun ouders. Gebruik door een club of sponsor spreken we vooraf af.',
   },
   {
     question: 'Waarom staat er een watermerk op de foto’s?',
     answer:
-      'De foto’s op deze website zijn voorbeelden. De volledige foto’s in hoge resolutie zijn op aanvraag beschikbaar. [AANVULLEN: of geleverde foto’s zonder watermerk zijn]',
+      'De foto’s op deze website zijn voorbeelden. De volledige foto’s in hoge resolutie zijn op aanvraag beschikbaar.',
   },
   {
     question: 'Waar fotografeert u?',
-    answer: '[AANVULLEN: werkgebied en reiskosten]',
+    answer:
+      'In Zeewolde en omgeving. Verder weg kan in overleg; dan tellen de reiskosten mee in het voorstel.',
   },
 ];
 ---
@@ -94,13 +108,13 @@ const faq = [
 <BaseLayout
   theme="fotografie"
   title="Turnfotografie voor sporters en verenigingen"
-  description="Turnfoto’s van training en wedstrijd: elke sprong, draai en landing scherp in beeld. Voor turnsters, turners, ouders en verenigingen."
+  description="Turnfoto’s van training, wedstrijd en clubdag, in Zeewolde en omgeving. Voor turnsters, turners, ouders en verenigingen."
 >
   <PageHero
     variant="gallery"
     eyebrow="Turnfotografie"
     title="De kracht van beweging, vastgelegd"
-    lead="Foto’s van turnsters en turners in training en wedstrijd: elke sprong, draai en landing scherp in beeld. Voor sporters, ouders en verenigingen."
+    lead="Foto’s van turnsters en turners in training en wedstrijd. Voor sporters, ouders en verenigingen."
     gallery={[offeringImages.fotografie]}
     primary={directCta}
     secondary={{ href: '#portfolio', label: 'Bekijk het portfolio' }}
@@ -177,9 +191,14 @@ const faq = [
   <Section tone="canvas" labelledby="plan-titel">
     <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
-    <p class="text-small text-ink-muted mt-8">[AANVULLEN: klopt dit verloop?]</p>
-    <div class="mt-8">
-      <Button href={directCta.href}>{directCta.label}</Button>
+    <div class="mt-12 max-w-3xl">
+      <GuideCard
+        {...guide}
+        role="Uw contact voor fotografie"
+        background="U spreekt rechtstreeks met Tifène over het moment, de plek en wat u met de foto’s wilt doen."
+        ctaHref={directCta.href}
+        ctaLabel={directCta.label}
+      />
     </div>
   </Section>
 
@@ -190,7 +209,7 @@ const faq = [
 
   <CtaPanel
     title="Leg het moment vast"
-    text="Vertel welk moment u wilt vastleggen: een training, een wedstrijd of een clubdag. U hoort binnen [AANVULLEN: reactietermijn] van ons."
+    text="Vertel welk moment u wilt vastleggen: een training, een wedstrijd of een clubdag. Meestal hoort u binnen enkele werkdagen van ons."
     primary={directCta}
   />
 </BaseLayout>

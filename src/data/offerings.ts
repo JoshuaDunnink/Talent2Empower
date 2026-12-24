@@ -2,6 +2,8 @@
 // footer and the contact form. Adding an offering = one entry here + its page + a theme in
 // src/styles/theme.css (DESIGN.md → Offerings and themes).
 
+import { signUpCta } from './dynamic-iq';
+
 export type ThemeId = 'begeleiding' | 'watersport' | 'fotografie';
 
 export interface Link {
@@ -21,8 +23,9 @@ export interface Offering {
   icon: string;
   /** The offering's direct CTA: the same label everywhere for this offering. */
   cta: Link;
-  /** Value of the "Waar gaat uw vraag over?" field on /contact/. */
-  contactValue: string;
+  /** Value of the "Waar gaat uw vraag over?" field on /contact/. Begeleiding has none: its
+   *  sign-ups and questions go to Dynamic-IQ. */
+  contactValue?: string;
   /** Sub-pages, shown in the menu under the offering. */
   children?: Link[];
 }
@@ -33,10 +36,9 @@ export const offerings: Offering[] = [
     label: 'Begeleiding',
     href: '/begeleiding/',
     summary:
-      'Begeleiding voor hoogbegaafde en sensitieve kinderen, en programma’s voor hun ouders, scholen en sportverenigingen.',
+      'Peergroepen voor hoogbegaafde en sensitieve kinderen, en ondersteuning voor scholen en sportverenigingen.',
     icon: 'psychology',
-    cta: { href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' },
-    contactValue: 'ouders',
+    cta: signUpCta,
     children: [
       { href: '/voor-ouders/', label: 'Voor ouders' },
       { href: '/voor-scholen/', label: 'Voor scholen' },
@@ -48,10 +50,9 @@ export const offerings: Offering[] = [
     id: 'watersport',
     label: 'Watersport',
     href: '/watersport/',
-    summary:
-      'Windsurf- en wingfoillessen, voor wie op het water wil leren vallen, opstaan en rust bewaren.',
+    summary: 'Windsurf- en wingfoillessen, voor beginners en voor wie verder wil.',
     icon: 'waves',
-    cta: { href: '/contact/?voor=watersport', label: 'Boek uw eerste les' },
+    cta: { href: '/contact/?voor=watersport', label: 'Vraag een les aan' },
     contactValue: 'watersport',
   },
   {

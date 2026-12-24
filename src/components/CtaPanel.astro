@@ -17,7 +17,7 @@ interface Props {
   text: string;
   primary: Cta;
   secondary?: Cta;
-  /** On pages for every audience: show the schools' and clubs' own CTA as text links. */
+  /** On pages for every audience: link to the pages for schools and clubs. */
   otherAudiences?: boolean;
   /** Other audiences' or offerings' own CTAs, as text links under the text. */
   links?: TextLink[];
@@ -30,13 +30,13 @@ if (otherAudiences) {
   links.push(
     {
       intro: 'Voor scholen:',
-      href: '/contact/?voor=scholen',
-      label: 'Plan een adviesgesprek voor uw school',
+      href: '/voor-scholen/',
+      label: 'Bekijk wat we doen',
     },
     {
       intro: 'Voor sportverenigingen:',
-      href: '/contact/?voor=sport',
-      label: 'Plan een gesprek over uw trainers',
+      href: '/voor-sportverenigingen/',
+      label: 'Bekijk wat we doen',
     }
   );
 }

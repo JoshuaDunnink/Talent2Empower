@@ -596,6 +596,20 @@ Talent2Empower as one site with one design system (`DESIGN.md` section 12).
       "ons programma".
 - [ ] What each partnership involves, and whether the peergroepen are Dynamic-IQ's (O-16).
 
+### I-01 Dynamic-IQ handles sign-ups, facts filled in, motion
+
+- [x] Begeleiding pages show the work and send visitors to dynamic-iq.nl; facts in one file.
+- [x] Contact form for watersport and fotografie only.
+- [x] All `[AANVULLEN]` gone from the published pages and the checklist pdf.
+- [x] Home film, scroll reveal, hero settle; all off under reduced motion.
+- [x] Upload folder corrected to `/talent2empower/`.
+- [x] Dynamic-IQ, De Interactie and CoFun named together on home, /voor-scholen/ and /over-ons/
+      (`Network`) and in the footer of every page.
+- [ ] CoFun renews the certificate of cofun.nl (expired 7 September 2026). Until then our links go
+      to /cofun/ first (`page` in `src/data/partners.ts`).
+- [ ] Owner checks the default numbers and approves both legal pages (`OWNER-INPUT.md`).
+- [ ] The three draft articles still describe coaching; rewrite before publishing.
+
 ## Ticket index
 
 | ID | Title | Sprint | Effort | Needs owner |
@@ -641,3 +655,4 @@ Talent2Empower as one site with one design system (`DESIGN.md` section 12).
 | H-06 | Documentation | 6 | S | – |
 | H-07 | Watersport photos | 6 | S | O-15 |
 | H-08 | Partners | 6 | S | O-16 |
+| I-01 | Dynamic-IQ handles sign-ups, facts, motion | 7 | L | O-12, legal pages |

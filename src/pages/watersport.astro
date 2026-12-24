@@ -1,17 +1,19 @@
 ---
 // Watersport: windsurf and wingfoil lessons, in the watersport accent (DESIGN.md → Offerings and
-// themes). Content from the live page (new_additions), rewritten in u-form; unconfirmed claims
-// (certification, gear, locations, safety protocol) are [AANVULLEN]. Ticket H-02.
+// themes). Numbers under `practical` are default indications (docs/OWNER-INPUT.md, O-13), worded
+// as such: no promises, no claims about certification or gear. Ticket H-02, I-01.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import CtaPanel from '../components/CtaPanel.astro';
 import Faq from '../components/Faq.astro';
+import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import Img from '../components/Img.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import { offeringById } from '../data/offerings';
+import { guide, replyHint } from '../data/guide';
 import { watersportImages } from '../data/offering-images';
 
 const { cta: directCta } = offeringById('watersport');
@@ -53,46 +55,52 @@ const steps = [
   },
   {
     title: 'Verder op het water',
-    text: 'Wilt u verder, dan bouwen we les voor les op. Van de eerste slag tot [AANVULLEN: wat gevorderden leren].',
+    text: 'Wilt u verder, dan bouwen we les voor les op. U bepaalt zelf waar u aan wilt werken.',
   },
 ];
 
 const practical = [
-  { term: 'Voor wie', detail: 'Beginners en gevorderden. [AANVULLEN: minimumleeftijd]' },
-  { term: 'Waar', detail: '[AANVULLEN: locatie of spots]' },
-  { term: 'Wanneer', detail: '[AANVULLEN: seizoen en lestijden]' },
-  { term: 'Materiaal', detail: '[AANVULLEN: wat u krijgt en wat u zelf meeneemt]' },
-  { term: 'Instructeur', detail: '[AANVULLEN: naam, certificering en ervaring, alleen met bron]' },
-  { term: 'Veiligheid', detail: '[AANVULLEN: afspraken over veiligheid, weer en wind]' },
-  { term: 'Prijs', detail: '[AANVULLEN: prijs per les of pakket]' },
+  { term: 'Voor wie', detail: 'Beginners en gevorderden, als richtlijn vanaf 8 jaar.' },
+  { term: 'Groep', detail: 'Alleen of met een klein groepje, meestal 1 tot 4 personen.' },
+  { term: 'Duur', detail: 'Reken op ongeveer 2 uur, met omkleden en opbouwen erbij.' },
+  {
+    term: 'Seizoen',
+    detail: 'Meestal van mei tot en met september, als wind en weer het toelaten.',
+  },
+  { term: 'Waar', detail: 'In de omgeving van Zeewolde. De plek kiezen we op de wind.' },
+  { term: 'Prijs', detail: 'In overleg. Die hangt af van de duur, de groep en het materiaal.' },
 ];
 
 const faq = [
   {
     question: 'Heb ik ervaring nodig?',
     answer:
-      'Nee. De lessen zijn er voor beginners en voor wie verder wil komen. In het kennismakingsgesprek bespreken we wat u al kunt.',
+      'Nee. De lessen zijn er voor beginners en voor wie verder wil komen. Vooraf bespreken we wat u al kunt.',
   },
   {
     question: 'Windsurfen of wingfoilen: waar begin ik mee?',
     answer:
-      '[AANVULLEN: advies aan beginners, bijvoorbeeld of windsurfen een goede basis is voor wingfoilen]',
+      'Hebt u nog nooit op een plank gestaan, dan is windsurfen vaak een rustige eerste stap. U leert hoe wind en balans samenwerken. Trekt wingfoilen u meer, dan bespreken we of u daar meteen mee begint.',
   },
   {
     question: 'Moet ik goed kunnen zwemmen?',
-    answer: '[AANVULLEN: eisen aan zwemvaardigheid]',
+    answer:
+      'Ja. U valt regelmatig in het water, dus u moet zich daar goed kunnen redden. Als richtlijn: minstens zwemdiploma A en B. Twijfelt u, vertel het ons dan vooraf.',
   },
   {
     question: 'Wat als er te weinig of te veel wind is?',
-    answer: '[AANVULLEN: wat er gebeurt bij ongeschikt weer: verzetten, andere les]',
+    answer:
+      'Dan zoeken we samen een ander moment. We kijken kort van tevoren naar de voorspelling, en bij onweer of te harde wind gaan we het water niet op.',
   },
   {
-    question: 'Wat moet ik meenemen?',
-    answer: '[AANVULLEN: kleding, wetsuit, zonnebrand, handdoek]',
+    question: 'Wat neem ik mee?',
+    answer:
+      'Zwemkleding, een handdoek, droge kleren en zonnebrand. Welk materiaal en welk wetsuit u nodig hebt, en wie dat regelt, spreken we vooraf af.',
   },
   {
     question: 'Kan ik ook met een groep komen?',
-    answer: '[AANVULLEN: groepslessen, bedrijfsuitjes of teams]',
+    answer:
+      'Een klein groepje kan meestal. Wilt u met meer mensen komen, dan overleggen we wat er mogelijk is.',
   },
 ];
 ---
@@ -100,7 +108,7 @@ const faq = [
 <BaseLayout
   theme="watersport"
   title="Windsurf- en wingfoillessen"
-  description="Leer windsurfen en wingfoilen, als beginner of als u verder wilt. Lessen waarin u leert vallen, opstaan en rust bewaren op het water."
+  description="Leer windsurfen en wingfoilen, als beginner of als u verder wilt. Lessen in de omgeving van Zeewolde, in overleg gepland."
 >
   <PageHero
     variant="fullbleed"
@@ -179,37 +187,37 @@ const faq = [
   <Section id="lessen" tone="white" labelledby="plan-titel">
     <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo verloopt een les</h2>
     <Steps steps={steps} />
-    <p class="text-small text-ink-muted mt-8">
-      [AANVULLEN: klopt dit verloop, en hoe lang duurt een les?]
-    </p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+    <div class="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
       <Button href={directCta.href}>{directCta.label}</Button>
-      <p class="text-small text-ink-muted">
-        Vrijblijvend. U hoort binnen [AANVULLEN: reactietermijn] van ons.
-      </p>
+      <p class="text-small text-ink-muted">Vrijblijvend. {replyHint}</p>
     </div>
   </Section>
 
-  <!-- Practical facts, all owner input -->
+  <!-- Practical indications -->
   <Section tone="tint" labelledby="praktisch-titel">
-    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-4">
-        <h2 id="praktisch-titel" class="text-h2 font-display text-ink mb-5">Praktisch</h2>
-        <p class="text-body-lg text-ink-soft">
-          Wat u wilt weten voordat u het water op gaat. Staat uw vraag er niet bij, stel hem dan
-          gerust.
-        </p>
-      </div>
-      <dl class="divide-y divide-line border-y border-line lg:col-span-8">
-        {
-          practical.map((item) => (
-            <div class="grid gap-1 py-4 sm:grid-cols-3 sm:gap-6">
-              <dt class="text-body font-semibold text-ink">{item.term}</dt>
-              <dd class="text-body text-ink-soft sm:col-span-2">{item.detail}</dd>
-            </div>
-          ))
-        }
-      </dl>
+    <h2 id="praktisch-titel" class="text-h2 font-display text-ink mb-5">Praktisch</h2>
+    <p class="text-body-lg text-ink-soft mb-10 max-w-[56ch]">
+      Dit zijn richtlijnen, zodat u weet waar u ongeveer op rekent. De afspraken maken we samen.
+    </p>
+    <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        practical.map((item) => (
+          <div class="rounded-2xl border border-line bg-surface p-5 md:p-6">
+            <dt class="text-h4 font-display text-ink mb-1">{item.term}</dt>
+            <dd class="text-body text-ink-soft">{item.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="mt-12 max-w-3xl">
+      <GuideCard
+        {...guide}
+        role="Uw contact voor de lessen"
+        background="U spreekt rechtstreeks met Tifène over uw ervaring, uw wensen en een moment dat past."
+        ctaHref={directCta.href}
+        ctaLabel={directCta.label}
+        ctaVariant="secondary"
+      />
     </div>
   </Section>
 
@@ -219,8 +227,8 @@ const faq = [
   </Section>
 
   <CtaPanel
-    title="Klaar voor het water?"
-    text="Laat weten wat u al kunt en wat u wilt leren. Dan plannen we samen uw eerste les."
+    title="Zin om het te proberen?"
+    text="Laat weten wat u al kunt en wat u wilt leren. Dan zoeken we samen een moment dat past."
     primary={directCta}
   />
 </BaseLayout>

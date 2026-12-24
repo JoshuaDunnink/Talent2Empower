@@ -1,0 +1,49 @@
+---
+// Hands visitors over to Dynamic-IQ, where the begeleiding takes place: the groups on the left,
+// price and sign-up on the right. All facts come from src/data/dynamic-iq.ts.
+import Button from './Button.astro';
+import Section from './Section.astro';
+import { dynamicIq, peerGroups, questionCta, signUpCta } from '../data/dynamic-iq';
+
+interface Props {
+  tone?: 'canvas' | 'white' | 'tint';
+}
+const { tone = 'tint' } = Astro.props;
+---
+
+<Section id="dynamic-iq" tone={tone} labelledby="dynamic-iq-titel">
+  <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-5">
+      <h2 id="dynamic-iq-titel" class="text-h2 font-display text-ink mb-5">
+        De peergroepen zijn bij Dynamic-IQ
+      </h2>
+      <p class="text-body-lg text-ink-soft mb-5">
+        Elke vrijdagmiddag een uur, op {dynamicIq.location}. Een reeks van zes bijeenkomsten kost
+        vanaf {dynamicIq.priceFrom}. Vooraf maakt u vrijblijvend kennis.
+      </p>
+      <p class="text-body text-ink-soft mb-8">
+        Aanmelden gaat via dynamic-iq.nl. Daar staan ook de actuele tijden en prijzen.
+      </p>
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button href={signUpCta.href}>{signUpCta.label}</Button>
+        <Button href={questionCta.href} variant="secondary">{questionCta.label}</Button>
+      </div>
+    </div>
+    <ul role="list" class="grid gap-3 self-start sm:grid-cols-2 lg:col-span-7">
+      {
+        peerGroups.map((group, index) => (
+          <li
+            class:list={[
+              'rounded-2xl border border-line bg-surface p-5',
+              index === peerGroups.length - 1 && 'sm:col-span-2',
+            ]}
+          >
+            <p class="text-h4 font-display text-ink">{group.name}</p>
+            <p class="text-body text-ink-soft">{group.ages}</p>
+            <p class="text-body font-semibold text-primary">{group.time}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Section>

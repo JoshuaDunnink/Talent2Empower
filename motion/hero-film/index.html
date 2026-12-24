@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- Hero film for the home page: thinking, water, gym. The three offerings, one after the other.
+     15 s, loops without a jump: the last scene is the opening scene, IRIS seconds early.
+     Render: motion/render.sh -->
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hero film</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #005144;
+      }
+      #root {
+        position: relative;
+        width: 1200px;
+        height: 960px;
+        overflow: hidden;
+      }
+      .scene,
+      .ring {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      .ring {
+        background: #006b5b;
+      }
+      .scene img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="root"
+      data-start="0"
+      data-duration="15"
+      data-width="1200"
+      data-height="960"
+      data-fps="25"
+    ></div>
+    <script>
+      const D = 15;
+      const IRIS = 1.4;
+      const STARTS = [0, 4.4, 9, D - IRIS];
+      // origin: where the camera moves to; iris: where the scene opens from.
+      const scenes = [
+        { img: 'denken', origin: '50% 45%', iris: '48% 45%', from: 1.03, rate: 0.013 },
+        { img: 'water', origin: '55% 45%', iris: '46% 42%', from: 1.12, rate: -0.013 },
+        { img: 'turnen', origin: '48% 35%', iris: '48% 20%', from: 1.03, rate: 0.013 },
+      ];
+      const root = document.getElementById('root');
+      const tl = gsap.timeline({ paused: true });
+
+      const open = (el, at, start, duration) => {
+        const c = { r: 0 };
+        gsap.set(el, { clipPath: `circle(0% at ${at})` });
+        tl.to(
+          c,
+          {
+            r: 130,
+            duration,
+            ease: 'power2.inOut',
+            onUpdate: () => (el.style.clipPath = `circle(${c.r}% at ${at})`),
+          },
+          start
+        );
+      };
+
+      [0, 1, 2, 0].forEach((n, i) => {
+        const s = scenes[n];
+        const t0 = STARTS[i];
+        const t1 = i < 3 ? STARTS[i + 1] + IRIS : D;
+        if (i > 0) {
+          // A brand-green edge runs just ahead of the next scene.
+          const ring = document.createElement('div');
+          ring.className = 'ring';
+          root.appendChild(ring);
+          open(ring, s.iris, t0, IRIS * 0.92);
+        }
+        const el = document.createElement('div');
+        el.className = 'scene';
+        el.innerHTML = `<img src="assets/${s.img}.jpg" alt="">`;
+        root.appendChild(el);
+        // The closing scene runs on the opening scene's clock, so its last frame is frame 0.
+        const zoom = (t) => s.from + s.rate * (i === 3 ? t - D : t - t0);
+        const img = el.querySelector('img');
+        gsap.set(img, { transformOrigin: s.origin });
+        tl.fromTo(
+          img,
+          { scale: zoom(t0) },
+          { scale: zoom(t1), duration: t1 - t0, ease: 'none' },
+          t0
+        );
+        if (i > 0) open(el, s.iris, t0, IRIS);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines.root = tl;
+    </script>
+  </body>
+</html>

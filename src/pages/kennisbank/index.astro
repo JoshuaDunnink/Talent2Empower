@@ -9,6 +9,7 @@ const articles = await getArticles();
 
 <BaseLayout
   title="Kennisbank"
+  noindex={articles.length === 0}
   description="Antwoorden op de vragen van ouders, scholen en sportverenigingen over hoogbegaafde en sensitieve kinderen: kosten, aanpak en wat u zelf kunt doen."
 >
   <Section tone="tint" compact>

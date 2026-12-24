@@ -1,4 +1,5 @@
-// Organisations Talent2Empower works with for begeleiding (confirmed by the owner, 24 September
+// Organisations Talent2Empower works with for begeleiding, besides Dynamic-IQ, which has its own
+// data file (dynamic-iq.ts) because the begeleiding takes place there (confirmed by the owner, 24 September
 // 2026). Summaries describe each partner from its own website; what the partnership involves
 // is still owner input (docs/OWNER-INPUT.md, O-16). Pages pick partners by audience.
 export type PartnerAudience = 'ouders' | 'scholen';
@@ -8,6 +9,8 @@ export interface Partner {
   url: string;
   /** The domain as shown in the link text. */
   domain: string;
+  /** Our own page about this partner, when there is one: cards and footer link there first. */
+  page?: string;
   summary: string;
   audiences: PartnerAudience[];
 }
@@ -22,17 +25,12 @@ export const partners: Partner[] = [
     audiences: ['ouders', 'scholen'],
   },
   {
-    name: 'Dynamic-IQ',
-    url: 'https://dynamic-iq.nl',
-    domain: 'dynamic-iq.nl',
-    summary:
-      'Peergroepen voor hoogbegaafde en hoog intelligente kinderen van 2,5 tot 18 jaar, elke vrijdagmiddag in Zeewolde.',
-    audiences: ['ouders'],
-  },
-  {
     name: 'CoFun',
     url: 'https://www.cofun.nl',
     domain: 'cofun.nl',
+    // cofun.nl has an expired certificate since 7 September 2026 (checked 24 December 2026), so
+    // a direct link opens on a browser warning. /cofun/ explains the lespakket and links on.
+    page: '/cofun/',
     summary:
       'Lespakket voor het basisonderwijs dat spelenderwijs de cognitieve en executieve functies van leerlingen versterkt.',
     audiences: ['scholen'],

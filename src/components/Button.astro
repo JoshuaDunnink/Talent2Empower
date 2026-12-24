@@ -42,13 +42,28 @@ const variants = {
   link: 'min-h-11 text-primary underline decoration-2 underline-offset-4 decoration-primary/30 hover:decoration-primary',
 };
 const classes = [base, variants[variant], block && 'w-full', className];
-const trailingIcon = icon ?? (variant === 'link' ? 'arrow_forward' : undefined);
+// Another website opens in a new window; the icon and the hidden text say so.
+const external = /^https?:/.test(href ?? '');
+const trailingIcon =
+  icon ?? (external ? 'open_in_new' : variant === 'link' ? 'arrow_forward' : undefined);
 ---
 
 {
   href ? (
-    <a href={href} class:list={classes} download={download || undefined}>
+    <a
+      href={href}
+      class:list={classes}
+      download={download || undefined}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener' : undefined}
+    >
       <slot />
+      {external && (
+        <span class="sr-only">
+          {' '}
+          op {new URL(href).hostname.replace('www.', '')} (opent in een nieuw venster)
+        </span>
+      )}
       {trailingIcon && <Icon name={trailingIcon} class="text-[20px]" />}
     </a>
   ) : (

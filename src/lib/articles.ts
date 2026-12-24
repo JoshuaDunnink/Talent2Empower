@@ -1,3 +1,4 @@
+import { questionCta, signUpCta } from '../data/dynamic-iq';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Article = CollectionEntry<'artikelen'>;
@@ -7,17 +8,17 @@ export const audiences: { id: Audience; label: string; cta: { href: string; labe
   {
     id: 'ouders',
     label: 'Voor ouders',
-    cta: { href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' },
+    cta: signUpCta,
   },
   {
     id: 'scholen',
     label: 'Voor scholen',
-    cta: { href: '/contact/?voor=scholen', label: 'Plan een adviesgesprek voor uw school' },
+    cta: questionCta,
   },
   {
     id: 'sportverenigingen',
     label: 'Voor sportverenigingen',
-    cta: { href: '/contact/?voor=sport', label: 'Plan een gesprek over uw trainers' },
+    cta: questionCta,
   },
 ];
 

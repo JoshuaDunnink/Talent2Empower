@@ -70,13 +70,15 @@ De eerste keer per pagina met uitleg; daarna mag de term los.
 
 ## Oproepen tot actie
 
-- **Eén directe CTA per doelgroep,** overal hetzelfde label, altijd een link naar `/contact/?voor=…`:
+- **Eén directe CTA per doelgroep,** overal hetzelfde label, begeleiding altijd naar dynamic-iq.nl (`src/data/dynamic-iq.ts`):
 
   | Doelgroep | Label | Link |
   | --- | --- | --- |
-  | Ouders | Plan een kennismakingsgesprek | `?voor=ouders` |
-  | Scholen | Plan een adviesgesprek voor uw school | `?voor=scholen` |
-  | Sportverenigingen | Plan een gesprek over uw trainers | `?voor=sport` |
+  | Ouders | Meld uw kind aan | dynamic-iq.nl, aanmelden |
+  | Scholen | Stel uw vraag | dynamic-iq.nl, contact |
+  | Sportverenigingen | Stel uw vraag | dynamic-iq.nl, contact |
+  | Watersport | Vraag een les aan | `/contact/?voor=watersport` |
+  | Fotografie | Plan een fotoshoot | `/contact/?voor=fotografie` |
 
 - **Eén transitionele CTA per doelgroeppagina:** de leadmagneet met titel; knop „Download de
   checklist” of „Download het stappenplan”.

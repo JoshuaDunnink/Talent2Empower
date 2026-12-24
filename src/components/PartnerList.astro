@@ -1,7 +1,7 @@
 ---
-// Partner organisations as plain cards: name, what they do, a link to their site (opens in a
-// new window). Text only: no partner logos without their permission (DESIGN.md → Imagery).
-import Icon from './Icon.astro';
+// Partner organisations as plain cards: name, what they do, a link to their site or to
+// our own page about them. Text only: no partner logos without their permission (DESIGN.md → Imagery).
+import PartnerLink from './PartnerLink.astro';
 import type { Partner } from '../data/partners';
 
 interface Props {
@@ -21,16 +21,9 @@ const cols = partners.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2';
       <li class="flex flex-col rounded-3xl border border-line bg-surface p-6 md:p-8">
         <Heading class="text-h3 font-display text-ink mb-3">{partner.name}</Heading>
         <p class="text-body text-ink-soft mb-6">{partner.summary}</p>
-        <a
-          href={partner.url}
-          target="_blank"
-          rel="noopener"
-          class="mt-auto inline-flex min-h-11 items-center gap-2 self-start font-semibold text-primary underline decoration-2 underline-offset-4 decoration-primary/30 hover:decoration-primary"
-        >
-          {partner.domain}
-          <span class="sr-only">(website van {partner.name}, opent in een nieuw venster)</span>
-          <Icon name="open_in_new" class="text-[20px]" />
-        </a>
+        <div class="mt-auto">
+          <PartnerLink partner={partner} />
+        </div>
       </li>
     ))
   }

@@ -1,62 +1,48 @@
 ---
 // Over ons: StoryBrand "over ons" template filled from docs/BRANDSCRIPT.md, ticket M-07.
-// People, story and proof are [AANVULLEN] until the owner supplies them (O-06).
+// Person and photo confirmed 24 December 2026 (O-06); the work at Dynamic-IQ comes from its site.
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
 import CtaPanel from '../components/CtaPanel.astro';
-import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import PartnerList from '../components/PartnerList.astro';
+import Network from '../components/Network.astro';
 import Section from '../components/Section.astro';
-import Steps from '../components/Steps.astro';
 import overOnsWerkplek from '../assets/photos/over-ons-werkplek.jpg';
-import { partners } from '../data/partners';
+import { dynamicIq, questionCta, signUpCta } from '../data/dynamic-iq';
+import { guide } from '../data/guide';
 
 const promises = [
   {
     icon: 'psychology',
     title: 'We leggen uit wat we doen',
-    text: 'U hoort van ons wat we zien, wat we voorstellen en waarom. Onze aanpak is gebaseerd op [AANVULLEN: onderbouwing met bron].',
+    text: 'U hoort van ons wat we zien, wat we voorstellen en waarom.',
   },
   {
     icon: 'handshake',
     title: 'Wat u vertelt, blijft bij ons',
-    text: 'Wat u ons over uw kind, uw leerlingen of uw leden vertelt, behandelen we vertrouwelijk. We delen het alleen met anderen als u daar vooraf toestemming voor geeft. [AANVULLEN: laten toetsen door de eigenaar]',
+    text: 'Wat u ons over uw kind, uw leerlingen of uw leden vertelt, delen we alleen met anderen als u dat goed vindt.',
   },
   {
     icon: 'trending_up',
-    title: 'We spreken vooraf af wat er moet veranderen',
-    text: 'Samen bepalen we wat u wilt bereiken, en we kijken na [AANVULLEN: termijn] of dat gelukt is.',
-  },
-];
-
-const steps = [
-  {
-    title: 'Kennismaken',
-    text: 'U vertelt wat er speelt bij uw kind, uw klas of uw club. Wij luisteren en stellen vragen.',
-  },
-  {
-    title: 'Plan op maat',
-    text: 'Samen ontdekken we wat nodig is, en spreken we af wat er moet veranderen.',
-  },
-  {
-    title: 'Begeleiding',
-    text: 'Uw kind, uw team of uw trainers gaan aan de slag, met ons ernaast.',
+    title: 'We zeggen het als iets niet past',
+    text: 'Elk kind is anders, en een resultaat kunnen we niet vooraf toezeggen. Past iets anders beter, dan hoort u dat.',
   },
 ];
 ---
 
 <BaseLayout
   title="Over ons"
-  description="Wie Talent2Empower is, waarom we dit werk doen en hoe we ouders, scholen en sportverenigingen helpen zien wat een kind nodig heeft."
+  description="Achter Talent2Empower staat Tifène van Zanten: peergroepen bij Dynamic-IQ in Zeewolde, lessen op het water en turnfotografie."
 >
   <PageHero
     eyebrow="Over Talent2Empower"
     title="Elk kind verdient het om begrepen en gezien te worden"
-    lead="Daarom helpen wij ouders, scholen en sportverenigingen zien wat een hoogbegaafd of sensitief kind nodig heeft."
+    lead="Vanuit die gedachte werkt Talent2Empower: met kinderen in peergroepen, op het water en achter de camera."
     image={overOnsWerkplek}
     imageAlt="Bureau en stoel bij een raam, met een lamp en een plant"
-    primary={{ href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' }}
+    primary={{ href: '#mensen', label: 'Maak kennis met Tifène' }}
   />
 
   <!-- Empathy and why we exist -->
@@ -73,38 +59,42 @@ const steps = [
         nodig heeft. Talent2Empower is ontstaan uit de overtuiging dat talent altijd gezien moet
         worden.
       </p>
-      <p>[AANVULLEN: wie begon Talent2Empower, wanneer en waarom?]</p>
     </div>
   </Section>
 
   <!-- The people (the guide) -->
-  <Section tone="canvas" labelledby="mensen-titel">
-    <h2 id="mensen-titel" class="text-h2 font-display text-ink mb-4">Wie u begeleidt</h2>
-    <p class="text-body-lg text-ink-soft mb-10 max-w-[52ch]">
-      [AANVULLEN: één kaart per begeleider, met naam, foto (met toestemming), opleiding en ervaring]
-    </p>
-    <div class="max-w-3xl">
-      <GuideCard
-        name="[AANVULLEN: naam]"
-        role="[AANVULLEN: rol en opleiding]"
-        background="[AANVULLEN: achtergrond, ervaring met hoogbegaafde en sensitieve kinderen, en waarom deze persoon dit werk doet]"
-        ctaHref="/contact/"
-        ctaLabel="Plan een kennismakingsgesprek"
+  <Section id="mensen" tone="canvas" labelledby="mensen-titel">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <Image
+        src={guide.photo}
+        alt={guide.photoAlt}
+        widths={[320, 480, 640]}
+        sizes="(min-width: 1024px) 32vw, 100vw"
+        class="aspect-[4/5] w-full max-w-md rounded-3xl object-cover lg:col-span-5"
       />
+      <div class="lg:col-span-7">
+        <h2 id="mensen-titel" class="text-h2 font-display text-ink mb-5">{guide.name}</h2>
+        <div class="space-y-5 text-body-lg text-ink-soft max-w-[58ch]">
+          <p>
+            Tifène begeleidt op vrijdagmiddag de peergroepen van Dynamic-IQ in Zeewolde, samen met
+            Claudia Benmesahel-Kruidbos. Daar ontmoeten hoogbegaafde en hoog intelligente kinderen
+            van {dynamicIq.ages} kinderen die net zo denken.
+          </p>
+          <p>
+            Voor windsurf- en wingfoillessen en voor turnfotografie neemt u rechtstreeks contact op
+            met Tifène.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Button href={dynamicIq.aboutUrl} variant="secondary">Over Dynamic-IQ</Button>
+          <Button href="/contact/" variant="secondary">Neem contact op</Button>
+        </div>
+      </div>
     </div>
   </Section>
 
-  <!-- Partners (src/data/partners.ts) -->
-  <Section tone="white" labelledby="partners-titel">
-    <div class="mb-10 max-w-[60ch]">
-      <h2 id="partners-titel" class="text-h2 font-display text-ink mb-5">Samen met partners</h2>
-      <p class="text-body-lg text-ink-soft">
-        Voor begeleiding werkt Talent2Empower samen met deze organisaties uit het werkveld van
-        hoogbegaafdheid.
-      </p>
-    </div>
-    <PartnerList partners={partners} />
-  </Section>
+  <!-- Dynamic-IQ and the partners (src/data/partners.ts) -->
+  <Network tone="white" />
 
   <!-- Values rewritten as promises: the page's one deep band -->
   <Section tone="dark" labelledby="beloften-titel">
@@ -122,16 +112,11 @@ const steps = [
     </ul>
   </Section>
 
-  <!-- The process -->
-  <Section tone="white" labelledby="proces-titel">
-    <h2 id="proces-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
-    <Steps steps={steps} />
-  </Section>
-
   <CtaPanel
-    title="Zet de eerste stap"
-    text="Vertel ons wat er speelt bij uw kind, uw klas of uw club. U hoort binnen [AANVULLEN: reactietermijn] van ons."
-    primary={{ href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' }}
+    title="Gaat het om uw kind?"
+    text="Aanmelden voor een peergroep gaat via dynamic-iq.nl. Hebt u eerst een vraag, dan stelt u die daar ook."
+    primary={signUpCta}
+    secondary={questionCta}
     otherAudiences
   />
 </BaseLayout>

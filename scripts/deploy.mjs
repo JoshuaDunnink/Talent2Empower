@@ -25,7 +25,7 @@ for (const line of readFileSync(envPath, 'utf8').split(/\r?\n/)) {
   if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
 }
 const { FTP_HOST, FTP_USER, FTP_PASS, FTP_HOSTKEY } = env;
-const REMOTE_DIR = env.FTP_REMOTE_DIR || '/httpdocs/';
+const REMOTE_DIR = env.FTP_REMOTE_DIR || '/talent2empower/';
 const PORT = env.FTP_PORT || '22';
 if (!FTP_HOST || !FTP_USER || !FTP_PASS) {
   console.error('Error: FTP_HOST, FTP_USER and FTP_PASS must all be set in .env.');

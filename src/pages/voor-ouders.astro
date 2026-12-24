@@ -4,104 +4,102 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import CtaPanel from '../components/CtaPanel.astro';
+import DynamicIq from '../components/DynamicIq.astro';
 import Faq from '../components/Faq.astro';
 import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import PartnerList from '../components/PartnerList.astro';
 import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import oudersThee from '../assets/photos/ouders-thee.jpg';
 import oudersPuzzel from '../assets/photos/ouders-houten-puzzel.jpg';
-import { partnersFor } from '../data/partners';
+import { dynamicIq, packages, sessionParts, signUpCta } from '../data/dynamic-iq';
+import { begeleidingGuide } from '../data/guide';
 
-const directCta = { href: '/contact/?voor=ouders', label: 'Plan een kennismakingsgesprek' };
+const directCta = signUpCta;
 const checklistCta = { href: '/checklist-ouders/', label: 'Download de checklist' };
 
 const steps = [
   {
+    title: 'Aanmelden',
+    text: 'U vult op dynamic-iq.nl het formulier in en vertelt kort wie uw kind is.',
+  },
+  {
     title: 'Kennismaken',
-    text: 'U plant een kennismakingsgesprek en vertelt wat er speelt. Wij luisteren en stellen vragen.',
+    text: 'In een gesprek van 30 tot 60 minuten in Zeewolde kijken we samen welke groep past bij de leeftijd en het niveau van uw kind.',
   },
   {
-    title: 'Plan op maat',
-    text: 'Samen ontdekken we wat uw kind nodig heeft: individuele coaching, een peergroep of [AANVULLEN: kan het ook samen?].',
-  },
-  {
-    title: 'Begeleiding',
-    text: 'Uw kind start met coaching of in een peergroep. [AANVULLEN: hoe u als ouder de voortgang volgt]',
+    title: 'Meedoen',
+    text: 'Klikt het van beide kanten, dan doet uw kind mee op vrijdagmiddag, een uur per week.',
   },
 ];
 
 const successes = [
-  'Er is weer rust in huis.',
-  'U begrijpt wat er achter het gedrag van uw kind zit.',
-  'Uw kind gaat weer met plezier naar school.',
   'Uw kind ontmoet kinderen die net zo denken, en hoeft zich niet aan te passen om erbij te horen.',
+  'Uw kind oefent met doorzetten als iets niet meteen lukt.',
+  'U krijgt meer zicht op wat er achter het gedrag van uw kind zit.',
+  'U staat beter voorbereid in het gesprek met school.',
 ];
 
 const faq = [
   {
-    question: 'Wordt begeleiding vergoed?',
-    answer: '[AANVULLEN: welke vergoeding mogelijk is, en via wie]',
-  },
-  {
-    question: 'Hoe snel kan mijn kind starten?',
-    answer: '[AANVULLEN: wachttijd en startmoment]',
-  },
-  {
-    question: 'Hoe lang duurt een traject?',
-    answer: '[AANVULLEN: gebruikelijke duur en aantal sessies]',
-  },
-  {
-    question: 'Waar vindt de begeleiding plaats? Kan het online?',
-    answer: '[AANVULLEN: locatie(s), en of online mogelijk is]',
-  },
-  {
     question: 'Voor welke leeftijd is het?',
-    answer: '[AANVULLEN: leeftijden voor coaching en voor peergroepen]',
+    answer: `De peergroepen zijn voor kinderen en jongeren van ${dynamicIq.ages}, verdeeld over vijf groepen. De leeftijden zijn een richtlijn: in de kennismaking kijken we welke groep past. De groep vanaf 12 jaar start bij voldoende aanmeldingen.`,
   },
   {
     question: 'Moet mijn kind getest zijn?',
-    answer: '[AANVULLEN: of een IQ-test of ander onderzoek nodig is]',
+    answer:
+      'Nee, een IQ-test of diagnose is niet nodig. In de kennismaking kijken we naar uw kind, niet naar een score.',
+  },
+  {
+    question: 'Waar en wanneer zijn de peergroepen?',
+    answer: `Op vrijdagmiddag tussen 13.00 en 18.00 uur, bij Dynamic-IQ op ${dynamicIq.location}. Elke groep duurt een uur.`,
+  },
+  {
+    question: 'Hoe lang duurt een reeks?',
+    answer:
+      'Een reeks telt zes wekelijkse bijeenkomsten van een uur. Daarna bekijkt u of uw kind verder wil.',
+  },
+  {
+    question: 'Hoe snel kan mijn kind starten?',
+    answer:
+      'Dat hangt af van de plek in de groep die past. Meld uw kind aan, dan hoort u van Dynamic-IQ wat er mogelijk is.',
+  },
+  {
+    question: 'Wordt een peergroep vergoed?',
+    answer:
+      'Soms. Er zijn twee routes: via school en het samenwerkingsverband, of via de gemeente op grond van de Jeugdwet. Of dat in uw situatie kan, verschilt per school en per gemeente. In de kennismaking denkt Dynamic-IQ met u mee.',
   },
   {
     question: 'Wie begeleidt mijn kind?',
-    answer: '[AANVULLEN: naam, opleiding en ervaring van de begeleider(s)]',
-  },
-  {
-    question: 'Coaching of peergroep: wat past bij mijn kind?',
     answer:
-      'Individuele coaching is begeleiding op maat, gericht op executieve functies (plannen, beginnen, volhouden), faalangst of motivatie. In een peergroep ontmoet uw kind kinderen die net zo denken, en oefent het sociale vaardigheden in een veilige omgeving. In het kennismakingsgesprek bespreken we wat bij uw kind past.',
+      'Tifène van Zanten en Claudia Benmesahel-Kruidbos begeleiden de peergroepen bij Dynamic-IQ.',
   },
   {
-    question: 'Werkt Talent2Empower samen met de school van mijn kind?',
-    answer: '[AANVULLEN: of en hoe Talent2Empower met school samenwerkt]',
-  },
-  {
-    question: 'Hoe verloopt het kennismakingsgesprek?',
+    question: 'Heeft school iets aan de peergroep?',
     answer:
-      'Het gesprek is vrijblijvend: u vertelt wat er speelt, wij stellen vragen. [AANVULLEN: kosten, duur en vorm: telefonisch, online of op locatie]',
+      'U kunt kiezen voor een reeks met een uitgebreid verslag. Dat deelt u zelf met school, bijvoorbeeld met de intern begeleider.',
   },
   {
     question: 'Wat gebeurt er met de gegevens over mijn kind?',
     answer:
-      'We gebruiken uw gegevens alleen om uw vraag te beantwoorden. In de privacyverklaring leest u hoe we daarmee omgaan.',
+      'U meldt uw kind aan via het formulier van Dynamic-IQ. Deze website ontvangt die gegevens niet.',
   },
   {
-    question: 'Voor welk kind is deze begeleiding niet de juiste keuze?',
-    answer: '[AANVULLEN: wanneer Talent2Empower doorverwijst, en naar wie]',
+    question: 'Wanneer past een peergroep niet?',
+    answer:
+      'Als blijkt dat uw kind iets anders nodig heeft, zeggen we dat in de kennismaking. Voor onderzoek of individuele begeleiding kunt u bijvoorbeeld terecht bij De Interactie in Zeewolde, een van onze partners.',
   },
 ];
 ---
 
 <BaseLayout
   title="Hulp voor ouders van hoogbegaafde kinderen"
-  description="Loopt uw hoogbegaafde of sensitieve kind vast? Met coaching en peergroepen helpen wij het weer met plezier te leren, zodat er thuis weer rust is."
+  description="Loopt uw hoogbegaafde of sensitieve kind vast? In een peergroep in Zeewolde ontmoet het kinderen die net zo denken. Lees hoe het werkt en wat het kost."
 >
   <PageHero
-    title="Weer rust in huis, omdat uw kind eindelijk wordt <em>gezien</em>."
-    lead="Loopt uw hoogbegaafde of sensitieve kind vast? Met individuele coaching en peergroepen helpen wij het weer met plezier te leren."
+    title="Uw kind tussen kinderen die <em>net zo denken</em>"
+    lead="Loopt uw hoogbegaafde of sensitieve kind vast? In een peergroep ontmoet het gelijkgestemden, elke vrijdagmiddag in Zeewolde."
     image={oudersThee}
     imageAlt="Theepot en drie aardewerken bekers op een houten tafel"
     primary={directCta}
@@ -132,7 +130,6 @@ const faq = [
           zoals plannen, beginnen en volhouden. Harder aansporen verandert daar weinig aan;
           begrijpen wat er echt speelt, is de eerste stap.
         </p>
-        <p class="text-small text-ink-muted mt-4">[AANVULLEN: laten toetsen door de begeleiders]</p>
       </aside>
     </div>
   </Section>
@@ -140,52 +137,33 @@ const faq = [
   <!-- What we offer -->
   <Section id="aanpak" tone="canvas" labelledby="aanbod-titel">
     <h2 id="aanbod-titel" class="text-h2 font-display text-ink mb-4">
-      Twee manieren om uw kind te helpen
+      Wat uw kind doet in een peergroep
     </h2>
     <p class="text-body-lg text-ink-soft mb-12 max-w-[52ch]">
-      Welke het beste past, bespreken we samen in het kennismakingsgesprek.
+      Een peergroep is een groep kinderen die net zo denken en voelen als uw kind. Een bijeenkomst
+      duurt een uur.
     </p>
     <div class="grid gap-6 lg:grid-cols-12">
-      <article
-        class="flex flex-col gap-4 rounded-3xl border border-line bg-surface p-6 md:p-8 lg:col-span-5"
-      >
-        <Icon name="person_search" class="text-[32px] text-primary" />
-        <h3 class="text-h3 font-display text-ink">Individuele coaching</h3>
-        <p class="text-body text-ink-soft">
-          Begeleiding op maat, gericht op wat uw kind nodig heeft. We werken aan executieve
-          functies: de vaardigheden waarmee uw kind plant, aan een taak begint, volhoudt en zichzelf
-          bijstuurt. Of aan faalangst en motivatie.
-        </p>
-      </article>
-      <article
-        class="grid overflow-hidden rounded-3xl bg-surface-tint md:grid-cols-2 lg:col-span-7"
-      >
-        <div class="flex flex-col gap-4 p-6 md:p-8">
-          <Icon name="groups" class="text-[32px] text-primary" />
-          <h3 class="text-h3 font-display text-ink">Peergroepen</h3>
-          <p class="text-body text-ink-soft">
-            In een peergroep ontmoet uw kind kinderen die net zo denken en voelen. Het merkt dat het
-            niet de enige is, en dat geeft rust.
-          </p>
-          <ul class="space-y-2 text-body text-ink-soft">
-            <li class="flex gap-3">
-              <Icon name="check_circle" class="mt-0.5 text-[20px] text-primary" />
-              Sociale vaardigheden oefenen in een veilige omgeving
+      <Image
+        src={oudersPuzzel}
+        alt="Houten puzzelkubus op een tafel"
+        widths={[480, 720, 960]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="h-64 w-full rounded-3xl object-cover lg:col-span-5 lg:h-full"
+      />
+      <ol role="list" class="grid gap-3 lg:col-span-7">
+        {
+          sessionParts.map((part) => (
+            <li class="grid gap-x-6 gap-y-1 rounded-2xl border border-line bg-surface p-5 sm:grid-cols-[5.5rem_1fr] md:p-6">
+              <p class="font-display text-h4 text-primary">{part.minutes} min</p>
+              <div>
+                <h3 class="text-h4 font-display text-ink">{part.title}</h3>
+                <p class="text-body text-ink-soft">{part.text}</p>
+              </div>
             </li>
-            <li class="flex gap-3">
-              <Icon name="check_circle" class="mt-0.5 text-[20px] text-primary" />
-              Ontdekken wie het is, zonder zich aan te passen
-            </li>
-          </ul>
-        </div>
-        <Image
-          src={oudersPuzzel}
-          alt="Houten puzzelkubus op een tafel"
-          widths={[480, 720, 960]}
-          sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
-          class="h-56 w-full object-cover md:h-full"
-        />
-      </article>
+          ))
+        }
+      </ol>
     </div>
   </Section>
 
@@ -193,11 +171,8 @@ const faq = [
   <Section tone="white" labelledby="plan-titel">
     <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
-    <div class="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+    <div class="mt-12">
       <Button href={directCta.href}>{directCta.label}</Button>
-      <p class="text-small text-ink-muted">
-        Vrijblijvend. U hoort binnen [AANVULLEN: reactietermijn] van ons.
-      </p>
     </div>
   </Section>
 
@@ -205,7 +180,7 @@ const faq = [
   <Section tone="dark" labelledby="succes-titel">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
-        <h2 id="succes-titel" class="text-h2 font-display mb-8">Wat er verandert</h2>
+        <h2 id="succes-titel" class="text-h2 font-display mb-8">Waar we naar toe werken</h2>
         <ul class="space-y-4">
           {
             successes.map((success) => (
@@ -219,9 +194,8 @@ const faq = [
       </div>
       <div class="lg:col-span-5 lg:self-end">
         <p class="text-body-lg text-on-dark-soft border-l-2 border-primary-on-dark pl-6">
-          Hoe langer uw kind zich niet begrepen voelt, hoe verder het zich terugtrekt, thuis en op
-          school. Intussen blijft de spanning in huis. [AANVULLEN: laten toetsen door de
-          begeleiders]
+          Een kind dat zich elke dag aanpast om erbij te horen, raakt daaraan gewend. Dan valt het
+          thuis en op school steeds minder op dat er iets speelt.
         </p>
       </div>
     </div>
@@ -239,51 +213,39 @@ const faq = [
       </div>
       <div class="lg:col-span-7">
         <GuideCard
-          name="[AANVULLEN: naam van de begeleider]"
-          role="[AANVULLEN: opleiding en beroepsachtergrond]"
-          background="[AANVULLEN: ervaring met hoogbegaafde en sensitieve kinderen, alleen met bron]"
-          ctaHref={directCta.href}
-          ctaLabel={directCta.label}
+          {...begeleidingGuide}
+          ctaHref="/over-ons/"
+          ctaLabel="Meer over ons"
+          ctaVariant="secondary"
         />
       </div>
     </div>
   </Section>
 
-  <!-- Partners (src/data/partners.ts) -->
-  <Section tone="tint" labelledby="partners-titel">
-    <div class="mb-10 max-w-[60ch]">
-      <h2 id="partners-titel" class="text-h2 font-display text-ink mb-5">Samen met partners</h2>
-      <p class="text-body-lg text-ink-soft">
-        Talent2Empower werkt samen met deze organisaties in Zeewolde.
-      </p>
-    </div>
-    <PartnerList partners={partnersFor('ouders')} />
-  </Section>
+  <DynamicIq tone="tint" />
 
-  <!-- Price factors -->
-  <Section tone="white" width="narrow" labelledby="kosten-titel">
+  <!-- Prices, as published on dynamic-iq.nl -->
+  <Section id="kosten" tone="white" width="narrow" labelledby="kosten-titel">
     <h2 id="kosten-titel" class="text-h2 font-display text-ink mb-6">Wat kost het?</h2>
-    <p class="text-body-lg text-ink-soft mb-6">
-      De kosten hangen af van wat uw kind nodig heeft. Dit zijn de factoren die meetellen:
+    <p class="text-body-lg text-ink-soft mb-8">
+      U kiest een reeks van zes bijeenkomsten, met of zonder terugkoppeling. De kennismaking vooraf
+      is vrijblijvend.
     </p>
-    <ul class="space-y-3 text-body text-ink-soft">
-      <li class="flex gap-3">
-        <Icon name="check_circle" class="mt-0.5 text-[20px] text-primary" />
-        Individuele coaching: [AANVULLEN: tarief per sessie of traject]
-      </li>
-      <li class="flex gap-3">
-        <Icon name="check_circle" class="mt-0.5 text-[20px] text-primary" />
-        Peergroep: [AANVULLEN: tarief]
-      </li>
-      <li class="flex gap-3">
-        <Icon name="check_circle" class="mt-0.5 text-[20px] text-primary" />
-        Duur en aantal sessies: [AANVULLEN: gebruikelijke duur en aantal sessies]
-      </li>
-      <li class="flex gap-3">
-        <Icon name="check_circle" class="mt-0.5 text-[20px] text-primary" />
-        Vergoeding: [AANVULLEN: welke vergoeding mogelijk is, en via wie]
-      </li>
-    </ul>
+    <dl class="grid gap-3">
+      {
+        packages.map((item) => (
+          <div class="flex items-baseline justify-between gap-6 rounded-2xl bg-surface-tint p-5">
+            <dt class="text-body-lg text-ink">{item.name}</dt>
+            <dd class="whitespace-nowrap font-display text-h4 text-primary">{item.price}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="text-body text-ink-soft mt-6">
+      Prijzen van december 2026. De prijzen op dynamic-iq.nl gelden.
+    </p>
+    <Button href={dynamicIq.pricesUrl} variant="link" class="mt-2">Bekijk de actuele prijzen</Button
+    >
   </Section>
 
   <Section tone="canvas" width="narrow" labelledby="faq-titel">
@@ -292,8 +254,8 @@ const faq = [
   </Section>
 
   <CtaPanel
-    title="Rust begint met een gesprek"
-    text="Ziet u dat uw kind meer in zijn mars heeft, maar weet u niet hoe u dat naar boven haalt? Plan een vrijblijvend kennismakingsgesprek. Of zet eerst zelf op een rij wat u ziet, met de checklist voor ouders."
+    title="Begin met een kennismaking"
+    text="U meldt uw kind vrijblijvend aan via dynamic-iq.nl. Wilt u eerst zelf op een rij zetten wat u ziet? Gebruik dan de checklist voor ouders."
     primary={directCta}
     secondary={checklistCta}
   />

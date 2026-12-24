@@ -48,7 +48,7 @@ MSG
 fi
 
 # determine remote directory locally so it expands correctly
-remote_dir="${FTP_REMOTE_DIR:-/httpdocs/}"
+remote_dir="${FTP_REMOTE_DIR:-/talent2empower/}"
 
 lftp -u "${FTP_USER},${FTP_PASS}" sftp://"${FTP_HOST}" <<LFTP
 set sftp:auto-confirm no

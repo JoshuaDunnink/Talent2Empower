@@ -13,86 +13,70 @@ import Section from '../components/Section.astro';
 import Steps from '../components/Steps.astro';
 import sportSporthal from '../assets/photos/sport-sporthal.jpg';
 import sportHal from '../assets/photos/sport-hal-verlichting.jpg';
+import { questionCta } from '../data/dynamic-iq';
+import { begeleidingGuide } from '../data/guide';
 
-const directCta = { href: '/contact/?voor=sport', label: 'Plan een gesprek over uw trainers' };
+const directCta = questionCta;
 
 const steps = [
   {
-    title: 'Analyse en plan',
-    text: 'We brengen in kaart hoe uw trainers en programma’s nu werken, en stellen samen doelen.',
+    title: 'Vraag stellen',
+    text: 'Via Dynamic-IQ vertelt u wat u ziet op de club en wat uw trainers al doen.',
   },
   {
-    title: 'Training op de club',
-    text: 'Wij trainen uw trainers op locatie en zetten gestructureerde programma’s op, met gerichte feedback per kind.',
+    title: 'Samen kijken',
+    text: 'We bespreken met uw trainers waar kinderen vastlopen en wat ze al geprobeerd hebben.',
   },
   {
-    title: 'Zelfstandig verder',
-    text: 'Uw trainers passen de aanpak zelf toe, ook als de begeleiding stopt.',
+    title: 'Aan de slag',
+    text: 'We spreken af wat we doen, hoe lang en tegen welke prijs. Uw trainers proberen het uit in hun eigen training.',
   },
 ];
 
 const successes = [
-  'Talentvolle en sensitieve kinderen blijven bij uw club.',
-  'Uw trainers begeleiden deze kinderen met vertrouwen.',
-  'Elk kind krijgt gerichte feedback, niet alleen een algemene training.',
-  'Uw club heeft een plan voor trainers en programma’s.',
+  'Uw trainers herkennen eerder wat een kind nodig heeft.',
+  'Kinderen krijgen feedback die bij hen past, naast de algemene training.',
+  'Talentvolle en sensitieve kinderen voelen zich thuis op uw club.',
 ];
 
 const faq = [
-  { question: 'Voor welke sporten is dit?', answer: '[AANVULLEN: sport(en)]' },
-  { question: 'Voor welke leeftijden?', answer: '[AANVULLEN: leeftijden]' },
+  {
+    question: 'Voor welke sporten is dit?',
+    answer: 'In principe voor elke sport: het gaat om het kind en de trainer, niet om de techniek.',
+  },
+  {
+    question: 'Voor welke leeftijden?',
+    answer: 'We denken aan jeugdleden, als richtlijn van 4 tot 18 jaar.',
+  },
   {
     question: 'Wat heeft hoogbegaafdheid of sensitiviteit met sport te maken?',
     answer:
-      'Een hoogbegaafd of sensitief kind neemt zijn manier van denken en voelen mee naar de training. Een trainer die dat ziet, geeft gerichte feedback in plaats van alleen een algemene training. [AANVULLEN: laten toetsen door de begeleiders]',
+      'Een hoogbegaafd of sensitief kind neemt zijn manier van denken en voelen mee naar de training. Een trainer die dat ziet, kan zijn uitleg en feedback daarop aanpassen.',
   },
   {
-    question: 'Wat leren onze trainers bij coach-de-coach?',
+    question: 'Waar gaat coach-de-coach over?',
     answer:
-      'Wij begeleiden uw eigen trainers, zodat zij talentvolle en sensitieve kinderen met vertrouwen begeleiden. [AANVULLEN: wat trainers concreet leren]',
+      'Over situaties uit uw eigen trainingen: een kind dat blokkeert, eindeloos doorvraagt of bij de eerste fout stopt. We kijken samen wat erachter zit en wat uw trainer kan proberen.',
   },
   {
-    question: 'Hoeveel tijd kost het onze trainers?',
-    answer: '[AANVULLEN: tijdsinvestering per trainer]',
-  },
-  { question: 'Wat kost het?', answer: '[AANVULLEN: prijs of prijsfactoren]' },
-  {
-    question: 'Komt Talent2Empower naar onze club?',
+    question: 'Hoeveel tijd kost het, en wat kost het?',
     answer:
-      'De training van uw trainers vindt op locatie plaats. [AANVULLEN: bevestigen, en in welke regio]',
+      'Dat hangt af van uw vraag en het aantal trainers. Tijd en prijs spreken we vooraf in overleg af.',
   },
   {
-    question: 'Wat is een gestructureerd programma?',
-    answer:
-      'Een leerlijn die stap voor stap opbouwt, met gerichte feedback per kind in plaats van één algemene training. [AANVULLEN: voorbeeld uit de praktijk]',
-  },
-  {
-    question: 'Wie zijn de coaches, en zijn ze gecertificeerd?',
-    answer: '[AANVULLEN: achtergrond van de coaches en wie de certificering erkent]',
-  },
-  {
-    question: 'Hoeveel trainers en teams kunnen meedoen?',
-    answer: '[AANVULLEN: aantal trainers en teams per traject]',
-  },
-  {
-    question: 'Wat gebeurt er als de begeleiding stopt?',
-    answer:
-      'Uw trainers gaan zelfstandig verder met de aanpak en de programma’s. [AANVULLEN: of er nazorg is]',
-  },
-  {
-    question: 'Welke clubs gingen ons voor?',
-    answer: '[AANVULLEN: alleen met naam en toestemming van de club]',
+    question: 'Komt u naar onze club?',
+    answer: 'Dat kan, in overleg. We werken vanuit Zeewolde.',
   },
 ];
 ---
 
 <BaseLayout
   title="Talentbegeleiding voor sportverenigingen"
-  description="Houd talentvolle en sensitieve kinderen bij uw club. Wij begeleiden uw trainers, zodat deze kinderen blijven en groeien."
+  description="Talentvolle en sensitieve kinderen op uw club: samen met uw trainers kijken we wat ze nodig hebben. Lees hoe coach-de-coach werkt."
 >
   <PageHero
-    title="Houd talentvolle en sensitieve kinderen bij uw club"
-    lead="Met coach-de-coach begeleiden wij uw trainers, zodat zij deze kinderen begrijpen en ze bij uw club blijven. [AANVULLEN: sport(en) en leeftijden]"
+    title="Zie wat talentvolle en sensitieve kinderen nodig hebben"
+    lead="Met coach-de-coach kijken we samen met uw trainers naar kinderen die anders denken of voelen dan de rest van het team."
     image={sportSporthal}
     imageAlt="Lege sporthal met blauwe matten en tribunes"
     imageShape="landscape"
@@ -109,8 +93,8 @@ const faq = [
         </h2>
         <div class="space-y-5 text-body-lg text-ink-soft">
           <p>
-            Talentvolle en sensitieve kinderen stoppen, of vertrekken naar een andere club.
-            [AANVULLEN: welk probleem Talent2Empower bij clubs ziet]
+            Een kind met talent komt ineens met tegenzin, of stopt. U hoort zelden wat er echt
+            speelde.
           </p>
           <p>
             U wilt dat elk kind op uw club tot zijn recht komt. Maar een trainer met een heel team
@@ -120,16 +104,10 @@ const faq = [
         </div>
       </div>
       <aside class="rounded-2xl bg-surface-tint p-6 md:p-8 lg:col-span-5 lg:self-start">
-        <h3 class="text-h3 font-display text-primary mb-4">
-          Talent behouden begint bij de trainer
-        </h3>
+        <h3 class="text-h3 font-display text-primary mb-4">Het begint bij de trainer</h3>
         <p class="text-body text-ink-soft">
           Een hoogbegaafd of sensitief kind neemt zijn manier van denken en voelen mee naar de
-          training. Een algemene training gaat daaraan voorbij. Een trainer die het kind ziet, geeft
-          gerichte feedback.
-        </p>
-        <p class="text-small text-ink-muted mt-4">
-          [AANVULLEN: laten toetsen door de eigenaar: waarom haken deze kinderen af in de sport?]
+          training. Een trainer die dat ziet, kan zijn uitleg en feedback daarop aanpassen.
         </p>
       </aside>
     </div>
@@ -148,25 +126,25 @@ const faq = [
         />
       </div>
       <div class="lg:col-span-7">
-        <h2 id="aanbod-titel" class="text-h2 font-display text-ink mb-8">Wat uw club krijgt</h2>
+        <h2 id="aanbod-titel" class="text-h2 font-display text-ink mb-8">Wat we samen doen</h2>
         <ul class="space-y-8">
           <li class="flex gap-5">
             <Icon name="model_training" class="mt-1 text-[32px] text-primary" />
             <div>
               <h3 class="text-h3 font-display text-ink mb-2">Coach-de-coach</h3>
               <p class="text-body text-ink-soft max-w-[55ch]">
-                Wij begeleiden uw eigen trainers, zodat zij talentvolle en sensitieve kinderen met
-                vertrouwen begeleiden. [AANVULLEN: wat trainers concreet leren]
+                We kijken met uw eigen trainers naar situaties uit hun training: wat zien ze, wat
+                zit erachter en wat kunnen ze proberen?
               </p>
             </div>
           </li>
           <li class="flex gap-5">
             <Icon name="sports_score" class="mt-1 text-[32px] text-primary" />
             <div>
-              <h3 class="text-h3 font-display text-ink mb-2">Gestructureerde programma’s</h3>
+              <h3 class="text-h3 font-display text-ink mb-2">Kleine stappen</h3>
               <p class="text-body text-ink-soft max-w-[55ch]">
-                Leerlijnen die stap voor stap opbouwen, met gerichte feedback per kind in plaats van
-                één algemene training.
+                Een oefening opdelen in stappen, met feedback die past bij het kind. Zo weet het wat
+                er goed gaat en wat de volgende stap is.
               </p>
             </div>
           </li>
@@ -179,14 +157,8 @@ const faq = [
   <Section tone="white" labelledby="plan-titel">
     <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
     <Steps steps={steps} />
-    <p class="text-small text-ink-muted mt-8">
-      [AANVULLEN: klopt dit verloop, en hoe lang duurt elke fase?]
-    </p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+    <div class="mt-12">
       <Button href={directCta.href}>{directCta.label}</Button>
-      <p class="text-small text-ink-muted">
-        Vrijblijvend. U hoort binnen [AANVULLEN: reactietermijn] van ons.
-      </p>
     </div>
   </Section>
 
@@ -194,7 +166,7 @@ const faq = [
   <Section tone="dark" labelledby="succes-titel">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
-        <h2 id="succes-titel" class="text-h2 font-display mb-8">Wat het uw club oplevert</h2>
+        <h2 id="succes-titel" class="text-h2 font-display mb-8">Waar we naar toe werken</h2>
         <ul class="space-y-4">
           {
             successes.map((success) => (
@@ -208,8 +180,8 @@ const faq = [
       </div>
       <div class="lg:col-span-5 lg:self-end">
         <p class="text-body-lg text-on-dark-soft border-l-2 border-primary-on-dark pl-6">
-          Kinderen die zich niet begrepen voelen, haken af of vertrekken naar een andere club, en u
-          weet niet waarom. [AANVULLEN: laten toetsen door de begeleiders]
+          Een kind dat zich niet begrepen voelt, zegt dat meestal niet. Het komt minder vaak, of het
+          stopt.
         </p>
       </div>
     </div>
@@ -219,21 +191,18 @@ const faq = [
   <Section tone="canvas" labelledby="gids-titel">
     <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-5">
-        <h2 id="gids-titel" class="text-h2 font-display text-ink mb-5">
-          Wie uw trainers begeleidt
-        </h2>
+        <h2 id="gids-titel" class="text-h2 font-display text-ink mb-5">Met wie u praat</h2>
         <p class="text-body-lg text-ink-soft">
-          [AANVULLEN: certificering: wat, en door wie erkend? En een club die voorging, met naam en
-          toestemming]
+          U wilt dat elk kind op uw club tot zijn recht komt, en uw trainers doen dat vaak naast hun
+          werk. We beginnen daarom bij wat haalbaar is.
         </p>
       </div>
       <div class="lg:col-span-7">
         <GuideCard
-          name="[AANVULLEN: naam van de coach]"
-          role="[AANVULLEN: sportachtergrond]"
-          background="[AANVULLEN: ervaring met trainers en met talentvolle en sensitieve kinderen]"
-          ctaHref={directCta.href}
-          ctaLabel={directCta.label}
+          {...begeleidingGuide}
+          ctaHref="/over-ons/"
+          ctaLabel="Meer over ons"
+          ctaVariant="secondary"
         />
       </div>
     </div>
@@ -245,8 +214,8 @@ const faq = [
   </Section>
 
   <CtaPanel
-    title="Houd talent bij uw club"
-    text="Plan een gesprek over uw trainers. Samen kijken we wat zij nodig hebben om talentvolle en sensitieve kinderen te begeleiden."
+    title="Denkt u aan een kind op uw club?"
+    text="Vertel via Dynamic-IQ wat uw trainers zien. Dan kijken we samen wat past."
     primary={directCta}
   />
 </BaseLayout>

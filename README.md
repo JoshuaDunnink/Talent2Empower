@@ -96,7 +96,7 @@ vingerafdruk controleert en toevoegt.
 ### Met een SFTP-programma
 
 1. Verbind met `5019631714.ssh.w2.strato.hosting` via SFTP en controleer de vingerafdruk.
-2. Upload de inhoud van `dist/` naar `/httpdocs/`, inclusief `.htaccess`.
+2. Upload de inhoud van `dist/` naar `/talent2empower/`, inclusief `.htaccess`.
 
 `public/.htaccess` dwingt HTTPS af, zet beveiligingsheaders (HSTS, `nosniff`,
 `Referrer-Policy`) en laat de gehashte bestanden in `/_assets/` een jaar cachen.
@@ -151,6 +151,12 @@ concept geeft op de live site een 404. Pas dan komt het artikel in de sitemap, d
 
 ---
 
+## Film op de homepagina
+
+`motion/render.sh` maakt de film opnieuw uit `motion/hero-film/` (HyperFrames en ffmpeg, lokaal).
+
+---
+
 ## Fotografie
 
 De foto's op `/turn-fotografie/` komen uit Google Drive:
@@ -174,7 +180,7 @@ Kopieer `.env.example` naar `.env` en vul uw gegevens in.
 | `FTP_HOST`       | 5019631714.ssh.w2.strato.hosting               |
 | `FTP_USER`       | SFTP-gebruikersnaam                            |
 | `FTP_PASS`       | SFTP-wachtwoord                                |
-| `FTP_REMOTE_DIR` | Webroot (standaard: `/httpdocs/`)              |
+| `FTP_REMOTE_DIR` | Webroot (standaard: `/talent2empower/`)        |
 | `SITE_URL`       | Publieke URL van de site                       |
 | `FTP_HOSTKEY`    | Vingerafdruk van de SSH-hostsleutel van Strato |
 

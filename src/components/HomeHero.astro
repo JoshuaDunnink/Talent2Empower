@@ -1,0 +1,124 @@
+---
+// Home hero: message left, a silent 15 s film right that shows the three offerings one after the
+// other (source: motion/hero-film, rendered with HyperFrames). The still is the film's first
+// frame, so it loads fast and the film takes over unseen. The film starts after the page has
+// loaded, rests when out of view and has a pause button. With reduced motion, data saver or no
+// JavaScript, visitors keep the still.
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { Picture } from 'astro:assets';
+import still from '../assets/photos/hero-film-still.jpg';
+
+interface Cta {
+  href: string;
+  label: string;
+}
+interface Props {
+  title: string;
+  lead: string;
+  primary: Cta;
+  secondary: Cta;
+}
+const { title, lead, primary, secondary } = Astro.props;
+---
+
+<section class="bg-surface-tint pt-10 pb-16 md:pt-16 md:pb-24">
+  <div
+    class="mx-auto grid max-w-container-max items-center gap-10 px-margin-mobile md:px-margin-desktop lg:grid-cols-12 lg:gap-16"
+  >
+    <div class="lg:col-span-5">
+      <h1 class="text-display font-display text-ink mb-5">{title}</h1>
+      <p class="text-body-lg text-ink-soft mb-8 max-w-[52ch]">{lead}</p>
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button href={primary.href}>{primary.label}</Button>
+        <Button href={secondary.href} variant="secondary">{secondary.label}</Button>
+      </div>
+    </div>
+
+    <div data-film class="relative aspect-[5/4] overflow-hidden rounded-3xl lg:col-span-7">
+      <Picture
+        src={still}
+        alt="Houten puzzel van in elkaar grijpende blokken, in zonlicht"
+        formats={['avif', 'webp']}
+        widths={[480, 720, 960, 1200]}
+        sizes="(min-width: 1024px) 55vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover"
+      />
+      <video
+        muted
+        loop
+        playsinline
+        preload="none"
+        tabindex="-1"
+        aria-hidden="true"
+        class="absolute inset-0 h-full w-full object-cover opacity-0"></video>
+      <button
+        type="button"
+        hidden
+        aria-label="Film pauzeren"
+        class="absolute bottom-4 right-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary-strong shadow-soft transition-colors duration-150 hover:bg-primary-wash"
+      >
+        <span data-icon="pause"><Icon name="pause" class="text-[24px]" /></span>
+        <span data-icon="play" hidden><Icon name="play_arrow" class="text-[24px]" /></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* `hidden` must win from the button's display utility. */
+  [data-film] [hidden] {
+    display: none;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-film]');
+  const film = root?.querySelector('video');
+  const toggle = root?.querySelector('button');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+
+  if (root && film && toggle && !reduce.matches && !saveData) {
+    let pausedByVisitor = false;
+    // A refused autoplay is fine: the still stays in place.
+    const play = () => film.play().catch(() => undefined);
+
+    film.addEventListener(
+      'playing',
+      () => {
+        film.classList.remove('opacity-0');
+        toggle.hidden = false;
+      },
+      { once: true }
+    );
+    toggle.addEventListener('click', () => {
+      pausedByVisitor = !pausedByVisitor;
+      if (pausedByVisitor) film.pause();
+      else play();
+      toggle.setAttribute('aria-label', pausedByVisitor ? 'Film afspelen' : 'Film pauzeren');
+      toggle.querySelector<HTMLElement>('[data-icon="pause"]')!.hidden = pausedByVisitor;
+      toggle.querySelector<HTMLElement>('[data-icon="play"]')!.hidden = !pausedByVisitor;
+    });
+    reduce.addEventListener('change', (event) => {
+      if (!event.matches) return;
+      film.pause();
+      film.classList.add('opacity-0');
+      toggle.hidden = true;
+    });
+
+    const start = () => {
+      const wide = matchMedia('(min-width: 768px)').matches;
+      film.src = wide ? '/media/hero-film.mp4' : '/media/hero-film-small.mp4';
+      new IntersectionObserver(([entry]) => {
+        if (reduce.matches || pausedByVisitor) return;
+        if (entry.isIntersecting) play();
+        else film.pause();
+      }).observe(film);
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
+</script>
