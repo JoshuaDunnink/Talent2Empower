@@ -2,8 +2,6 @@
 import Button from '../components/Button.astro';
 import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-// Only watersport and fotografie are handled here; begeleiding goes to Dynamic-IQ (I-01).
-import { questionCta, signUpCta } from '../data/dynamic-iq';
 import { replyHint } from '../data/guide';
 
 // E-mail instead of a form: the hosting package serves static files only and refuses PHP
@@ -19,6 +17,17 @@ const mail = (subject: string, questions: string[]) =>
     ].join('\r\n')
   )}`;
 const topics = [
+  {
+    title: 'Turncoaching',
+    text: 'Vertel over uw vereniging en de selectie: het niveau, het aantal turners en waar de groep naartoe werkt.',
+    label: 'Mail over coaching',
+    href: mail('Vraag over turncoaching', [
+      'Vereniging en plaats:',
+      'Niveau en leeftijd van de selectie:',
+      'Aantal turners:',
+      'Waar de groep aan wil werken:',
+    ]),
+  },
   {
     title: 'Een les op het water',
     text: 'Vertel of het om windsurfen of wingfoilen gaat, met hoeveel mensen u komt en welke ervaring u hebt.',
@@ -46,7 +55,7 @@ const topics = [
 
 <BaseLayout
   title="Contact"
-  description="Een windsurf- of wingfoilles of een fotoshoot? Stuur een bericht. Aanmelden voor een peergroep gaat via dynamic-iq.nl."
+  description="Turncoaching voor uw selectie, een les op het water of een fotoshoot? Mail Tifène van Zanten in Zeewolde."
 >
   <section class="bg-surface-tint py-12 md:py-20">
     <div class="mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">
@@ -55,7 +64,7 @@ const topics = [
         <div
           class="min-w-0 rounded-3xl bg-primary-strong p-6 text-white sm:p-10 lg:col-span-5 lg:p-12"
         >
-          <h1 class="text-display font-display mb-5">Een les of een fotoshoot?</h1>
+          <h1 class="text-display font-display mb-5">Neem contact op met Tifène</h1>
           <p class="text-body-lg text-on-dark-soft mb-10">
             Vertel wat u zoekt, dan neemt Tifène contact met u op. {replyHint}
           </p>
@@ -100,7 +109,7 @@ const topics = [
           </ol>
         </div>
 
-        <!-- E-mail per topic, begeleiding to Dynamic-IQ -->
+        <!-- E-mail per topic -->
         <div
           class="min-w-0 rounded-3xl border border-line bg-surface p-6 shadow-soft sm:p-10 lg:col-span-7 lg:p-12"
         >
@@ -121,16 +130,6 @@ const topics = [
                 </div>
               ))
             }
-          </div>
-          <div class="mt-12 rounded-2xl bg-primary-wash p-5 sm:p-6">
-            <h2 class="text-h4 font-display text-ink mb-1">Gaat het om uw kind, school of club?</h2>
-            <p class="text-body text-ink-soft">
-              Vragen en aanmeldingen voor begeleiding lopen via Dynamic-IQ.
-            </p>
-            <div class="flex flex-wrap gap-x-6">
-              <Button href={signUpCta.href} variant="link">{signUpCta.label}</Button>
-              <Button href={questionCta.href} variant="link">{questionCta.label}</Button>
-            </div>
           </div>
           <p class="mt-8 text-small text-ink-muted">
             We gebruiken uw gegevens alleen om uw vraag te beantwoorden. Lees hoe we daarmee omgaan

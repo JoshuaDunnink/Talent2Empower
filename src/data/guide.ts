@@ -1,5 +1,5 @@
-// The person behind Talent2Empower (name and photo confirmed by the owner, 24 December 2026;
-// the work at Dynamic-IQ as published on dynamic-iq.nl).
+// The person behind Talent2Empower. Name and photo confirmed 24 December 2026; gymnastics coach,
+// ALO Amsterdam and selection groups confirmed 25 December 2026 (docs/OWNER-INPUT.md).
 import tifene from '../assets/photos/tifene.jpg';
 
 export const guide = {
@@ -8,12 +8,5 @@ export const guide = {
   photoAlt: 'Portret van Tifène van Zanten',
 };
 
-export const begeleidingGuide = {
-  ...guide,
-  role: 'Begeleiding peergroepen bij Dynamic-IQ',
-  background:
-    'Tifène begeleidt op vrijdagmiddag peergroepen in Zeewolde, samen met Claudia Benmesahel-Kruidbos. De registraties van Dynamic-IQ, zoals SKJ en AGB, vindt u op dynamic-iq.nl.',
-};
-
-/** Reply time for watersport and fotografie: an indication, never a promise. */
+/** Reply time: an indication, never a promise. */
 export const replyHint = 'Meestal hoort u binnen enkele werkdagen van ons.';

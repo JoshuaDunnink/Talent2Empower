@@ -1,0 +1,198 @@
+---
+// Turncoaching for the selection groups of gymnastics clubs. Facts from the owner (25 December
+// 2026, docs/OWNER-INPUT.md): Tifène is a gymnastics coach, ALO Amsterdam with gymnastics as
+// specialisation (2015), can teach selection groups, comes to the club and tailors the coaching.
+// Mostly girls and young women, boys are welcome. Level,
+// apparatus, duration and price are open: the page says they are agreed together. Ticket I-02.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import CtaPanel from '../components/CtaPanel.astro';
+import Faq from '../components/Faq.astro';
+import GuideCard from '../components/GuideCard.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Steps from '../components/Steps.astro';
+import { guide, replyHint } from '../data/guide';
+import { offeringById } from '../data/offerings';
+import { turncoachingImages } from '../data/offering-images';
+
+const { cta: directCta } = offeringById('turncoaching');
+
+const tailored = [
+  {
+    icon: 'flag',
+    title: 'Het doel van de groep',
+    text: 'Een wedstrijd, een nieuw element of een oefening die nog niet staat: daar begint het programma.',
+  },
+  {
+    icon: 'groups',
+    title: 'De turners zelf',
+    text: 'Tifène kijkt wat de groep al kan en wat de volgende stap is, ook als die per turner verschilt.',
+  },
+  {
+    icon: 'handshake',
+    title: 'Uw eigen trainers',
+    text: 'Zij kennen de groep het best. Tifène stemt de training met hen af, zodat zij erna verder kunnen.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Kennismaken',
+    text: 'U vertelt over de selectie: het niveau, de doelen en waar de groep nu op vastloopt.',
+  },
+  {
+    title: 'Programma op maat',
+    text: 'Tifène doet een voorstel dat bij de groep past. Samen spreken we de inhoud, de momenten en de prijs af.',
+  },
+  {
+    title: 'Training in uw zaal',
+    text: 'Tifène komt naar uw vereniging en traint met de selectie. Daarna bespreekt u hoe het ging en of er een vervolg komt.',
+  },
+];
+
+const faq = [
+  {
+    question: 'Voor wie is de coaching?',
+    answer:
+      'Voor selectiegroepen van turnverenigingen. Dat zijn vooral meisjes en jonge vrouwen, maar jongens zijn ook welkom. Vertel op welk niveau uw groep turnt, dan hoort u of het past.',
+  },
+  {
+    question: 'Waar vindt de training plaats?',
+    answer:
+      'Bij uw eigen vereniging, in de zaal en op de toestellen die uw turners kennen. Tifène werkt vanuit Zeewolde. Verder weg kan in overleg.',
+  },
+  {
+    question: 'Gaat het om één training of om een reeks?',
+    answer:
+      'Dat hangt af van het doel. We spreken vooraf samen af hoe vaak Tifène komt en hoe lang een training duurt.',
+  },
+  {
+    question: 'Blijven onze eigen trainers erbij?',
+    answer:
+      'Graag. Uw trainers kennen de groep en gaan er na afloop mee verder. Hoe u de training samen verdeelt, spreekt u vooraf af.',
+  },
+  {
+    question: 'Wat kost het?',
+    answer:
+      'De prijs bepalen we in overleg. Die hangt af van het aantal trainingen, de duur en de reisafstand. U krijgt vooraf een voorstel.',
+  },
+  {
+    question: 'Maakt Tifène dan ook foto’s?',
+    answer:
+      'Nee, coaching en turnfotografie staan los van elkaar. Tijdens een training gaat de aandacht naar de turners. Wilt u foto’s, dan maakt u daar een aparte afspraak voor.',
+  },
+];
+---
+
+<BaseLayout
+  title="Turncoaching voor selectiegroepen, vanuit Zeewolde"
+  description="Tifène van Zanten komt naar uw turnvereniging en coacht de selectie met een programma op maat. ALO Amsterdam, met turnen als specialisatie."
+>
+  <PageHero
+    variant="fullbleed"
+    eyebrow="Turncoaching"
+    title="Coaching op maat<br /> voor uw selectie"
+    lead="Turncoach Tifène van Zanten komt naar uw vereniging en stemt de training af op de groep."
+    image={turncoachingImages.hero.src}
+    imageAlt={turncoachingImages.hero.alt}
+    imageFocus="60% 70%"
+    primary={directCta}
+    secondary={{ href: '#aanpak', label: 'Bekijk de aanpak' }}
+  />
+
+  <!-- Problem: the club's side -->
+  <Section tone="white" width="narrow" labelledby="probleem-titel">
+    <h2 id="probleem-titel" class="text-h2 font-display text-ink mb-6">
+      Een selectie vraagt meer dan een gewone les
+    </h2>
+    <div class="space-y-5 text-body-lg text-ink-soft">
+      <p>
+        De elementen worden moeilijker en de verschillen in de groep groter. Uw trainers willen elke
+        turner verder helpen, maar een training is zo voorbij.
+      </p>
+      <p>
+        Dan helpt het als iemand met een specialisatie in turnen meekijkt en gericht met de groep
+        aan de slag gaat.
+      </p>
+    </div>
+  </Section>
+
+  <!-- What the programme is built on -->
+  <Section id="aanpak" tone="canvas" labelledby="maat-titel">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <Img
+        {...turncoachingImages.section}
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="aspect-[3/2] overflow-hidden rounded-3xl lg:col-span-5 lg:aspect-[4/5]"
+      />
+      <div class="lg:col-span-7">
+        <h2 id="maat-titel" class="text-h2 font-display text-ink mb-8">
+          Waar het programma op rust
+        </h2>
+        <ul role="list" class="space-y-8">
+          {
+            tailored.map((item) => (
+              <li class="flex gap-5">
+                <Icon name={item.icon} class="mt-1 text-[32px] text-primary" />
+                <div>
+                  <h3 class="text-h3 font-display text-ink mb-2">{item.title}</h3>
+                  <p class="text-body text-ink-soft max-w-[55ch]">{item.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <!-- The plan -->
+  <Section tone="white" labelledby="plan-titel">
+    <h2 id="plan-titel" class="text-h2 font-display text-ink mb-12">Zo werkt het</h2>
+    <Steps steps={steps} />
+    <div class="mt-12 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+      <Button href={directCta.href}>{directCta.label}</Button>
+      <p class="text-small text-ink-muted">Vrijblijvend. {replyHint}</p>
+    </div>
+  </Section>
+
+  <!-- Success and stakes: the page's one deep band -->
+  <Section tone="dark" width="narrow" labelledby="succes-titel">
+    <h2 id="succes-titel" class="text-h2 font-display mb-6">Waar we naartoe werken</h2>
+    <p class="text-body-lg text-on-dark-soft">
+      Turners die weten waar ze aan werken, en trainers die na afloop verder kunnen met wat er
+      geoefend is. Zo blijft de groep vooruitgaan, in plaats van te blijven hangen op dezelfde
+      oefening.
+    </p>
+  </Section>
+
+  <!-- The guide -->
+  <Section tone="tint" labelledby="gids-titel">
+    <h2 id="gids-titel" class="text-h2 font-display text-ink mb-10">Wie er voor de groep staat</h2>
+    <div class="max-w-3xl">
+      <GuideCard
+        {...guide}
+        role="Turncoach"
+        background="Tifène rondde in 2015 de ALO Amsterdam af, met turnen als specialisatie. Sinds 2016 geeft zij gymles op basisscholen, en zij staat ook voor de klas. Voor de coaching komt zij zelf naar uw vereniging."
+        ctaHref="/over-ons/"
+        ctaLabel="Meer over Tifène"
+        ctaVariant="secondary"
+      />
+    </div>
+  </Section>
+
+  <Section tone="white" width="narrow" labelledby="faq-titel">
+    <h2 id="faq-titel" class="text-h2 font-display text-ink mb-8">Vragen over turncoaching</h2>
+    <Faq items={faq} />
+  </Section>
+
+  <CtaPanel
+    title="Waar wil uw selectie naartoe?"
+    text="Vertel over de groep, het niveau en het doel. Dan hoort u wat Tifène voor uw vereniging kan doen."
+    primary={directCta}
+  />
+</BaseLayout>

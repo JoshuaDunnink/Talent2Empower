@@ -1,7 +1,7 @@
 # Talent2Empower
 
-Website voor Talent2Empower: begeleiding voor hoogbegaafde en sensitieve kinderen, en
-programma's voor scholen en sportverenigingen. Gebouwd met [Astro](https://astro.build) en
+Website voor Talent2Empower: turncoaching voor selectiegroepen, watersportlessen en
+turnfotografie. Gebouwd met [Astro](https://astro.build) en
 Tailwind CSS, statische output, gehost op Strato.
 
 ---

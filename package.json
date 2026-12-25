@@ -2,7 +2,7 @@
   "name": "talent2empower-website",
   "type": "module",
   "version": "1.0.0",
-  "description": "Talent2Empower: begeleiding, watersport en turnfotografie.",
+  "description": "Talent2Empower: turncoaching, watersport en turnfotografie.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -17,7 +17,6 @@
     "release": "npm run build && npm run deploy"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource-variable/epilogue": "^5.3.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",

@@ -9,7 +9,7 @@ interface Cta {
   label: string;
 }
 interface TextLink extends Cta {
-  /** Short lead-in before the link, e.g. "Voor scholen:". */
+  /** Short lead-in before the link, e.g. "Watersport:". */
   intro?: string;
 }
 interface Props {
@@ -17,29 +17,12 @@ interface Props {
   text: string;
   primary: Cta;
   secondary?: Cta;
-  /** On pages for every audience: link to the pages for schools and clubs. */
-  otherAudiences?: boolean;
-  /** Other audiences' or offerings' own CTAs, as text links under the text. */
+  /** The offerings' own CTAs, as text links under the text. */
   links?: TextLink[];
   id?: string;
 }
 
-const { title, text, primary, secondary, otherAudiences = false, id } = Astro.props;
-const links: TextLink[] = Astro.props.links ?? [];
-if (otherAudiences) {
-  links.push(
-    {
-      intro: 'Voor scholen:',
-      href: '/voor-scholen/',
-      label: 'Bekijk wat we doen',
-    },
-    {
-      intro: 'Voor sportverenigingen:',
-      href: '/voor-sportverenigingen/',
-      label: 'Bekijk wat we doen',
-    }
-  );
-}
+const { title, text, primary, secondary, links = [], id } = Astro.props;
 const headingId = id ? `${id}-titel` : undefined;
 ---
 

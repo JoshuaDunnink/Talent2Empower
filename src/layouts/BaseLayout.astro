@@ -27,16 +27,16 @@ interface Props {
 
 const {
   title,
-  description = 'Peergroepen voor hoogbegaafde en sensitieve kinderen bij Dynamic-IQ in Zeewolde, windsurf- en wingfoillessen en turnfotografie.',
+  description = 'Turncoaching op maat voor selectiegroepen, windsurf- en wingfoillessen en turnfotografie. Tifène van Zanten, vanuit Zeewolde.',
   noindex = false,
   image = '/og-default.png',
   jsonLd = [],
-  theme = 'begeleiding',
+  theme = 'turncoaching',
 } = Astro.props;
 
 const siteName = 'Talent2Empower';
 const fullTitle = `${title} | ${siteName}`;
-// Pages are built as folders (/voor-ouders/index.html), so the canonical URL ends in a slash.
+// Pages are built as folders (/turncoaching/index.html), so the canonical URL ends in a slash.
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = new URL(path, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
@@ -48,7 +48,7 @@ const organization = {
   url: new URL('/', Astro.site).href,
   email: 'info@talent2empower.nl',
   description:
-    'Peergroepen voor hoogbegaafde en sensitieve kinderen bij Dynamic-IQ in Zeewolde, windsurf- en wingfoillessen en turnfotografie.',
+    'Turncoaching op maat voor selectiegroepen, windsurf- en wingfoillessen en turnfotografie. Tifène van Zanten, vanuit Zeewolde.',
   areaServed: 'NL',
 };
 // Escape '<' so no string in the data can close the script element.

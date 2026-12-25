@@ -29,7 +29,7 @@ What the design must do, in order:
 
 One brand colour in roles, one action colour, one neutral family tinted towards teal. No neon,
 no violet, no lavender, no dark mode. Contrast values are against white unless noted.
-The table shows the default (begeleiding) theme; watersport and fotografie swap the `primary`
+The table shows the default (turncoaching) theme; watersport and fotografie swap the `primary`
 family for their own accent (section 12), while header and footer keep the brand teal.
 
 | Role             | Token                           | Hex       | Contrast              | Use                                                                       |
@@ -232,9 +232,8 @@ branch.
 
 ## 12. Offerings and themes
 
-Talent2Empower is the umbrella for three offerings: begeleiding (hoogbegaafde en sensitieve
-kinderen, with their ouders, scholen and sportverenigingen), watersport (windsurf- en
-wingfoillessen) and turnfotografie. One site, one design system; each offering gets its own
+Talent2Empower is the umbrella for three offerings: turncoaching (for the
+selection groups of clubs), watersport (windsurf- en wingfoillessen) and turnfotografie. One site, one design system; each offering gets its own
 accent colour and hero variant, nothing else.
 
 **What stays the same everywhere:** type, spacing, radii, components, neutrals, the orange
@@ -246,11 +245,11 @@ action colour, and the brand colours of the header and footer (`brand`, `brand-s
 `[data-theme]` in `src/styles/theme.css`. Pages set it on `<html>` through the `theme` prop of
 `BaseLayout`; the hub cards on the home page set it on the card.
 
-| Theme                   | Offering                 | `primary`          | Contrast               | `primary-strong`         | Hero variant | Why                                                             |
-| ----------------------- | ------------------------ | ------------------ | ---------------------- | ------------------------ | ------------ | --------------------------------------------------------------- |
-| `begeleiding` (default) | Begeleiding, CoFun, home | `#006b5b` teal     | 6.45:1, 5.6:1 on wash  | `#005144`                | `split`      | Calm and people-first; the photo supports the message.          |
-| `watersport`            | Watersport               | `#0b5c86` sea blue | 7.3:1, 6.3:1 on wash   | `#073f5e` (white 11.2:1) | `fullbleed`  | Movement and outdoors; the photo is the message.                |
-| `fotografie`            | Turnfotografie           | `#32373d` graphite | 12.0:1, 10.5:1 on wash | `#1b1f23` (white 16.6:1) | `gallery`    | Neutral, so the photos carry the colour; the work is the proof. |
+| Theme                    | Offering           | `primary`          | Contrast               | `primary-strong`         | Hero variant | Why                                                             |
+| ------------------------ | ------------------ | ------------------ | ---------------------- | ------------------------ | ------------ | --------------------------------------------------------------- |
+| `turncoaching` (default) | Turncoaching, home | `#006b5b` teal     | 6.45:1, 5.6:1 on wash  | `#005144`                | `fullbleed`  | The hall sets the scene; the text stays with the group.         |
+| `watersport`             | Watersport         | `#0b5c86` sea blue | 7.3:1, 6.3:1 on wash   | `#073f5e` (white 11.2:1) | `fullbleed`  | Movement and outdoors; the photo is the message.                |
+| `fotografie`             | Turnfotografie     | `#32373d` graphite | 12.0:1, 10.5:1 on wash | `#1b1f23` (white 16.6:1) | `gallery`    | Neutral, so the photos carry the colour; the work is the proof. |
 
 Rules:
 
@@ -258,9 +257,9 @@ Rules:
 - **The offering data is the single source.** `src/data/offerings.ts` feeds the menu, footer,
   home hub, contact subjects and each page's direct CTA; `src/data/offering-images.ts` holds
   the representative photo per offering.
-- **One direct CTA per offering:** "Plan een kennismakingsgesprek" (begeleiding),
-  "Boek uw eerste les" (watersport), "Plan een fotoshoot" (fotografie). Each links to
-  `/contact/?voor=<subject>`, so the form opens with the right subject.
+- **One direct CTA per offering:** "Vraag coaching aan"
+  (turncoaching), "Vraag een les aan" (watersport), "Plan een fotoshoot" (fotografie). Each links
+  to `/contact/`.
 - **Hero photos show no recognisable children.** A full-bleed hero needs a sharp photo of at
   least 1920px wide with room for the text on the left; the scrim keeps the text readable.
 - **No second style per offering.** The dark "Vibrant Kinetic" pages on the live branch

@@ -1,6 +1,7 @@
 ---
-// Home: the Talent2Empower umbrella as a hub. One card per offering, each in its own accent
-// (data-theme on the card); offerings come from src/data/offerings.ts. Ticket H-01.
+// Home: the Talent2Empower umbrella as a hub. Turncoaching leads; watersport and fotografie stand
+// on their own, each card in its own accent (data-theme). Offerings come from
+// src/data/offerings.ts. Tickets H-01, I-02.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import CtaPanel from '../components/CtaPanel.astro';
@@ -9,89 +10,79 @@ import GuideCard from '../components/GuideCard.astro';
 import Icon from '../components/Icon.astro';
 import Img from '../components/Img.astro';
 import HomeHero from '../components/HomeHero.astro';
-import Network from '../components/Network.astro';
 import Section from '../components/Section.astro';
-import { dynamicIq, signUpCta } from '../data/dynamic-iq';
 import { guide } from '../data/guide';
 import { offeringById, offerings } from '../data/offerings';
 import { offeringImages } from '../data/offering-images';
 
-const begeleiding = offeringById('begeleiding');
-const others = offerings.filter((offering) => offering.id !== 'begeleiding');
+const coaching = offeringById('turncoaching');
+const others = offerings.filter((offering) => offering.id !== 'turncoaching');
 
 const faq = [
   {
     question: 'Wat doet Talent2Empower?',
     answer:
-      'Drie dingen: peergroepen voor hoogbegaafde en sensitieve kinderen, windsurf- en wingfoillessen, en turnfotografie. De peergroepen zijn bij Dynamic-IQ in Zeewolde.',
+      'Drie dingen: turncoaching voor selectiegroepen, windsurf- en wingfoillessen, en turnfotografie.',
   },
   {
-    question: 'Kan ik meerdere diensten combineren?',
+    question: 'Horen de coaching en de fotografie bij elkaar?',
     answer:
-      'Ze staan los van elkaar. Voor een les op het water of een fotoshoot neemt u rechtstreeks contact op, voor de peergroepen meldt u uw kind aan bij Dynamic-IQ.',
+      'Nee, ze staan los van elkaar. U boekt coaching voor uw selectie of een fotoshoot, en voor elk maakt u een eigen afspraak.',
   },
   {
     question: 'Waar is Talent2Empower actief?',
-    answer: `Vooral in en rond Zeewolde. De peergroepen zijn op ${dynamicIq.location}. De plek voor een les of fotoshoot spreken we samen af.`,
+    answer:
+      'Vanuit Zeewolde. Voor turncoaching komt Tifène naar uw vereniging. De plek voor een les op het water of een fotoshoot spreken we samen af.',
   },
   {
     question: 'Hoe neem ik contact op?',
     answer:
-      'Voor watersport en fotografie mailt u naar info@talent2empower.nl. Voor de peergroepen gaat u naar dynamic-iq.nl.',
+      'Mail naar info@talent2empower.nl en vertel wat u zoekt. U hebt rechtstreeks contact met Tifène.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Begeleiding, watersport en turnfotografie"
-  description="Talent2Empower begeleidt hoogbegaafde en sensitieve kinderen, geeft windsurf- en wingfoillessen en maakt turnfoto’s voor sporters en verenigingen."
+  title="Turncoaching, watersport en turnfotografie in Zeewolde"
+  description="Turncoach Tifène van Zanten komt naar uw vereniging, met coaching op maat voor de selectie. Daarnaast: windsurf- en wingfoillessen en turnfotografie, vanuit Zeewolde."
 >
   <HomeHero
-    title="Talent zien en laten groeien"
-    lead="Peergroepen voor hoogbegaafde en sensitieve kinderen, lessen op het water en turnfotografie. Vanuit Zeewolde."
-    primary={{ href: '#aanbod', label: 'Bekijk het aanbod' }}
-    secondary={{ href: '/over-ons/', label: 'Over Tifène' }}
+    title="Turncoaching voor uw selectie"
+    lead="Tifène van Zanten komt naar uw vereniging, met coaching op maat. Ook voor lessen op het water en turnfotografie."
+    primary={coaching.cta}
+    secondary={{ href: '#aanbod', label: 'Bekijk het aanbod' }}
   />
 
   <!-- The offerings, each card in its own accent -->
   <Section id="aanbod" tone="white" labelledby="aanbod-titel">
     <h2 id="aanbod-titel" class="text-h2 font-display text-ink mb-4">Wat Talent2Empower doet</h2>
-    <p class="text-body-lg text-ink-soft mb-12 max-w-[52ch]">Kies waar u naar zoekt.</p>
+    <p class="text-body-lg text-ink-soft mb-12 max-w-[52ch]">
+      Drie diensten die los van elkaar staan. Kies waar u naar zoekt.
+    </p>
 
     <div class="grid gap-6">
       <article
-        data-theme={begeleiding.id}
+        data-theme={coaching.id}
         class="grid overflow-hidden rounded-3xl bg-surface-tint lg:grid-cols-12"
       >
         <Img
-          {...offeringImages.begeleiding}
+          {...offeringImages.turncoaching}
           widths={[480, 800, 1200]}
           sizes="(min-width: 1024px) 40vw, 100vw"
           class="h-64 lg:col-span-5 lg:h-auto"
         />
         <div class="flex flex-col gap-4 p-6 md:p-10 lg:col-span-7">
           <p class="flex items-center gap-2 text-label text-primary">
-            <Icon name={begeleiding.icon} class="text-[20px]" />
-            {begeleiding.label}
+            <Icon name={coaching.icon} class="text-[20px]" />
+            {coaching.label}
           </p>
-          <h3 class="text-h2 font-display text-ink">Voor hoogbegaafde en sensitieve kinderen</h3>
+          <h3 class="text-h2 font-display text-ink">Voor de selectie van uw vereniging</h3>
           <p class="text-body-lg text-ink-soft max-w-[55ch]">
-            In een peergroep ontmoet uw kind kinderen die net zo denken. Elke vrijdagmiddag bij
-            Dynamic-IQ in Zeewolde, voor kinderen van {dynamicIq.ages}.
+            Tifène komt zelf naar uw zaal en stemt de training af op uw groep: op het niveau, het
+            doel en wat uw eigen trainers al doen.
           </p>
-          <ul class="grid gap-x-8 sm:grid-cols-2">
-            {
-              begeleiding.children!.map((child) => (
-                <li>
-                  <Button href={child.href} variant="link">
-                    {child.label}
-                  </Button>
-                </li>
-              ))
-            }
-          </ul>
           <div class="pt-2">
-            <Button href={signUpCta.href}>{signUpCta.label}</Button>
+            <Button href={coaching.href} variant="secondary">Naar turncoaching</Button>
           </div>
         </div>
       </article>
@@ -119,9 +110,6 @@ const faq = [
                   <Button href={offering.href} variant="link">
                     Naar {offering.label.toLowerCase()}
                   </Button>
-                  <Button href={offering.cta.href} variant="link">
-                    {offering.cta.label}
-                  </Button>
                 </div>
               </div>
             </article>
@@ -131,59 +119,44 @@ const faq = [
     </div>
   </Section>
 
-  <!-- The thread through all offerings -->
-  <Section tone="canvas" width="narrow" labelledby="waarom-titel">
-    <h2 id="waarom-titel" class="text-h2 font-display text-ink mb-6">Waarom Talent2Empower</h2>
-    <p class="text-body-lg text-ink-soft">
-      Talent groeit als iemand het ziet. Dat is de rode draad in alles wat Talent2Empower doet: in
-      de begeleiding van een kind dat anders denkt, in een les op het water en in een foto van een
-      sprong die lukt.
-    </p>
-    <p class="mt-10 border-l-4 border-primary pl-6 font-display text-h3 text-primary text-balance">
-      Elk kind verdient het om begrepen en gezien te worden.
-    </p>
-  </Section>
-
-  <!-- The person behind the umbrella -->
-  <Section tone="white" labelledby="gids-titel">
+  <!-- The person -->
+  <Section tone="canvas" labelledby="gids-titel">
     <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
       <div class="lg:col-span-5">
         <h2 id="gids-titel" class="text-h2 font-display text-ink mb-5">
           Wie achter Talent2Empower staat
         </h2>
         <p class="text-body-lg text-ink-soft">
-          Tifène van Zanten begeleidt peergroepen, regelt de lessen op het water en maakt
-          turnfoto’s. Voor watersport en fotografie hebt u rechtstreeks contact.
+          Talent groeit als iemand het ziet. Daarom begint Tifène met kijken: wat kan een turner al,
+          en wat is de volgende stap?
         </p>
       </div>
       <div class="lg:col-span-7">
         <GuideCard
           {...guide}
-          role="Talent2Empower"
-          background="In Zeewolde begeleidt Tifène op vrijdagmiddag de peergroepen van Dynamic-IQ, samen met Claudia Benmesahel-Kruidbos."
+          role="Turncoach"
+          background="ALO Amsterdam (2015), met turnen als specialisatie, en de pabo. Geeft sinds 2016 gymles op basisscholen en was van 2012 tot 2017 windsurfinstructeur. U hebt voor elke dienst rechtstreeks contact met Tifène."
           ctaHref="/over-ons/"
-          ctaLabel="Meer over ons"
+          ctaLabel="Meer over Tifène"
           ctaVariant="secondary"
         />
       </div>
     </div>
   </Section>
 
-  <Network />
-
-  <Section tone="canvas" width="narrow" labelledby="faq-titel">
+  <Section tone="white" width="narrow" labelledby="faq-titel">
     <h2 id="faq-titel" class="text-h2 font-display text-ink mb-8">Veelgestelde vragen</h2>
     <Faq items={faq} />
   </Section>
 
   <CtaPanel
-    title="Waar kunnen we u mee helpen?"
-    text="Voor een les op het water of een fotoshoot stuurt u ons een bericht. Voor de peergroepen meldt u uw kind aan bij Dynamic-IQ."
-    primary={{ href: '/contact/', label: 'Neem contact op' }}
-    links={offerings.map((offering) => ({
+    title="Coaching voor uw selectie?"
+    text="Vertel over uw groep en waar die naartoe werkt. Zoekt u iets anders, dan kan dat ook."
+    primary={coaching.cta}
+    links={others.map((offering) => ({
       intro: `${offering.label}:`,
-      href: offering.cta.href,
-      label: offering.cta.label,
+      href: offering.href,
+      label: `Naar ${offering.label.toLowerCase()}`,
     }))}
   />
 </BaseLayout>

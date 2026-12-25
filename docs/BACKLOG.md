@@ -611,6 +611,15 @@ Talent2Empower as one site with one design system (`DESIGN.md` section 12).
 - [ ] Owner checks the default numbers and approves both legal pages (`OWNER-INPUT.md`).
 - [ ] The three draft articles still describe coaching; rewrite before publishing.
 
+### I-02 Turncoaching becomes the core offer
+
+- [x] New page /turncoaching/ for selection groups; home, over-ons, contact, menu and footer follow.
+- [x] Begeleiding pages, checklist and kennisbank removed; old addresses forward. Texts kept in
+      `docs/archief-begeleiding/`.
+- [x] Fotografie presented as separate from the coaching.
+- [x] Home film, share image, privacy and terms updated.
+- [ ] Owner answers the open points of 25 December 2026 (`OWNER-INPUT.md`).
+
 ## Ticket index
 
 | ID | Title | Sprint | Effort | Needs owner |
@@ -657,3 +666,4 @@ Talent2Empower as one site with one design system (`DESIGN.md` section 12).
 | H-07 | Watersport photos | 6 | S | O-15 |
 | H-08 | Partners | 6 | S | O-16 |
 | I-01 | Dynamic-IQ handles sign-ups, facts, motion | 7 | L | O-12, legal pages |
+| I-02 | Turncoaching becomes the core offer | 7 | L | Open points 25 December |

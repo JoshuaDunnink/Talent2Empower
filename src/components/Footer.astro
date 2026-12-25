@@ -1,24 +1,12 @@
 ---
 // Site footer in the umbrella brand colours. Columns come from src/data/offerings.ts.
 import Icon from './Icon.astro';
-import { dynamicIq } from '../data/dynamic-iq';
 import { offerings } from '../data/offerings';
-import { partners } from '../data/partners';
-import { getArticles } from '../lib/articles';
 
 const currentYear = new Date().getFullYear();
-const begeleiding = offerings.find((o) => o.children);
-const otherOfferings = offerings.filter((o) => !o.children);
-const hasArticles = (await getArticles()).length > 0;
 const general = [
   { href: '/over-ons/', label: 'Over ons' },
-  // Only once there is something to read.
-  ...(hasArticles ? [{ href: '/kennisbank/', label: 'Kennisbank' }] : []),
   { href: '/contact/', label: 'Contact' },
-];
-const network = [
-  { name: dynamicIq.name, href: dynamicIq.site },
-  ...partners.map(({ name, url }) => ({ name, href: url })),
 ];
 const linkClass =
   'inline-block py-2 text-on-dark-soft underline decoration-transparent underline-offset-4 transition-colors duration-150 hover:text-white hover:decoration-white';
@@ -27,11 +15,10 @@ const linkClass =
 <footer class="bg-brand-strong text-white">
   <div class="mx-auto max-w-container-max px-margin-mobile py-16 md:px-margin-desktop md:py-20">
     <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
-      <div class="lg:col-span-3">
+      <div class="lg:col-span-6">
         <p class="font-display text-h3 font-bold mb-4" translate="no">Talent2Empower</p>
         <p class="text-body text-on-dark-soft max-w-[38ch] mb-6">
-          Talent zien en laten groeien: peergroepen voor hoogbegaafde en sensitieve kinderen,
-          watersportlessen en turnfotografie.
+          Turncoaching voor selectiegroepen, lessen op het water en turnfotografie. Vanuit Zeewolde.
         </p>
         <p class="flex items-center gap-3">
           <Icon name="mail" class="text-[20px] text-brand-on-dark" />
@@ -40,32 +27,11 @@ const linkClass =
           >
         </p>
       </div>
-      {
-        begeleiding && (
-          <nav class="lg:col-span-3" aria-label={`Voettekst ${begeleiding.label.toLowerCase()}`}>
-            <p class="text-label text-brand-on-dark mb-3">{begeleiding.label}</p>
-            <ul class="space-y-1">
-              <li>
-                <a class={linkClass} href={begeleiding.href}>
-                  Overzicht
-                </a>
-              </li>
-              {begeleiding.children!.map((child) => (
-                <li>
-                  <a class={linkClass} href={child.href}>
-                    {child.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )
-      }
-      <nav class="lg:col-span-2" aria-label="Voettekst aanbod">
-        <p class="text-label text-brand-on-dark mb-3">Ook</p>
+      <nav class="lg:col-span-3" aria-label="Voettekst aanbod">
+        <p class="text-label text-brand-on-dark mb-3">Aanbod</p>
         <ul class="space-y-1">
           {
-            otherOfferings.map((offering) => (
+            offerings.map((offering) => (
               <li>
                 <a class={linkClass} href={offering.href}>
                   {offering.label}
@@ -75,7 +41,7 @@ const linkClass =
           }
         </ul>
       </nav>
-      <nav class="lg:col-span-2" aria-label="Voettekst Talent2Empower">
+      <nav class="lg:col-span-3" aria-label="Voettekst Talent2Empower">
         <p class="text-label text-brand-on-dark mb-3" translate="no">Talent2Empower</p>
         <ul class="space-y-1">
           {
@@ -86,29 +52,6 @@ const linkClass =
                 </a>
               </li>
             ))
-          }
-        </ul>
-      </nav>
-      <nav class="lg:col-span-2" aria-label="Voettekst partners">
-        <p class="text-label text-brand-on-dark mb-3">Samen met</p>
-        <ul class="space-y-1">
-          {
-            network.map(({ name, href }) => {
-              const external = href.startsWith('http');
-              return (
-                <li>
-                  <a
-                    class={linkClass}
-                    href={href}
-                    target={external ? '_blank' : undefined}
-                    rel={external ? 'noopener' : undefined}
-                  >
-                    <span translate="no">{name}</span>
-                    {external && <span class="sr-only"> (opent in een nieuw venster)</span>}
-                  </a>
-                </li>
-              );
-            })
           }
         </ul>
       </nav>

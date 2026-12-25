@@ -1,8 +1,8 @@
 # Talent2Empower website
 
-Dutch marketing site for Talent2Empower, the umbrella for three offerings: begeleiding voor
-hoogbegaafde en sensitieve kinderen (with programma's voor scholen en sportverenigingen),
-windsurf- en wingfoillessen, and turnfotografie (see `DESIGN.md` section 12). Astro + Tailwind 4,
+Dutch marketing site for Talent2Empower, the practice of turncoach Tifène van Zanten: turncoaching
+for selection groups (the core), windsurf- en wingfoillessen, and turnfotografie. The three stand
+apart. Dynamic-IQ (peergroepen) is a separate organisation, not an offer here. Astro + Tailwind 4,
 static output, deployed to Strato by the owner only (`make deploy` or `npm run release`).
 
 ## Where to start
@@ -71,8 +71,8 @@ needed]` in the copy and list it in the PR description.
 ## Layout
 
 ```
-src/pages/        one .astro per page (index = hub, begeleiding, voor-ouders, voor-scholen,
-                  voor-sportverenigingen, cofun, watersport, turn-fotografie, over-ons, contact, …)
+src/pages/        one .astro per page (index = hub, turncoaching, watersport,
+                  turn-fotografie, over-ons, contact, …)
 src/data/         offerings.ts (menu, footer, hub, contact subjects), offering-images.ts,
                   fotografie-manifest.json + fotografie-alt.json (photo pipeline)
 src/components/   Header, Footer and shared components

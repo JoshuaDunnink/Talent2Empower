@@ -1,105 +1,80 @@
 ---
-// Over ons: StoryBrand "over ons" template filled from docs/BRANDSCRIPT.md, ticket M-07.
-// Person and photo confirmed 24 December 2026 (O-06); the work at Dynamic-IQ comes from its site.
-import { Image } from 'astro:assets';
+// Over ons: who Tifène is. Facts confirmed by the owner (24 and 25 December 2026,
+// docs/OWNER-INPUT.md). Dynamic-IQ is named here only, as separate work. Tickets M-07, I-02.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import CtaPanel from '../components/CtaPanel.astro';
 import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
-import Network from '../components/Network.astro';
 import Section from '../components/Section.astro';
-import overOnsWerkplek from '../assets/photos/over-ons-werkplek.jpg';
-import { dynamicIq, questionCta, signUpCta } from '../data/dynamic-iq';
 import { guide } from '../data/guide';
+import { offeringById, offerings } from '../data/offerings';
+
+const { cta: directCta } = offeringById('turncoaching');
+const others = offerings.filter((offering) => offering.id !== 'turncoaching');
 
 const promises = [
   {
-    icon: 'psychology',
-    title: 'We leggen uit wat we doen',
-    text: 'U hoort van ons wat we zien, wat we voorstellen en waarom.',
+    icon: 'visibility',
+    title: 'Eerst kijken',
+    text: 'Tifène wil weten wat een groep of sporter al kan, voordat er een plan komt.',
   },
   {
     icon: 'handshake',
-    title: 'Wat u vertelt, blijft bij ons',
-    text: 'Wat u ons over uw kind, uw leerlingen of uw leden vertelt, delen we alleen met anderen als u dat goed vindt.',
+    title: 'Duidelijke afspraken',
+    text: 'U weet vooraf wat we gaan doen, wanneer en tegen welke prijs.',
   },
   {
-    icon: 'trending_up',
-    title: 'We zeggen het als iets niet past',
-    text: 'Elk kind is anders, en een resultaat kunnen we niet vooraf toezeggen. Past iets anders beter, dan hoort u dat.',
+    icon: 'chat',
+    title: 'Eerlijk als het niet past',
+    text: 'Een resultaat kunnen we niet vooraf toezeggen. Past iets anders beter, dan hoort u dat.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Over ons"
-  description="Achter Talent2Empower staat Tifène van Zanten: peergroepen bij Dynamic-IQ in Zeewolde, lessen op het water en turnfotografie."
+  title="Over Tifène van Zanten, turncoach"
+  description="Tifène van Zanten is turncoach in Zeewolde, met een diploma van de ALO Amsterdam (turnen) en de pabo. Coaching op maat voor selectiegroepen."
 >
   <PageHero
     eyebrow="Over Talent2Empower"
-    title="Elk kind verdient het om begrepen en gezien te worden"
-    lead="Vanuit die gedachte werkt Talent2Empower: met kinderen in peergroepen, op het water en achter de camera."
-    image={overOnsWerkplek}
-    imageAlt="Bureau en stoel bij een raam, met een lamp en een plant"
-    primary={{ href: '#mensen', label: 'Maak kennis met Tifène' }}
+    title="Tifène van Zanten, turncoach"
+    lead="Coaching op maat voor selectiegroepen, bij uw eigen turnvereniging in de zaal."
+    image={guide.photo}
+    imageAlt={guide.photoAlt}
+    primary={directCta}
+    secondary={{ href: '#opleiding', label: 'Lees meer' }}
   />
 
-  <!-- Empathy and why we exist -->
-  <Section tone="white" width="narrow" labelledby="waarom-titel">
-    <h2 id="waarom-titel" class="text-h2 font-display text-ink mb-6">Waarom we dit werk doen</h2>
+  <!-- Background -->
+  <Section id="opleiding" tone="white" width="narrow" labelledby="opleiding-titel">
+    <h2 id="opleiding-titel" class="text-h2 font-display text-ink mb-6">
+      Turnen, onderwijs en water
+    </h2>
     <div class="space-y-5 text-body-lg text-ink-soft">
       <p>
-        U ziet dat een kind meer in zich heeft, maar niet hoe u dat naar boven haalt. Het presteert
-        onder zijn kunnen, trekt zich terug of haakt af. Thuis, in de klas en op de club zoekt u
-        naar wat helpt. Daarin bent u niet de enige.
+        In 2015 rondde Tifène de ALO in Amsterdam af, de Academie voor Lichamelijke Opvoeding, met
+        turnen als specialisatie. Zij kan lesgeven aan selectiegroepen.
       </p>
       <p>
-        Een kind dat anders denkt of voelt, hoort niet vast te lopen omdat niemand ziet wat het
-        nodig heeft. Talent2Empower is ontstaan uit de overtuiging dat talent altijd gezien moet
-        worden.
+        Sinds 2016 geeft Tifène gymles op basisscholen. Later behaalde zij ook haar pabodiploma. Nu
+        werkt zij op een basisschool in Zeewolde, als gymdocent en als leerkracht voor de klas.
+      </p>
+      <p>Van 2012 tot 2017 was zij ook windsurfinstructeur.</p>
+      <p>
+        Voor de coaching komt Tifène zelf naar uw vereniging. Geen standaardles, maar een training
+        die is afgestemd op uw selectie en op wat uw eigen trainers al doen.
       </p>
     </div>
-  </Section>
-
-  <!-- The people (the guide) -->
-  <Section id="mensen" tone="canvas" labelledby="mensen-titel">
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-      <Image
-        src={guide.photo}
-        alt={guide.photoAlt}
-        widths={[320, 480, 640]}
-        sizes="(min-width: 1024px) 32vw, 100vw"
-        class="aspect-[4/5] w-full max-w-md rounded-3xl object-cover lg:col-span-5"
-      />
-      <div class="lg:col-span-7">
-        <h2 id="mensen-titel" class="text-h2 font-display text-ink mb-5">{guide.name}</h2>
-        <div class="space-y-5 text-body-lg text-ink-soft max-w-[58ch]">
-          <p>
-            Tifène begeleidt op vrijdagmiddag de peergroepen van Dynamic-IQ in Zeewolde, samen met
-            Claudia Benmesahel-Kruidbos. Daar ontmoeten hoogbegaafde en hoog intelligente kinderen
-            van {dynamicIq.ages} kinderen die net zo denken.
-          </p>
-          <p>
-            Voor windsurf- en wingfoillessen en voor turnfotografie neemt u rechtstreeks contact op
-            met Tifène.
-          </p>
-        </div>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button href={dynamicIq.aboutUrl} variant="secondary">Over Dynamic-IQ</Button>
-          <Button href="/contact/" variant="secondary">Neem contact op</Button>
-        </div>
-      </div>
+    <div class="mt-8">
+      <Button href="/turncoaching/" variant="secondary">Naar turncoaching</Button>
     </div>
   </Section>
 
-  <!-- Dynamic-IQ and the partners (src/data/partners.ts) -->
-  <Network tone="white" />
-
-  <!-- Values rewritten as promises: the page's one deep band -->
+  <!-- Values as promises: the page's one deep band -->
   <Section tone="dark" labelledby="beloften-titel">
-    <h2 id="beloften-titel" class="text-h2 font-display mb-12">Wat u van ons mag verwachten</h2>
-    <ul class="grid gap-10 md:grid-cols-3">
+    <h2 id="beloften-titel" class="text-h2 font-display mb-12">Wat u mag verwachten</h2>
+    <ul role="list" class="grid gap-10 md:grid-cols-3">
       {
         promises.map((promise) => (
           <li class="flex flex-col gap-3">
@@ -112,11 +87,44 @@ const promises = [
     </ul>
   </Section>
 
+  <!-- The other offerings, and what is not part of Talent2Empower -->
+  <Section tone="white" labelledby="ook-titel">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h2 id="ook-titel" class="text-h2 font-display text-ink mb-8">Los van de coaching</h2>
+        <ul role="list" class="space-y-8">
+          {
+            others.map((offering) => (
+              <li>
+                <h3 class="text-h3 font-display text-ink mb-2">{offering.label}</h3>
+                <p class="text-body text-ink-soft max-w-[55ch]">{offering.summary}</p>
+                <Button href={offering.href} variant="link">
+                  Naar {offering.label.toLowerCase()}
+                </Button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <aside
+        class="rounded-2xl bg-surface-tint p-6 md:p-8 lg:col-span-5 lg:self-start"
+        aria-labelledby="diq-titel"
+      >
+        <h2 id="diq-titel" class="text-h3 font-display text-ink mb-3">
+          Zoekt u een peergroep voor uw kind?
+        </h2>
+        <p class="text-body text-ink-soft mb-3">
+          De peergroepen voor hoogbegaafde kinderen zijn van Dynamic-IQ. Dat is een aparte
+          organisatie, die geen deel is van Talent2Empower.
+        </p>
+        <Button href="https://dynamic-iq.nl" variant="link">Naar dynamic-iq.nl</Button>
+      </aside>
+    </div>
+  </Section>
+
   <CtaPanel
-    title="Gaat het om uw kind?"
-    text="Aanmelden voor een peergroep gaat via dynamic-iq.nl. Hebt u eerst een vraag, dan stelt u die daar ook."
-    primary={signUpCta}
-    secondary={questionCta}
-    otherAudiences
+    title="Coaching voor uw selectie?"
+    text="Vertel over uw groep en waar die naartoe werkt. Dan hoort u wat er mogelijk is."
+    primary={directCta}
   />
 </BaseLayout>

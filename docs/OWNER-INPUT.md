@@ -65,6 +65,27 @@ routes. Dynamic-IQ offers peergroepen only, so individuele coaching is no longer
 **Still open:** approval of the two legal pages, O-12 (parental consent for recognisable minors),
 certification of the instructor (not mentioned on the site).
 
+## Update 25 December 2026
+
+This section wins over everything above, including O-16 and the Begeleiding row.
+
+| Fact | Value |
+| --- | --- |
+| Core offer | Turncoaching: Tifène is a gymnastics coach |
+| Education | ALO Amsterdam, specialised in gymnastics, finished in 2015. Also a PABO degree (year not given, so not on the site) |
+| Windsurfing | Windsurf instructor from 2012 till 2017. No certificate was mentioned, and wingfoil teaching experience was not stated |
+| Teaching | PE teacher since January 2016, class teacher since 2017; both roles at a primary school in Zeewolde since August 2021 (LinkedIn screenshot from the owner). Schools and the surf school are not named on the site |
+| Who the coaching is for | Mostly girls and young women; boys are welcome |
+| Watersport | Stays (confirmed) |
+| Coaching photo | None yet; the hall photos stay stock |
+| Selection groups | Tifène can teach the selection class, comes to the club and tailors the coaching for that class |
+| Fotografie | Separate from the coaching |
+| Dynamic-IQ | A completely separate branch that belongs more with CoFun and De Interactie. Not an offer of this site; one referral on /over-ons/ |
+
+**Not answered, so the site says "in overleg" or nothing:** trainer licences, level, apparatus, age, duration, price of the
+coaching. The club photo of
+GV De Zeesterren is not used for the coaching, because it would suggest that the club is a client.
+
 ## How to update this file
 
 Replace a row's decision with the real answer, set "Confirmed fact?" to **Yes** with the date,

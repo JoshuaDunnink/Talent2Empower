@@ -2,11 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import Section from '../components/Section.astro';
+import { offerings } from '../data/offerings';
 
 const destinations = [
-  { href: '/voor-ouders/', label: 'Voor ouders' },
-  { href: '/voor-scholen/', label: 'Voor scholen' },
-  { href: '/voor-sportverenigingen/', label: 'Voor sportverenigingen' },
+  ...offerings.map(({ href, label }) => ({ href, label })),
   { href: '/contact/', label: 'Contact' },
 ];
 ---

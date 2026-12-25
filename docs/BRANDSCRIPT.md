@@ -1,5 +1,9 @@
 # BrandScript Talent2Empower
 
+> **Achterhaald sinds 25 december 2026 (I-02).** Dit script gaat over begeleiding van hoogbegaafde
+> kinderen. Die hoort bij Dynamic-IQ en niet meer bij deze site. De kern is nu turncoaching voor
+> selectiegroepen; zie `docs/OWNER-INPUT.md` en `src/pages/turncoaching.astro`.
+
 **Status:** Concept, nog te bevestigen door de eigenaar (O-09). Bevestigd op: [AANVULLEN: datum]
 
 Ticket M-01. Uitgewerkt uit de werkversie in `docs/PLAN.md`, het hoofdstuk Boodschap van
