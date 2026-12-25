@@ -30,7 +30,7 @@ wing in `watersport-wingfoil-grijze-zee.jpg` carries a small printed size and br
 ## Portrait and film
 
 `photos/tifene.jpg`: portrait of Tifène van Zanten, supplied by the owner (also on dynamic-iq.nl).
-`photos/hero-film-still.jpg` and `public/media/hero-film*.mp4`: made from `sport-sporthal.jpg`,
+`photos/hero-film-still.jpg` and `public/media/hero-film*.mp4`: made from `tifene.jpg`,
 `watersport-windsurf-meer-zonsondergang.jpg` and our own `kopie-van-dsc-0568.webp`.
 
 ## Portfolio photos (`public/fotografie/`)

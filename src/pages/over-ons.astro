@@ -8,10 +8,10 @@ import Icon from '../components/Icon.astro';
 import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import { guide } from '../data/guide';
-import { offeringById, offerings } from '../data/offerings';
+import { offerings } from '../data/offerings';
 
-const { cta: directCta } = offeringById('turncoaching');
-const others = offerings.filter((offering) => offering.id !== 'turncoaching');
+// Neutral like the home page: no offering leads here.
+const directCta = { href: '/contact/', label: 'Neem contact op' };
 
 const promises = [
   {
@@ -33,13 +33,13 @@ const promises = [
 ---
 
 <BaseLayout
-  title="Over Tifène van Zanten, turncoach"
-  description="Tifène van Zanten is turncoach in Zeewolde, met een diploma van de ALO Amsterdam (turnen) en de pabo. Coaching op maat voor selectiegroepen."
+  title="Over Tifène van Zanten"
+  description="Maak kennis met Tifène van Zanten uit Zeewolde: gymdocent, leerkracht, turncoach en fotograaf, met een diploma van de ALO Amsterdam en de pabo."
 >
   <PageHero
     eyebrow="Over Talent2Empower"
-    title="Tifène van Zanten, turncoach"
-    lead="Coaching op maat voor selectiegroepen, bij uw eigen turnvereniging in de zaal."
+    title="Maak kennis met Tifène van Zanten"
+    lead="Zij geeft les en coaching, en legt sport vast op de foto. Vanuit Zeewolde."
     image={guide.photo}
     imageAlt={guide.photoAlt}
     primary={directCta}
@@ -49,7 +49,7 @@ const promises = [
   <!-- Background -->
   <Section id="opleiding" tone="white" width="narrow" labelledby="opleiding-titel">
     <h2 id="opleiding-titel" class="text-h2 font-display text-ink mb-6">
-      Turnen, onderwijs en water
+      Onderwijs, sport en water
     </h2>
     <div class="space-y-5 text-body-lg text-ink-soft">
       <p>
@@ -61,13 +61,6 @@ const promises = [
         werkt zij op een basisschool in Zeewolde, als gymdocent en als leerkracht voor de klas.
       </p>
       <p>Van 2012 tot 2017 was zij ook windsurfinstructeur.</p>
-      <p>
-        Voor de coaching komt Tifène zelf naar uw vereniging. Geen standaardles, maar een training
-        die is afgestemd op uw selectie en op wat uw eigen trainers al doen.
-      </p>
-    </div>
-    <div class="mt-8">
-      <Button href="/turncoaching/" variant="secondary">Naar turncoaching</Button>
     </div>
   </Section>
 
@@ -91,10 +84,12 @@ const promises = [
   <Section tone="white" labelledby="ook-titel">
     <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
-        <h2 id="ook-titel" class="text-h2 font-display text-ink mb-8">Los van de coaching</h2>
+        <h2 id="ook-titel" class="text-h2 font-display text-ink mb-8">
+          Wat Tifène voor u kan doen
+        </h2>
         <ul role="list" class="space-y-8">
           {
-            others.map((offering) => (
+            offerings.map((offering) => (
               <li>
                 <h3 class="text-h3 font-display text-ink mb-2">{offering.label}</h3>
                 <p class="text-body text-ink-soft max-w-[55ch]">{offering.summary}</p>
@@ -123,8 +118,8 @@ const promises = [
   </Section>
 
   <CtaPanel
-    title="Coaching voor uw selectie?"
-    text="Vertel over uw groep en waar die naartoe werkt. Dan hoort u wat er mogelijk is."
+    title="Vertel wat u zoekt"
+    text="Een vraag stellen is vrijblijvend. U hoort van Tifène wat er mogelijk is."
     primary={directCta}
   />
 </BaseLayout>

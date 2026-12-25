@@ -618,6 +618,7 @@ Talent2Empower as one site with one design system (`DESIGN.md` section 12).
       `docs/archief-begeleiding/`.
 - [x] Fotografie presented as separate from the coaching.
 - [x] Home film, share image, privacy and terms updated.
+- [x] Home page made neutral: opens on Tifène, three equal choices, none leads. Over ons follows (owner, 25 December).
 - [ ] Owner answers the open points of 25 December 2026 (`OWNER-INPUT.md`).
 
 ## Ticket index

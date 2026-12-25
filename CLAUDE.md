@@ -1,8 +1,8 @@
 # Talent2Empower website
 
 Dutch marketing site for Talent2Empower, the practice of turncoach Tifène van Zanten: turncoaching
-for selection groups (the core), windsurf- en wingfoillessen, and turnfotografie. The three stand
-apart. Dynamic-IQ (peergroepen) is a separate organisation, not an offer here. Astro + Tailwind 4,
+for selection groups, windsurf- en wingfoillessen, and turnfotografie. The three stand apart and the
+home page leads with none of them: visitors choose by interest. Dynamic-IQ (peergroepen) is a separate organisation, not an offer here. Astro + Tailwind 4,
 static output, deployed to Strato by the owner only (`make deploy` or `npm run release`).
 
 ## Where to start

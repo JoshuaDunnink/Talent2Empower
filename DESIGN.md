@@ -133,7 +133,7 @@ rgba(0,81,68,.08)`), for the guide card, raised cards and the mobile menu. Every
 Dial 4: calm movement that guides the eye (owner request, December 2026).
 
 - **Home film** (`HomeHero`, source `motion/`): 15 s, silent, one per site. Starts after page load,
-  rests out of view, has a pause button. The still is its first frame.
+  rests out of view, has a pause button. The still is its first frame: Tifène, so no offering leads.
 - **Scroll reveal** (`src/scripts/reveal.ts`): headings, cards and steps below the fold rise 20px,
   once. Nothing already on screen moves, and without JavaScript nothing is hidden.
 - **Hero settle:** the full-bleed photo eases from 106% to 100%, once.
@@ -253,6 +253,8 @@ action colour, and the brand colours of the header and footer (`brand`, `brand-s
 
 Rules:
 
+- **The home page is neutral.** Visitors also arrive from cofun.nl and dynamic-iq.nl, so it opens on
+  the person and shows the offerings as equal cards, chosen by interest.
 - **One theme per page.** Mixed accents only on the home hub, one per card.
 - **The offering data is the single source.** `src/data/offerings.ts` feeds the menu, footer,
   home hub, contact subjects and each page's direct CTA; `src/data/offering-images.ts` holds

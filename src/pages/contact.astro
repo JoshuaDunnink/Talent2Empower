@@ -18,17 +18,6 @@ const mail = (subject: string, questions: string[]) =>
   )}`;
 const topics = [
   {
-    title: 'Turncoaching',
-    text: 'Vertel over uw vereniging en de selectie: het niveau, het aantal turners en waar de groep naartoe werkt.',
-    label: 'Mail over coaching',
-    href: mail('Vraag over turncoaching', [
-      'Vereniging en plaats:',
-      'Niveau en leeftijd van de selectie:',
-      'Aantal turners:',
-      'Waar de groep aan wil werken:',
-    ]),
-  },
-  {
     title: 'Een les op het water',
     text: 'Vertel of het om windsurfen of wingfoilen gaat, met hoeveel mensen u komt en welke ervaring u hebt.',
     label: 'Mail over een les',
@@ -37,6 +26,17 @@ const topics = [
       'Aantal personen en leeftijd:',
       'Ervaring:',
       'Wanneer het ongeveer uitkomt:',
+    ]),
+  },
+  {
+    title: 'Turncoaching',
+    text: 'Vertel over uw vereniging en de selectie: het niveau, het aantal turners en waar de groep naartoe werkt.',
+    label: 'Mail over coaching',
+    href: mail('Vraag over turncoaching', [
+      'Vereniging en plaats:',
+      'Niveau en leeftijd van de selectie:',
+      'Aantal turners:',
+      'Waar de groep aan wil werken:',
     ]),
   },
   {
@@ -55,7 +55,7 @@ const topics = [
 
 <BaseLayout
   title="Contact"
-  description="Turncoaching voor uw selectie, een les op het water of een fotoshoot? Mail Tifène van Zanten in Zeewolde."
+  description="Een les op het water, turncoaching of een fotoshoot? Mail Tifène van Zanten in Zeewolde."
 >
   <section class="bg-surface-tint py-12 md:py-20">
     <div class="mx-auto max-w-container-max px-margin-mobile md:px-margin-desktop">

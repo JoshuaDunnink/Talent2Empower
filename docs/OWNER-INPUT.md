@@ -77,6 +77,9 @@ This section wins over everything above, including O-16 and the Begeleiding row.
 | Teaching | PE teacher since January 2016, class teacher since 2017; both roles at a primary school in Zeewolde since August 2021 (LinkedIn screenshot from the owner). Schools and the surf school are not named on the site |
 | Who the coaching is for | Mostly girls and young women; boys are welcome |
 | Watersport | Stays (confirmed) |
+| Home page | Generic: no offering leads, because visitors also come from CoFun and Dynamic-IQ |
+| Privacy and terms | Accepted as generic wording; "Concept" note removed. No legal review |
+| Portfolio photos | Consent confirmed for the gymnast photo and the GV De Zeesterren photo; may be replaced later |
 | Coaching photo | None yet; the hall photos stay stock |
 | Selection groups | Tifène can teach the selection class, comes to the club and tailors the coaching for that class |
 | Fotografie | Separate from the coaching |
